@@ -11,21 +11,21 @@ window.Renderers = (function () {
   R.regsByMonth = (fig, D) => Charts.columns(fig, {
     title: 'ลงทะเบียนอบรม (ใบ)', sub: 'รายเดือน 2569', width: 470, height: 230,
     categories: D.biz.regs.map(x => x.m), series: [{ name: 'ลงทะเบียน', values: D.biz.regs.map(x => x.v) }],
-    ghost: D.biz.regs.map(x => !!x.partial), ghostNote: 'ถึง 15 ต.ค.', labelAll: true,
+    ghost: D.biz.regs.map(x => !!x.partial), ghostNote: 'ถึง ' + D.biz.nov.through, labelAll: true,
   });
   R.trainedByMonth = (fig, D) => Charts.columns(fig, {
     title: 'ผู้ผ่านการอบรม (คน)', sub: 'ยืนยันผลแล้ว · ตามวันจบอบรม', width: 470, height: 230,
     categories: D.biz.trained.map(x => x.m), series: [{ name: 'ผ่านการอบรม', values: D.biz.trained.map(x => x.v), color: C.s3 }],
-    ghost: D.biz.trained.map(x => !!x.partial), ghostNote: 'ถึง 15 ต.ค.', labelAll: true,
+    ghost: D.biz.trained.map(x => !!x.partial), ghostNote: 'ถึง ' + D.biz.nov.through, labelAll: true,
   });
   R.roundsByMonth = (fig, D) => Charts.columns(fig, {
     title: 'รอบอบรม (รอบ)', sub: 'นับตามเดือนที่เริ่มรอบ', width: 470, height: 230,
     categories: D.biz.rounds.map(x => x.m), series: [{ name: 'รอบอบรม', values: D.biz.rounds.map(x => x.v), color: C.s1 }],
     ghost: D.biz.rounds.map(x => !!x.ahead), ghostNote: 'จองล่วงหน้า', labelAll: true,
   });
-  R.sepTopTrained = (fig, D) => Charts.hbars(fig, {
-    title: 'หลักสูตรที่มีผู้ผ่านการอบรมมากที่สุด · ก.ย.', sub: 'จาก 1,375 คน', labelWidth: 260, valueWidth: 56, valueLabel: 'คน',
-    rows: D.biz.sepTopTrained.slice(0, 7).map(([label, value]) => ({ label, value, cls: 's3' })),
+  R.octTopTrained = (fig, D) => Charts.hbars(fig, {
+    title: 'หลักสูตรที่มีผู้ผ่านการอบรมมากที่สุด · ต.ค.', sub: 'จาก ' + f(D.biz.oct.trained) + ' คน', labelWidth: 260, valueWidth: 56, valueLabel: 'คน',
+    rows: D.biz.octTopTrained.slice(0, 7).map(([label, value]) => ({ label, value, cls: 's3' })),
   });
   R.octMode = (fig, D) => Charts.stacked(fig, { title: 'รอบอบรม ต.ค. แยกตามรูปแบบ', sub: D.biz.oct.rounds + ' รอบ', segments: D.biz.octMode });
 
@@ -44,10 +44,10 @@ window.Renderers = (function () {
   R.seoMonthly = (fig, D) => Charts.columns(fig, {
     title: 'คลิกจาก Google รายเดือน', sub: 'ตั้งแต่เปิดเว็บใหม่', width: 470, height: 250,
     categories: D.seo.monthly.map(m => m.m), series: [{ name: 'คลิก', values: D.seo.monthly.map(m => m.clicks) }],
-    ghost: D.seo.monthly.map(m => !!m.partial), ghostNote: 'ต.ค. 13 วัน', labelAll: true,
+    ghost: D.seo.monthly.map(m => !!m.partial), ghostNote: D.seo.monthly.filter(m => m.partial).map(m => m.m + ' ' + m.days + ' วัน').join(' · '), labelAll: true,
   });
   R.seoDaily = (fig, D) => Charts.lines(fig, {
-    title: 'คลิกจาก Google รายวัน · รอบนี้ vs 40 วันก่อนหน้า', sub: D.seo.window.label, width: 780, height: 250, xLabelsMax: 7,
+    title: 'คลิกจาก Google รายวัน · รอบนี้ vs ' + D.seo.prevWindow.days + ' วันก่อนหน้า', sub: D.seo.window.label, width: 780, height: 250, xLabelsMax: 7,
     labels: D.seo.dailyLabels, tipLabels: D.seo.dailyTip,
     series: [
       { name: 'รอบนี้ (' + D.seo.window.label + ')', values: D.seo.dailyClicks, endLabel: 'รอบนี้' },
@@ -55,12 +55,12 @@ window.Renderers = (function () {
     ],
   });
   R.seoByCourse = (fig, D) => Charts.hbars(fig, {
-    title: 'หลักสูตรที่ได้คลิกจาก Google มากที่สุด', sub: 'แท่งบาง = 40 วันก่อนหน้า', labelWidth: 250, valueWidth: 56, valueLabel: 'คลิก', prevLabel: '40 วันก่อน',
+    title: 'หลักสูตรที่ได้คลิกจาก Google มากที่สุด', sub: 'แท่งบาง = ' + D.seo.prevWindow.days + ' วันก่อนหน้า', labelWidth: 250, valueWidth: 56, valueLabel: 'คลิก', prevLabel: D.seo.prevWindow.days + ' วันก่อน',
     rows: D.seo.byCourse.slice(0, 9).map(c => ({
       label: c.course, sub: c.cat, value: c.clicks, prev: c.prevClicks,
       extra: [{ label: 'การแสดงผล', value: f(c.impressions) }].concat(c.bestQ ? [{ label: 'คำค้นดีสุด', value: c.bestQ.q.slice(0, 40) + ' @' + c.bestQ.position }] : []),
     })),
-    legend: [{ name: 'รอบนี้', color: C.s1 }, { name: '40 วันก่อนหน้า', color: C.gray }],
+    legend: [{ name: 'รอบนี้', color: C.s1 }, { name: D.seo.prevWindow.days + ' วันก่อนหน้า', color: C.gray }],
   });
 
   return R;

@@ -616,3 +616,50 @@ html.no-anim .c-svg .ln.draw{stroke-dashoffset:0 !important;transition:none !imp
 html.no-anim .slide .aurora::before,html.no-anim .slide .aurora::after,html.no-anim .slide .aurora i{animation:none !important}
 html.no-anim .hint{display:none}
 .node>.badge{align-self:flex-start}
+
+/* ---------- round 5 (Oct–Nov 2026) additions ---------- */
+/* illustrative chat (fictional text) inside a .phone frame */
+.chat{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:44px 11px 12px;background:#e9eef6;color:#0b1630;font-size:12.5px;line-height:1.45}
+.chat .hd{display:flex;align-items:center;gap:8px;padding:0 2px 8px;border-bottom:1px solid #d3dceb;margin-bottom:2px}
+.chat .hd .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(140deg,#2563eb,#7c3aed);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.chat .hd b{font-size:13px;display:block}.chat .hd small{font-size:10.5px;color:#5b6b84}
+.chat .msg{max-width:84%;padding:7px 10px;border-radius:14px}
+.chat .msg.cus{background:#fff;align-self:flex-end;border-top-right-radius:4px}
+.chat .msg.bot{background:#1d4ed8;color:#fff;align-self:flex-start;border-top-left-radius:4px}
+.chat .t{font-size:10px;color:#6b7a90;align-self:flex-end;margin-top:-4px}
+.chat .t.l{align-self:flex-start}
+.chat .chip-note{align-self:center;font-size:10.5px;background:#fff2c6;color:#7a4b00;padding:3px 10px;border-radius:999px;border:1px solid #f4d784}
+.task{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink-2)}
+.task:last-child{border-bottom:0}
+.task b{color:var(--ink);font-weight:600}
+.task .badge{margin-left:auto;flex:none}
+/* plan follow-up cards */
+.plan{display:flex;flex-direction:column;gap:14px}
+.plan .ph{display:flex;align-items:center;gap:12px}
+.plan .ph .badge{margin-left:auto}
+.plan h4{font-size:21px;font-weight:600;line-height:1.3}
+.plan .big{font-family:var(--font-display);font-size:46px;font-weight:600;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.plan .big small{font-size:16px;font-weight:500;color:var(--muted);margin-left:6px;font-family:var(--font)}
+.meter{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;background:var(--surface-2)}
+.meter i{display:block;height:100%}
+.meter-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.meter-legend span{display:inline-flex;align-items:center;gap:6px}
+.meter-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.card.dashed{border-style:dashed;background:transparent;box-shadow:none}
+/* SEO status slide: 7+ rows must fit above the footer */
+#seo-gaps .ktable td,#seo-tierlist .ktable td{padding:6px 8px}
+#seo-tierlist .ktable .kwline{display:inline;margin:0 0 0 8px;font-size:12.5px}
+/* milestone strip (plan follow-up) */
+.miles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.miles>div{padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.35}
+.miles>div b{display:block;font-family:var(--font-display);font-size:14px;color:var(--ink);font-weight:600}
+.miles>div.on{border-color:color-mix(in srgb,var(--good) 45%,transparent);background:var(--good-soft)}
+.miles>div.next{border-style:dashed;background:transparent}
+/* 4-week timeline: wider cards, bigger type */
+.weeks.w4 .wk{padding:22px 22px}
+.weeks.w4 .wk-title{font-size:19px}
+.weeks.w4 .wk ul{font-size:16.5px;gap:13px}
+.weeks.w4 .wk ul li::before{top:10px}
+.weeks.w4 .wk .live{font-size:15px}
+.weeks.w4 .wk .live div:not(.lh){font-size:15px}
+.weeks.w4 .wk .live .lh{font-size:12.5px}

@@ -1,95 +1,90 @@
 // ============================================================
-// REPORT DATA — รอบ ก.ย.–ต.ค. 2569 (4 ก.ย. – 15 ต.ค. 2569)
-// ทุกตัวเลขมีที่มา: git history 12 repos · Firestore (NET-workspace) · Google Search Console API
-// ส่วน seo สร้างจากสคริปต์วิเคราะห์ Search Console (ดู README) — ข้อความบรรยายแก้ได้ที่ seoText
+// REPORT DATA — รอบ ต.ค.–พ.ย. 2569 (16 ต.ค. – 13 พ.ย. 2569)
+// ทุกตัวเลขมีที่มา: git history 13 repos · Firestore (NET-workspace) · Google Search Console API
+// ส่วน seo สร้างจากสคริปต์วิเคราะห์ Search Console — ข้อความบรรยายแก้ได้ที่ seoText
 // ============================================================
 window.REPORT = {
-  period: { label: '4 ก.ย. – 15 ต.ค. 2569', short: 'ก.ย.–ต.ค. 2569', start: '2026-09-04', end: '2026-10-15', days: 42, weeks: 6 },
+  period: { label: '16 ต.ค. – 13 พ.ย. 2569', short: 'ต.ค.–พ.ย. 2569', start: '2026-10-16', end: '2026-11-13', days: 29, weeks: 4 },
 
-  // ---- งานพัฒนา (git log --all --no-merges ทุก repo ใน E:\Devloper · ไม่นับ stash)
+  // ---- งานพัฒนา (git log --all --no-merges ทุก repo ใน E:\Devloper · ไม่นับ stash · ไม่นับ Muscle Bank)
   dev: {
-    total: 327, repos: 12, prevTotal: 175, prevDays: 24,
+    total: 427, repos: 13, days: 29, prevTotal: 327, prevDays: 42,
     byRepo: [
-      { label: 'เว็บไซต์ NET + ERP', sub: 'NET-workspace', n: 104, kind: 'core' },
-      { label: 'NETMER-Flow', sub: 'HR · จอภาพรวมองค์กร · ป้ายดิจิทัล', n: 75, kind: 'core' },
-      { label: 'NET × AXTRA SHE Audit', sub: 'cp-axtra-audit · ใหม่', n: 40, kind: 'new' },
-      { label: 'เว็บไซต์ ELMER', sub: 'elmer-int.com · ใหม่', n: 29, kind: 'new' },
-      { label: 'NET LMS (SDS)', sub: 'net-lms · ใหม่', n: 23, kind: 'new' },
-      { label: 'CP Safety Passport', sub: 'cp-passport', n: 15, kind: 'core' },
-      { label: 'NET-ID Photo Studio', sub: 'id-photo-studio', n: 13, kind: 'core' },
+      { label: 'เว็บไซต์ NET + ERP', sub: 'NET-workspace', n: 231, kind: 'core' },
+      { label: 'CP Safety Passport', sub: 'เชื่อม ERP · เลข CP จากระบบ', n: 78, kind: 'core' },
+      { label: 'ELMER ระบบน้ำเสีย + งานซ่อม', sub: 'elmer-wastewater', n: 34, kind: 'core' },
+      { label: 'NETMER-Flow', sub: 'HR · NETMER STARS', n: 27, kind: 'core' },
+      { label: 'NET Play', sub: 'เกม + โพลสดในห้องอบรม', n: 12, kind: 'core' },
       { label: 'ELMER Water Analysis', sub: 'elmer-water-analysis', n: 9, kind: 'core' },
-      { label: 'NET Document Flow', sub: 'ใบเสนอราคา · ใบเสร็จ', n: 9, kind: 'core' },
-      { label: 'ELMER ใบเสนอราคา + PO', sub: 'elmer-quotation-flow', n: 8, kind: 'core' },
-      { label: 'อื่น ๆ 2 ระบบ', sub: 'Online Inspector · ELMER Wastewater', n: 2, kind: 'core' },
+      { label: 'NET × AXTRA SHE Audit', sub: 'cp-axtra-audit', n: 9, kind: 'core' },
+      { label: 'Online Inspector', sub: 'online-inspector', n: 9, kind: 'core' },
+      { label: 'NET Document Flow', sub: 'ใบเสนอราคา · ใบเสร็จ', n: 7, kind: 'core' },
+      { label: 'NET-ID Photo Studio', sub: 'ตัวติดตั้ง', n: 5, kind: 'core' },
+      { label: 'อื่น ๆ 3 ระบบ', sub: 'ELMER ใบเสนอราคา/PO · เว็บ ELMER · LINE CSAT', n: 6, kind: 'core' },
     ],
     weeks: [
-      { label: '4–10 ก.ย.', n: 46 }, { label: '11–17', n: 53 }, { label: '18–24', n: 50 },
-      { label: '25 ก.ย.–1 ต.ค.', n: 43 }, { label: '2–8 ต.ค.', n: 76 }, { label: '9–15', n: 59 },
+      { label: '16–22 ต.ค.', n: 124 }, { label: '23–29 ต.ค.', n: 82 },
+      { label: '30 ต.ค.–5 พ.ย.', n: 111 }, { label: '6–13 พ.ย.', n: 110 },
     ],
   },
 
-  // ---- ธุรกิจอบรม (Firestore ณ 15 ต.ค. 2569)
-  //  registrations นับตามวันลงทะเบียน · trainingRecords status=completed นับตามวันจบอบรม · trainingSchedules นับตามวันเริ่มรอบ
+  // ---- ธุรกิจอบรม (Firestore ณ 13 พ.ย. 2569 17:05)
+  //  registrations นับตามวันลงทะเบียน · trainingRecords status=completed นับตามวันที่ผ่านการอบรม · trainingSchedules นับตามวันเริ่มรอบ
   biz: {
-    regs: [{ m: 'เม.ย.', v: 486 }, { m: 'พ.ค.', v: 917 }, { m: 'มิ.ย.', v: 893 }, { m: 'ก.ค.', v: 906 }, { m: 'ส.ค.', v: 798 }, { m: 'ก.ย.', v: 967 }, { m: 'ต.ค.*', v: 407, partial: true }],
-    trained: [{ m: 'พ.ค.', v: 1207 }, { m: 'มิ.ย.', v: 1051 }, { m: 'ก.ค.', v: 1212 }, { m: 'ส.ค.', v: 1297 }, { m: 'ก.ย.', v: 1375 }, { m: 'ต.ค.*', v: 466, partial: true }],
-    rounds: [{ m: 'พ.ค.', v: 89 }, { m: 'มิ.ย.', v: 99 }, { m: 'ก.ค.', v: 102 }, { m: 'ส.ค.', v: 94 }, { m: 'ก.ย.', v: 91 }, { m: 'ต.ค.', v: 114 }, { m: 'พ.ย.', v: 83, ahead: true }],
-    sep: { rounds: 91, open: 60, full: 27, cancelled: 4, courses: 29, regs: 967, confirmed: 822, regCancelled: 106, pending: 39, trained: 1375, companies: 248, roundsWithCompletions: 42 },
-    oct: { rounds: 114, open: 105, full: 9, courses: 36, inhouse: 47, hybrid: 1, regs: 407, regCancelled: 27, trained: 466 },
+    asOf: '13 พ.ย. 2569',
+    regs: [{ m: 'พ.ค.', v: 917 }, { m: 'มิ.ย.', v: 893 }, { m: 'ก.ค.', v: 906 }, { m: 'ส.ค.', v: 798 }, { m: 'ก.ย.', v: 966 }, { m: 'ต.ค.', v: 849 }, { m: 'พ.ย.*', v: 384, partial: true }],
+    trained: [{ m: 'พ.ค.', v: 1207 }, { m: 'มิ.ย.', v: 1051 }, { m: 'ก.ค.', v: 1212 }, { m: 'ส.ค.', v: 1297 }, { m: 'ก.ย.', v: 1375 }, { m: 'ต.ค.', v: 1573 }, { m: 'พ.ย.*', v: 853, partial: true }],
+    rounds: [{ m: 'พ.ค.', v: 89 }, { m: 'มิ.ย.', v: 99 }, { m: 'ก.ค.', v: 102 }, { m: 'ส.ค.', v: 94 }, { m: 'ก.ย.', v: 91 }, { m: 'ต.ค.', v: 120 }, { m: 'พ.ย.', v: 98, ahead: true }, { m: 'ธ.ค.', v: 58, ahead: true }],
+    sep: { rounds: 91, regs: 966, trained: 1375, companies: 247 },
+    oct: { rounds: 120, open: 100, full: 19, courses: 36, inhouse: 51, hybrid: 1, regs: 849, confirmed: 741, regCancelled: 70, pending: 38, trained: 1573, companies: 352, roundsWithCompletions: 53 },
+    nov: { rounds: 98, regs: 384, trained: 853, through: '13 พ.ย.' },
     sepMode: [
       { label: 'Public ที่ศูนย์ฯ', value: 43 }, { label: 'Public ออนไลน์', value: 29 },
-      { label: 'In-house ที่ลูกค้า', value: 17 }, { label: 'In-house ออนไลน์', value: 2 },
+      { label: 'In-house ที่ลูกค้า', value: 17 }, { label: 'In-house ออนไลน์ + Hybrid', value: 2 },
     ],
     octMode: [
-      { label: 'Public ที่ศูนย์ฯ', value: 43 }, { label: 'Public ออนไลน์', value: 23 },
-      { label: 'In-house ที่ลูกค้า', value: 42 }, { label: 'In-house ออนไลน์ + Hybrid', value: 6 },
+      { label: 'Public ที่ศูนย์ฯ', value: 42 }, { label: 'Public ออนไลน์', value: 26 },
+      { label: 'In-house ที่ลูกค้า', value: 46 }, { label: 'In-house ออนไลน์ + Hybrid', value: 6 },
     ],
-    sepTopTrained: [
-      ['G CP · ปลูกจิตสำนึกความปลอดภัย', 477], ['E/EE CP · ไฟฟ้า', 232], ['G AIS · ผู้รับเหมา', 204], ['H AIS · ที่สูง', 171],
-      ['R CP · หลังคา', 104], ['E AIS · ไฟฟ้า', 84], ['T AIS · เสาส่งสัญญาณ', 27], ['T CP · เสาทาวเวอร์', 26], ['อับอากาศ 4 ผู้', 20], ['SP CP · ที่สูง', 12],
+    octTopTrained: [
+      ['G CP · ปลูกจิตสำนึกความปลอดภัย', 534], ['G AIS · ผู้รับเหมา', 204], ['E/EE CP · ไฟฟ้า', 127], ['H AIS · ที่สูง', 102],
+      ['E AIS · ไฟฟ้า', 99], ['จป.หัวหน้างาน', 69], ['สถานที่ใช้ LPG', 59], ['ที่สูง (ทั่วไป)', 50], ['SP CP · ที่สูง', 42], ['จป.บริหาร', 38],
     ],
-    augRevised: { before: 1155, after: 1297 },
+    // สอบออนไลน์ผ่าน QR (examSessions ที่ส่งแล้ว) + คลังข้อสอบ (examTemplates)
+    exams: { oct: 905, nov: 1461, octPre: 369, octPost: 536, novPre: 663, novPost: 798, templates: 48, active: 24, draft: 22, retired: 2 },
   },
 
-  // ---- ระบบสถิติเว็บของเรา (analyticsEvents) — แทบไม่ได้บันทึกหลัง 2 ก.ย.
-  webStats: { aug: 45375, sep1to17: 3095, sep18toOct15: 55, lastGoodDay: '2 ก.ย. 2569' },
+  // ---- ระบบสถิติเว็บของเรา (analyticsMonthly) — ไม่มีข้อมูล ต.ค.–พ.ย.
+  webStats: { aug: 45357, sep: 3165, oct: 0, lastGoodDay: '2 ก.ย. 2569' },
 
-  // ---- SEO (Google Search Console API · 4 ก.ย. – 13 ต.ค. เทียบ 40 วันก่อนหน้า) — เติมโดยสคริปต์
+  // ---- SEO (Google Search Console API · 16 ต.ค. – 11 พ.ย. 2569 เทียบ 27 วันก่อนหน้า) — เติมโดยสคริปต์
   seo: {
    "window": {
-    "label": "4 ก.ย. – 13 ต.ค. 2569",
-    "days": 40
+    "label": "16 ต.ค. – 11 พ.ย. 2569",
+    "days": 27
    },
    "prevWindow": {
-    "label": "26 ก.ค. – 3 ก.ย. 2569",
-    "days": 40
+    "label": "19 ก.ย. – 15 ต.ค. 2569",
+    "days": 27
+   },
+   "recent": {
+    "label": "29 ต.ค. – 11 พ.ย.",
+    "days": 14
    },
    "totals": {
-    "clicks": 4498,
-    "impressions": 79040,
-    "ctr": 0.0569,
-    "position": 6.3
+    "clicks": 2940,
+    "impressions": 48639,
+    "ctr": 0.0604,
+    "position": 6.6
    },
    "prev": {
-    "clicks": 3870,
-    "impressions": 61049,
-    "ctr": 0.0634,
-    "position": 7.6
+    "clicks": 2941,
+    "impressions": 51558,
+    "ctr": 0.057,
+    "position": 6.3
    },
    "dailyLabels": [
-    "4 ก.ย.",
-    "5",
-    "6",
-    "7",
-    "8",
-    "9",
-    "10",
-    "11",
-    "12",
-    "13",
-    "14",
-    "15",
-    "16",
+    "16 ต.ค.",
     "17",
     "18",
     "19",
@@ -104,7 +99,8 @@ window.REPORT = {
     "28",
     "29",
     "30",
-    "1 ต.ค.",
+    "31",
+    "1 พ.ย.",
     "2",
     "3",
     "4",
@@ -114,68 +110,67 @@ window.REPORT = {
     "8",
     "9",
     "10",
-    "11",
-    "12",
-    "13"
+    "11"
    ],
    "dailyTip": [
-    "4 ก.ย.",
-    "5 ก.ย.",
-    "6 ก.ย.",
-    "7 ก.ย.",
-    "8 ก.ย.",
-    "9 ก.ย.",
-    "10 ก.ย.",
-    "11 ก.ย.",
-    "12 ก.ย.",
-    "13 ก.ย.",
-    "14 ก.ย.",
-    "15 ก.ย.",
-    "16 ก.ย.",
-    "17 ก.ย.",
-    "18 ก.ย.",
-    "19 ก.ย.",
-    "20 ก.ย.",
-    "21 ก.ย.",
-    "22 ก.ย.",
-    "23 ก.ย.",
-    "24 ก.ย.",
-    "25 ก.ย.",
-    "26 ก.ย.",
-    "27 ก.ย.",
-    "28 ก.ย.",
-    "29 ก.ย.",
-    "30 ก.ย.",
-    "1 ต.ค.",
-    "2 ต.ค.",
-    "3 ต.ค.",
-    "4 ต.ค.",
-    "5 ต.ค.",
-    "6 ต.ค.",
-    "7 ต.ค.",
-    "8 ต.ค.",
-    "9 ต.ค.",
-    "10 ต.ค.",
-    "11 ต.ค.",
-    "12 ต.ค.",
-    "13 ต.ค."
+    "16 ต.ค. (รอบก่อน 19 ก.ย.)",
+    "17 ต.ค. (รอบก่อน 20 ก.ย.)",
+    "18 ต.ค. (รอบก่อน 21 ก.ย.)",
+    "19 ต.ค. (รอบก่อน 22 ก.ย.)",
+    "20 ต.ค. (รอบก่อน 23 ก.ย.)",
+    "21 ต.ค. (รอบก่อน 24 ก.ย.)",
+    "22 ต.ค. (รอบก่อน 25 ก.ย.)",
+    "23 ต.ค. (รอบก่อน 26 ก.ย.)",
+    "24 ต.ค. (รอบก่อน 27 ก.ย.)",
+    "25 ต.ค. (รอบก่อน 28 ก.ย.)",
+    "26 ต.ค. (รอบก่อน 29 ก.ย.)",
+    "27 ต.ค. (รอบก่อน 30 ก.ย.)",
+    "28 ต.ค. (รอบก่อน 1 ต.ค.)",
+    "29 ต.ค. (รอบก่อน 2 ต.ค.)",
+    "30 ต.ค. (รอบก่อน 3 ต.ค.)",
+    "31 ต.ค. (รอบก่อน 4 ต.ค.)",
+    "1 พ.ย. (รอบก่อน 5 ต.ค.)",
+    "2 พ.ย. (รอบก่อน 6 ต.ค.)",
+    "3 พ.ย. (รอบก่อน 7 ต.ค.)",
+    "4 พ.ย. (รอบก่อน 8 ต.ค.)",
+    "5 พ.ย. (รอบก่อน 9 ต.ค.)",
+    "6 พ.ย. (รอบก่อน 10 ต.ค.)",
+    "7 พ.ย. (รอบก่อน 11 ต.ค.)",
+    "8 พ.ย. (รอบก่อน 12 ต.ค.)",
+    "9 พ.ย. (รอบก่อน 13 ต.ค.)",
+    "10 พ.ย. (รอบก่อน 14 ต.ค.)",
+    "11 พ.ย. (รอบก่อน 15 ต.ค.)"
    ],
    "dailyClicks": [
-    99,
-    51,
-    96,
-    156,
-    130,
-    168,
-    153,
-    113,
-    53,
+    90,
+    34,
+    101,
+    139,
+    140,
+    146,
+    80,
+    60,
+    40,
+    105,
+    135,
+    140,
+    163,
+    134,
+    92,
+    45,
     121,
-    152,
-    152,
-    144,
-    141,
-    116,
+    167,
+    131,
+    147,
+    139,
+    73,
+    42,
+    92,
+    134,
+    143,
+    107
+   ],
+   "dailyClicksPrev": [
     59,
     108,
     187,
@@ -200,49 +195,9 @@ window.REPORT = {
     38,
     81,
     75,
-    109
-   ],
-   "dailyClicksPrev": [
-    46,
-    38,
-    39,
-    74,
-    85,
-    66,
-    33,
-    83,
-    109,
-    129,
-    109,
-    109,
-    72,
-    27,
-    64,
-    91,
-    75,
-    82,
-    113,
-    76,
-    39,
-    81,
-    156,
-    134,
-    177,
-    144,
-    75,
-    54,
-    81,
-    140,
-    151,
-    160,
-    154,
-    102,
-    46,
-    87,
-    141,
-    130,
-    151,
-    147
+    111,
+    142,
+    144
    ],
    "monthly": [
     {
@@ -282,755 +237,729 @@ window.REPORT = {
     },
     {
      "m": "ต.ค.",
-     "clicks": 1289,
-     "impressions": 23605,
-     "days": 13,
+     "clicks": 3221,
+     "impressions": 56774,
+     "days": 31,
+     "partial": false
+    },
+    {
+     "m": "พ.ย.",
+     "clicks": 1296,
+     "impressions": 20176,
+     "days": 11,
      "partial": true
     }
    ],
-   "queriesTotal": 1970,
-   "pagesTotal": 443,
+   "queriesTotal": 1515,
+   "pagesTotal": 372,
    "groups": [
     {
      "label": "หน้าหลักสูตรรายตัว",
-     "value": 2374
+     "value": 1661
     },
     {
      "label": "หน้าแรก",
-     "value": 945
+     "value": 626
     },
     {
      "label": "หน้าหมวด + หน้าจังหวัด",
-     "value": 811
+     "value": 466
     },
     {
      "label": "CP Passport · ติดต่อ · บทความ · อื่น ๆ",
-     "value": 527
+     "value": 276
     }
    ],
    "groupsPrev": {
-    "course": 1911,
-    "home": 923,
-    "catloc": 740,
-    "other": 423
+    "course": 1517,
+    "home": 634,
+    "catloc": 564,
+    "other": 325
    },
    "devices": [
     {
      "label": "Desktop",
-     "value": 2824
+     "value": 1933
     },
     {
      "label": "Mobile",
-     "value": 1642
+     "value": 971
     },
     {
      "label": "Tablet",
-     "value": 32
+     "value": 36
     }
    ],
    "byCourse": [
     {
      "course": "ช่างไฟฟ้า ระดับ 1",
      "cat": "ช่างไฟฟ้า & ช่างแอร์",
-     "clicks": 435,
-     "prevClicks": 360,
-     "impressions": 11250,
-     "position": 5.8,
+     "clicks": 297,
+     "prevClicks": 263,
+     "impressions": 6659,
+     "position": 5.4,
      "bestQ": {
-      "q": "ใบรับรองช่างไฟฟ้า",
-      "clicks": 0,
-      "impressions": 6,
-      "position": 1
+      "q": "หลักสูตรช่างไฟฟ้าภายในอาคาร",
+      "clicks": 1,
+      "impressions": 20,
+      "position": 1.8
      },
-     "kwCount": 213,
+     "kwCount": 157,
      "topKw": [
       {
        "q": "อบรมช่างไฟฟ้าภายในอาคาร ระดับ 1",
-       "clicks": 21,
-       "impressions": 323,
-       "position": 2.8
+       "clicks": 20,
+       "impressions": 254,
+       "position": 2.6
       },
       {
        "q": "อบรมไฟฟ้าระดับ 1",
-       "clicks": 17,
-       "impressions": 224,
-       "position": 2.9
+       "clicks": 14,
+       "impressions": 154,
+       "position": 2.6
       },
       {
-       "q": "อบรมช่างไฟฟ้าภายในอาคาร",
-       "clicks": 10,
-       "impressions": 133,
-       "position": 2.8
+       "q": "อบรมไฟฟ้าภายในอาคาร ระดับ 1",
+       "clicks": 13,
+       "impressions": 117,
+       "position": 1.9
       }
      ]
     },
     {
      "course": "สถานที่ใช้ LPG",
      "cat": "กรมธุรกิจพลังงาน",
-     "clicks": 347,
-     "prevClicks": 241,
-     "impressions": 2431,
-     "position": 5.7,
-     "bestQ": {
-      "q": "ผู้ปฏิบัติงานสถานที่ใช้ก๊าซปิโตรเลียมเหลว",
-      "clicks": 9,
-      "impressions": 37,
-      "position": 1.1
-     },
-     "kwCount": 57,
+     "clicks": 268,
+     "prevClicks": 229,
+     "impressions": 1497,
+     "position": 3.8,
+     "bestQ": null,
+     "kwCount": 33,
      "topKw": [
       {
        "q": "ผู้ปฏิบัติงานสถานที่ใช้ก๊าซปิโตรเลียมเหลว",
-       "clicks": 9,
-       "impressions": 37,
-       "position": 1.1
+       "clicks": 6,
+       "impressions": 18,
+       "position": 1.3
       },
       {
        "q": "อบรมแก๊ส",
-       "clicks": 7,
-       "impressions": 17,
+       "clicks": 5,
+       "impressions": 12,
        "position": 1.2
       },
       {
        "q": "อบรม ผู้ควบคุมก๊าซ lpg 2569",
        "clicks": 3,
-       "impressions": 33,
-       "position": 1.9
+       "impressions": 8,
+       "position": 1
       }
      ]
     },
     {
      "course": "สถานที่เก็บรักษาน้ำมัน",
      "cat": "กรมธุรกิจพลังงาน",
-     "clicks": 150,
-     "prevClicks": 125,
-     "impressions": 1314,
-     "position": 4.7,
-     "bestQ": {
-      "q": "ที่เก็บน้ำมัน",
-      "clicks": 0,
-      "impressions": 3,
-      "position": 1
-     },
-     "kwCount": 29,
+     "clicks": 114,
+     "prevClicks": 81,
+     "impressions": 653,
+     "position": 4,
+     "bestQ": null,
+     "kwCount": 15,
      "topKw": [
       {
-       "q": "อบรม ผู้ปฏิบัติงาน สถาน ที่ เก็บ รักษา น้ำมัน 2569",
-       "clicks": 3,
-       "impressions": 8,
-       "position": 1.4
-      },
-      {
-       "q": "ผู้ปฏิบัติงาน",
-       "clicks": 0,
-       "impressions": 114,
-       "position": 5
-      },
-      {
-       "q": "ตรวจสถานที่เก็บรักษาน้ำมัน",
-       "clicks": 0,
-       "impressions": 35,
-       "position": 14.5
-      }
-     ]
-    },
-    {
-     "course": "สถานีบริการน้ำมัน",
-     "cat": "กรมธุรกิจพลังงาน",
-     "clicks": 132,
-     "prevClicks": 153,
-     "impressions": 1520,
-     "position": 4.8,
-     "bestQ": {
-      "q": "บัตรประจําตัวผู้ปฏิบัติงานสถานีบริการน้ํามัน",
-      "clicks": 0,
-      "impressions": 6,
-      "position": 1
-     },
-     "kwCount": 26,
-     "topKw": [
-      {
-       "q": "fuel service station",
+       "q": "สถานที่เก็บรักษาน้ำมัน",
        "clicks": 1,
-       "impressions": 1,
-       "position": 8
+       "impressions": 4,
+       "position": 7.8
       },
       {
        "q": "ผู้ปฏิบัติงาน",
        "clicks": 0,
-       "impressions": 183,
-       "position": 4.7
+       "impressions": 12,
+       "position": 7.2
       },
       {
-       "q": "สถานีบริการน้ำมัน",
+       "q": "ศูนย์ฝึกอบรมเนเชอรัลฯ จ.นนทบุรี",
        "clicks": 0,
-       "impressions": 54,
-       "position": 5.3
+       "impressions": 6,
+       "position": 2.2
       }
      ]
     },
     {
      "course": "สถานที่ใช้ NG",
      "cat": "กรมธุรกิจพลังงาน",
-     "clicks": 120,
-     "prevClicks": 129,
-     "impressions": 1806,
-     "position": 4.1,
+     "clicks": 112,
+     "prevClicks": 84,
+     "impressions": 1027,
+     "position": 4.3,
      "bestQ": {
-      "q": "อบรม ผู้ปฏิบัติงาน สถาน ที่ ใช้ก๊าซธรรมชาติ 2569",
-      "clicks": 7,
-      "impressions": 19,
-      "position": 1
+      "q": "ผู้ปฏิบัติงานสถานที่ใช้ก๊าซธรรมชาติ",
+      "clicks": 3,
+      "impressions": 20,
+      "position": 1.7
      },
-     "kwCount": 38,
+     "kwCount": 26,
      "topKw": [
       {
-       "q": "อบรม ผู้ปฏิบัติงาน สถาน ที่ ใช้ก๊าซธรรมชาติ 2569",
-       "clicks": 7,
-       "impressions": 19,
-       "position": 1
-      },
-      {
        "q": "ผู้ปฏิบัติงานสถานที่ใช้ก๊าซธรรมชาติ",
-       "clicks": 5,
-       "impressions": 46,
-       "position": 1.1
+       "clicks": 3,
+       "impressions": 20,
+       "position": 1.7
       },
       {
-       "q": "อบรมผู้ปฏิบัติงานสถานที่ใช้ก๊าซธรรมชาติ",
-       "clicks": 2,
-       "impressions": 5,
-       "position": 1.2
+       "q": "ผู้ปฏิบัติงาน",
+       "clicks": 0,
+       "impressions": 67,
+       "position": 8.5
+      },
+      {
+       "q": "net อบรม",
+       "clicks": 0,
+       "impressions": 28,
+       "position": 1
       }
      ]
     },
     {
-     "course": "ความปลอดภัยในงานที่สูง",
-     "cat": "งานบนที่สูง",
-     "clicks": 103,
-     "prevClicks": 51,
-     "impressions": 2394,
-     "position": 5.4,
-     "bestQ": {
-      "q": "ตามกฎกระทรวง ฯ ทำงานที่สูง 2564 การทำงานในพื้นที่ปฏิบัติงานที่สูงจากพื้นดิน หรือจากพื้นอาคาร ตั้งแต่กี่เมตรขึ้นไป ถึงเรียกว่าทำงานที่สูง",
-      "clicks": 0,
-      "impressions": 16,
-      "position": 1
-     },
-     "kwCount": 72,
+     "course": "สถานีบริการน้ำมัน",
+     "cat": "กรมธุรกิจพลังงาน",
+     "clicks": 87,
+     "prevClicks": 59,
+     "impressions": 786,
+     "position": 3.5,
+     "bestQ": null,
+     "kwCount": 21,
      "topKw": [
       {
-       "q": "อบรมที่สูง",
-       "clicks": 9,
-       "impressions": 331,
-       "position": 5
+       "q": "บัตรผู้ปฏิบัติงานสถานีบริการน้ํามัน",
+       "clicks": 1,
+       "impressions": 19,
+       "position": 4.5
       },
       {
-       "q": "ที่สูง",
-       "clicks": 3,
-       "impressions": 115,
-       "position": 7.7
+       "q": "ผู้ปฏิบัติงานสถานีบริการน้ํามัน",
+       "clicks": 1,
+       "impressions": 3,
+       "position": 1
       },
       {
-       "q": "อบรมทำงานบนที่สูง",
-       "clicks": 3,
-       "impressions": 9,
-       "position": 7.9
+       "q": "ผู้ปฏิบัติงาน",
+       "clicks": 0,
+       "impressions": 42,
+       "position": 6.4
       }
      ]
     },
     {
      "course": "G CP",
      "cat": "ผู้รับเหมา CP",
-     "clicks": 97,
-     "prevClicks": 56,
-     "impressions": 1632,
-     "position": 4.6,
+     "clicks": 61,
+     "prevClicks": 65,
+     "impressions": 787,
+     "position": 3.9,
      "bestQ": {
-      "q": "tesco safety passport",
-      "clicks": 0,
-      "impressions": 9,
-      "position": 1.2
+      "q": "อบรมโลตัส",
+      "clicks": 10,
+      "impressions": 20,
+      "position": 1.7
      },
-     "kwCount": 40,
+     "kwCount": 30,
      "topKw": [
       {
        "q": "อบรมโลตัส",
-       "clicks": 22,
-       "impressions": 54,
-       "position": 2.7
+       "clicks": 10,
+       "impressions": 20,
+       "position": 1.7
       },
       {
-       "q": "safety passport",
+       "q": "อบรมใหม่",
        "clicks": 1,
-       "impressions": 57,
-       "position": 7.4
+       "impressions": 1,
+       "position": 1
       },
       {
        "q": "cp safety passport",
        "clicks": 0,
-       "impressions": 61,
-       "position": 7.5
+       "impressions": 41,
+       "position": 7.4
+      }
+     ]
+    },
+    {
+     "course": "ความปลอดภัยในงานที่สูง",
+     "cat": "งานบนที่สูง",
+     "clicks": 61,
+     "prevClicks": 82,
+     "impressions": 1493,
+     "position": 5,
+     "bestQ": {
+      "q": "อบรมทำงานที่สูง",
+      "clicks": 3,
+      "impressions": 42,
+      "position": 3.6
+     },
+     "kwCount": 71,
+     "topKw": [
+      {
+       "q": "อบรมที่สูง",
+       "clicks": 10,
+       "impressions": 160,
+       "position": 4.5
+      },
+      {
+       "q": "อบรมทำงานที่สูง",
+       "clicks": 3,
+       "impressions": 42,
+       "position": 3.6
+      },
+      {
+       "q": "อบรมการทำงานบนที่สูง",
+       "clicks": 1,
+       "impressions": 29,
+       "position": 4.4
       }
      ]
     },
     {
      "course": "ก๊าซแอมโมเนีย",
      "cat": "กรมโรงงานอุตสาหกรรม",
-     "clicks": 83,
-     "prevClicks": 85,
-     "impressions": 553,
-     "position": 5.8,
+     "clicks": 53,
+     "prevClicks": 55,
+     "impressions": 330,
+     "position": 4.1,
      "bestQ": {
-      "q": "อบรมหลักสูตรผู้ควบคุมระบบ ทำความ เย็นที่ใช้แอมโมเนียเป็นสาร ทำความ เย็น",
-      "clicks": 0,
-      "impressions": 4,
-      "position": 2
+      "q": "อบรม ผู้ควบคุมระบบ ทำความ เย็น 2569",
+      "clicks": 8,
+      "impressions": 29,
+      "position": 2.7
      },
-     "kwCount": 15,
+     "kwCount": 9,
      "topKw": [
       {
        "q": "อบรม ผู้ควบคุมระบบ ทำความ เย็น 2569",
-       "clicks": 2,
-       "impressions": 26,
-       "position": 5.2
+       "clicks": 8,
+       "impressions": 29,
+       "position": 2.7
       },
       {
-       "q": "แอมโมเนีย",
-       "clicks": 1,
-       "impressions": 8,
-       "position": 74
-      },
-      {
-       "q": "อบรมหลักสูตรผู้ควบคุมระบบ ทำความ เย็นที่ใช้แอมโมเนียเป็นสาร ทำความ เย็น",
+       "q": "อบรม หลักสูตรผู้ควบคุมระบบ ทำความ เย็นที่ใช้แอมโมเนียเป็นสาร ทำความ เย็น",
        "clicks": 0,
-       "impressions": 4,
-       "position": 2
+       "impressions": 2,
+       "position": 3
+      },
+      {
+       "q": "gas ammonia",
+       "clicks": 0,
+       "impressions": 1,
+       "position": 11
       }
      ]
     },
     {
-     "course": "ดับเพลิงขั้นต้น",
-     "cat": "การป้องกันและระงับอัคคีภัย",
-     "clicks": 64,
-     "prevClicks": 37,
-     "impressions": 2192,
-     "position": 6.5,
+     "course": "E CP",
+     "cat": "ผู้รับเหมา CP",
+     "clicks": 45,
+     "prevClicks": 34,
+     "impressions": 499,
+     "position": 4.7,
      "bestQ": {
-      "q": "การฝึกอบรมดับเพลิงขั้นต้น",
-      "clicks": 0,
-      "impressions": 8,
-      "position": 1
+      "q": "อบรมความปลอดภัยเกี่ยวกับไฟฟ้า",
+      "clicks": 3,
+      "impressions": 20,
+      "position": 7.6
      },
-     "kwCount": 45,
+     "kwCount": 27,
      "topKw": [
       {
-       "q": "อบรมดับเพลิงขั้นต้น ฟรี 2569",
-       "clicks": 21,
-       "impressions": 305,
-       "position": 4.6
-      },
-      {
-       "q": "อบรมดับเพลิงขั้นต้น",
-       "clicks": 11,
-       "impressions": 795,
-       "position": 6.2
-      },
-      {
-       "q": "อบรมดับเพลิงขั้นต้น 2569",
+       "q": "อบรม การ ทํา งานเกี่ยวกับไฟฟ้า ออนไลน์",
        "clicks": 5,
-       "impressions": 26,
-       "position": 3.8
+       "impressions": 15,
+       "position": 1
+      },
+      {
+       "q": "อบรมความปลอดภัยเกี่ยวกับไฟฟ้า",
+       "clicks": 3,
+       "impressions": 20,
+       "position": 7.6
+      },
+      {
+       "q": "อบรมความ ปลอดภัย เกี่ยวกับไฟฟ้า ออนไลน์",
+       "clicks": 2,
+       "impressions": 4,
+       "position": 1
       }
      ]
     },
     {
      "course": "TSM ทบทวน 3 ชั่วโมง",
      "cat": "ADR & TSM",
-     "clicks": 62,
-     "prevClicks": 33,
-     "impressions": 734,
-     "position": 6.1,
-     "bestQ": {
-      "q": "อบรม ต่ออายุ tsm ออนไลน์",
-      "clicks": 4,
-      "impressions": 18,
-      "position": 4.1
-     },
-     "kwCount": 27,
+     "clicks": 37,
+     "prevClicks": 40,
+     "impressions": 358,
+     "position": 5.1,
+     "bestQ": null,
+     "kwCount": 15,
      "topKw": [
       {
-       "q": "อบรม ต่ออายุ tsm ออนไลน์",
+       "q": "ต่ออายุ tsm",
        "clicks": 4,
-       "impressions": 18,
-       "position": 4.1
+       "impressions": 8,
+       "position": 11.8
+      },
+      {
+       "q": "อบรม ต่ออายุ tsm ออนไลน์",
+       "clicks": 1,
+       "impressions": 11,
+       "position": 3.4
       },
       {
        "q": "อบรมต่ออายุ tsm",
-       "clicks": 3,
-       "impressions": 14,
-       "position": 9
-      },
-      {
-       "q": "มีอบรมออนไลน์ไหม",
        "clicks": 1,
-       "impressions": 1,
-       "position": 2
-      }
-     ]
-    },
-    {
-     "course": "G AIS",
-     "cat": "ผู้รับเหมา AIS",
-     "clicks": 56,
-     "prevClicks": 56,
-     "impressions": 654,
-     "position": 4.1,
-     "bestQ": {
-      "q": "หากเข้าปฏิบัติงานโดยไม่มีบัตร safety passport จะมีค่าปรับเท่าใด",
-      "clicks": 0,
-      "impressions": 5,
-      "position": 1
-     },
-     "kwCount": 25,
-     "topKw": [
-      {
-       "q": "ais safety passport",
-       "clicks": 3,
-       "impressions": 42,
-       "position": 4.2
-      },
-      {
-       "q": "ais passport",
-       "clicks": 1,
-       "impressions": 49,
-       "position": 5.2
-      },
-      {
-       "q": "g ais",
-       "clicks": 0,
-       "impressions": 11,
-       "position": 8.2
+       "impressions": 8,
+       "position": 4.8
       }
      ]
     },
     {
      "course": "จป.หัวหน้างาน",
      "cat": "จป & คปอ",
-     "clicks": 54,
-     "prevClicks": 60,
-     "impressions": 2238,
-     "position": 5.6,
+     "clicks": 33,
+     "prevClicks": 31,
+     "impressions": 1304,
+     "position": 6.4,
      "bestQ": {
-      "q": "จป หัวหน้างาน",
-      "clicks": 13,
-      "impressions": 432,
-      "position": 3
+      "q": "จป.หัวหน้างาน",
+      "clicks": 1,
+      "impressions": 139,
+      "position": 2.3
      },
-     "kwCount": 75,
+     "kwCount": 68,
      "topKw": [
       {
        "q": "จป หัวหน้างาน",
-       "clicks": 13,
-       "impressions": 432,
-       "position": 3
+       "clicks": 3,
+       "impressions": 100,
+       "position": 2.6
       },
       {
        "q": "จป.หัวหน้างาน",
-       "clicks": 8,
-       "impressions": 499,
-       "position": 3.4
-      },
-      {
-       "q": "อบรม จป หัวหน้างาน",
-       "clicks": 2,
-       "impressions": 58,
-       "position": 20.5
-      }
-     ]
-    },
-    {
-     "course": "สถานีบรรจุ LPG",
-     "cat": "กรมธุรกิจพลังงาน",
-     "clicks": 49,
-     "prevClicks": 60,
-     "impressions": 696,
-     "position": 4.3,
-     "bestQ": {
-      "q": "ปิโตรเลียมเหลว",
-      "clicks": 0,
-      "impressions": 13,
-      "position": 5.2
-     },
-     "kwCount": 19,
-     "topKw": [
-      {
-       "q": "lpg",
        "clicks": 1,
-       "impressions": 1,
-       "position": 12
+       "impressions": 139,
+       "position": 2.3
       },
       {
-       "q": "ปิโตรเลียมเหลว",
+       "q": "เซฟตี้ออฟฟิศเชอร์",
        "clicks": 0,
-       "impressions": 13,
-       "position": 5.2
-      },
-      {
-       "q": "฿3,500",
-       "clicks": 0,
-       "impressions": 5,
-       "position": 5.6
+       "impressions": 32,
+       "position": 7
       }
      ]
     },
     {
-     "course": "ADR - พื้นฐาน",
+     "course": "TSM 6 ชั่วโมง",
      "cat": "ADR & TSM",
-     "clicks": 48,
-     "prevClicks": 41,
-     "impressions": 1412,
-     "position": 6.3,
+     "clicks": 33,
+     "prevClicks": 16,
+     "impressions": 691,
+     "position": 5,
      "bestQ": {
-      "q": "สอบ adr ขนส่ง",
-      "clicks": 0,
-      "impressions": 22,
-      "position": 2.6
+      "q": "อบรม tsm",
+      "clicks": 16,
+      "impressions": 251,
+      "position": 4.4
      },
-     "kwCount": 36,
+     "kwCount": 27,
      "topKw": [
       {
-       "q": "อบรม adr ใกล้ ฉัน",
-       "clicks": 1,
-       "impressions": 16,
-       "position": 6.5
+       "q": "อบรม tsm",
+       "clicks": 16,
+       "impressions": 251,
+       "position": 4.4
       },
       {
-       "q": "อบรม adr คือ",
+       "q": "tsm อบรม",
        "clicks": 1,
-       "impressions": 12,
-       "position": 4.9
+       "impressions": 13,
+       "position": 1.6
       },
       {
-       "q": "basic adr",
+       "q": "อบรม tsm ใกล้ ฉัน",
+       "clicks": 1,
+       "impressions": 5,
+       "position": 9.8
+      }
+     ]
+    },
+    {
+     "course": "ต่ออายุต่อบัตร",
+     "cat": "กรมธุรกิจพลังงาน",
+     "clicks": 32,
+     "prevClicks": 20,
+     "impressions": 933,
+     "position": 5.7,
+     "bestQ": null,
+     "kwCount": 8,
+     "topKw": [
+      {
+       "q": "บัตรพลังงาน",
        "clicks": 0,
-       "impressions": 33,
-       "position": 8.7
+       "impressions": 27,
+       "position": 7
+      },
+      {
+       "q": "ใบประจำต่อ",
+       "clicks": 0,
+       "impressions": 7,
+       "position": 9
+      },
+      {
+       "q": "บัตรกรมธุรกิจพลังงาน",
+       "clicks": 0,
+       "impressions": 6,
+       "position": 7.5
+      }
+     ]
+    },
+    {
+     "course": "ดับเพลิงขั้นต้น",
+     "cat": "การป้องกันและระงับอัคคีภัย",
+     "clicks": 28,
+     "prevClicks": 48,
+     "impressions": 739,
+     "position": 6.7,
+     "bestQ": {
+      "q": "อบรมดับเพลิงขั้นต้น ฟรี 2569",
+      "clicks": 19,
+      "impressions": 235,
+      "position": 3.7
+     },
+     "kwCount": 31,
+     "topKw": [
+      {
+       "q": "อบรมดับเพลิงขั้นต้น ฟรี 2569",
+       "clicks": 19,
+       "impressions": 235,
+       "position": 3.7
+      },
+      {
+       "q": "อบรมดับเพลิงขั้นต้น 2569",
+       "clicks": 3,
+       "impressions": 10,
+       "position": 4.2
+      },
+      {
+       "q": "อบรมดับเพลิงขั้นต้น",
+       "clicks": 0,
+       "impressions": 47,
+       "position": 19.8
       }
      ]
     }
    ],
    "intentKw": [
     {
-     "q": "อบรมโลตัส",
-     "clicks": 22,
-     "impressions": 54,
-     "position": 2.7,
-     "course": "G CP"
+     "q": "cp safety passport",
+     "clicks": 23,
+     "impressions": 237,
+     "position": 2.2,
+     "course": "/cp-safety-passport"
     },
     {
      "q": "อบรมช่างไฟฟ้าภายในอาคาร ระดับ 1",
-     "clicks": 21,
-     "impressions": 323,
-     "position": 2.8,
+     "clicks": 20,
+     "impressions": 255,
+     "position": 2.6,
      "course": "ช่างไฟฟ้า ระดับ 1"
     },
     {
      "q": "อบรมดับเพลิงขั้นต้น ฟรี 2569",
-     "clicks": 21,
-     "impressions": 305,
-     "position": 4.6,
+     "clicks": 19,
+     "impressions": 235,
+     "position": 3.7,
      "course": "ดับเพลิงขั้นต้น"
+    },
+    {
+     "q": "อบรม tsm",
+     "clicks": 16,
+     "impressions": 253,
+     "position": 4.5,
+     "course": "TSM 6 ชั่วโมง"
+    },
+    {
+     "q": "cp passport",
+     "clicks": 14,
+     "impressions": 134,
+     "position": 2.1,
+     "course": "/cp-safety-passport"
     },
     {
      "q": "อบรมไฟฟ้าระดับ 1",
-     "clicks": 17,
-     "impressions": 224,
-     "position": 2.9,
+     "clicks": 14,
+     "impressions": 154,
+     "position": 2.6,
      "course": "ช่างไฟฟ้า ระดับ 1"
     },
     {
-     "q": "จป หัวหน้างาน",
+     "q": "อบรม adr",
      "clicks": 13,
-     "impressions": 432,
-     "position": 3,
-     "course": "จป.หัวหน้างาน"
-    },
-    {
-     "q": "อบรมดับเพลิงขั้นต้น",
-     "clicks": 11,
-     "impressions": 795,
-     "position": 6.2,
-     "course": "ดับเพลิงขั้นต้น"
-    },
-    {
-     "q": "อบรมช่างไฟฟ้าภายในอาคาร",
-     "clicks": 10,
-     "impressions": 133,
-     "position": 2.8,
-     "course": "ช่างไฟฟ้า ระดับ 1"
+     "impressions": 67,
+     "position": 2.6,
+     "course": "หน้ารวม/หมวด /courses/adr-tsm"
     },
     {
      "q": "อบรมไฟฟ้าภายในอาคาร ระดับ 1",
-     "clicks": 10,
-     "impressions": 114,
-     "position": 2.1,
+     "clicks": 13,
+     "impressions": 117,
+     "position": 1.9,
      "course": "ช่างไฟฟ้า ระดับ 1"
     },
     {
      "q": "อบรมที่สูง",
-     "clicks": 9,
-     "impressions": 331,
-     "position": 5,
+     "clicks": 10,
+     "impressions": 166,
+     "position": 5.1,
      "course": "ความปลอดภัยในงานที่สูง"
     },
     {
-     "q": "อบรม tsm",
-     "clicks": 9,
-     "impressions": 93,
-     "position": 8,
-     "course": "TSM 6 ชั่วโมง"
+     "q": "อบรมโลตัส",
+     "clicks": 10,
+     "impressions": 20,
+     "position": 1.5,
+     "course": "G CP"
+    },
+    {
+     "q": "อบรม ผู้ควบคุมระบบ ทำความ เย็น 2569",
+     "clicks": 8,
+     "impressions": 30,
+     "position": 2.9,
+     "course": "ก๊าซแอมโมเนีย"
+    },
+    {
+     "q": "อบรมไฟฟ้าภายในอาคาร",
+     "clicks": 8,
+     "impressions": 105,
+     "position": 3.3,
+     "course": "ช่างไฟฟ้า ระดับ 1"
     }
    ],
-   "brandClicks": 559,
-   "attributedClicks": 1138,
+   "brandClicks": 403,
+   "attributedClicks": 772,
    "ranking": {
-    "low": 3,
-    "edge": 2,
-    "page1": 15,
-    "good": 34
+    "low": 4,
+    "edge": 3,
+    "page1": 19,
+    "good": 29
    },
-   "coursesVisible": 54,
+   "coursesVisible": 55,
    "tiers": [
     {
      "course": "B CP",
      "cat": "ผู้รับเหมา CP",
-     "clicks": 1,
-     "impressions": 172,
-     "position": 71.7,
-     "recentPos": 78,
-     "recentImpr": 120,
-     "tier": "low",
-     "quiet": false
-    },
-    {
-     "course": "อับอากาศ - ผู้อนุญาต",
-     "cat": "อับอากาศ",
-     "clicks": 1,
-     "impressions": 262,
-     "position": 18.7,
-     "recentPos": 12.2,
-     "recentImpr": 165,
-     "tier": "low",
-     "quiet": false
-    },
-    {
-     "course": "คปอ.",
-     "cat": "จป & คปอ",
-     "clicks": 2,
-     "impressions": 100,
-     "position": 18.4,
-     "recentPos": 16.9,
-     "recentImpr": 22,
+     "clicks": 0,
+     "impressions": 76,
+     "position": 68.1,
+     "recentPos": 39.2,
+     "recentImpr": 17,
      "tier": "low",
      "quiet": false
     },
     {
      "course": "ดับเพลิง & อพยพหนีไฟ",
      "cat": "การป้องกันและระงับอัคคีภัย",
-     "clicks": 16,
-     "impressions": 1276,
-     "position": 11.3,
-     "recentPos": 14.5,
-     "recentImpr": 227,
-     "tier": "edge",
-     "quiet": false
-    },
-    {
-     "course": "อับอากาศ - ผู้ปฏิบัติงาน",
-     "cat": "อับอากาศ",
      "clicks": 7,
-     "impressions": 521,
-     "position": 10.1,
-     "recentPos": 9.5,
-     "recentImpr": 166,
-     "tier": "edge",
-     "quiet": false
-    },
-    {
-     "course": "R Trainer CP",
-     "cat": "Trainer CP",
-     "clicks": 1,
-     "impressions": 107,
-     "position": 9.6,
-     "recentPos": 12,
-     "recentImpr": 45,
-     "tier": "page1",
-     "quiet": false
-    },
-    {
-     "course": "Trainer -G",
-     "cat": "Trainer AIS",
-     "clicks": 3,
-     "impressions": 121,
-     "position": 7.7,
-     "recentPos": 9.1,
-     "recentImpr": 36,
-     "tier": "page1",
-     "quiet": false
-    },
-    {
-     "course": "refresh G AIS",
-     "cat": "ผู้รับเหมา AIS",
-     "clicks": 2,
-     "impressions": 64,
-     "position": 7.1,
-     "recentPos": 7.1,
-     "recentImpr": 23,
-     "tier": "page1",
+     "impressions": 203,
+     "position": 28.5,
+     "recentPos": 34.2,
+     "recentImpr": 88,
+     "tier": "low",
      "quiet": false
     },
     {
      "course": "Trainer -E",
      "cat": "Trainer AIS",
-     "clicks": 0,
-     "impressions": 42,
-     "position": 6.9,
-     "recentPos": 13.8,
-     "recentImpr": 28,
-     "tier": "page1",
+     "clicks": 1,
+     "impressions": 34,
+     "position": 24.6,
+     "recentPos": 8.8,
+     "recentImpr": 12,
+     "tier": "low",
      "quiet": true
     },
     {
      "course": "forklift",
      "cat": "การฝึกอบรมลูกจ้างซึ่งจะทำหน้าที่เป็นผู้ขับรถยก",
+     "clicks": 6,
+     "impressions": 294,
+     "position": 21.6,
+     "recentPos": 25.4,
+     "recentImpr": 181,
+     "tier": "low",
+     "quiet": false
+    },
+    {
+     "course": "อับอากาศ - ผู้ปฏิบัติงาน",
+     "cat": "อับอากาศ",
+     "clicks": 4,
+     "impressions": 218,
+     "position": 13.9,
+     "recentPos": 13.3,
+     "recentImpr": 108,
+     "tier": "edge",
+     "quiet": false
+    },
+    {
+     "course": "คปอ.",
+     "cat": "จป & คปอ",
+     "clicks": 0,
+     "impressions": 126,
+     "position": 11.8,
+     "recentPos": 11.7,
+     "recentImpr": 71,
+     "tier": "edge",
+     "quiet": false
+    },
+    {
+     "course": "refresh G AIS",
+     "cat": "ผู้รับเหมา AIS",
      "clicks": 1,
-     "impressions": 30,
-     "position": 6.7,
-     "recentPos": 7.4,
-     "recentImpr": 34,
-     "tier": "page1",
-     "quiet": true
+     "impressions": 51,
+     "position": 11.1,
+     "recentPos": 7,
+     "recentImpr": 28,
+     "tier": "edge",
+     "quiet": false
     },
     {
      "course": "E Trainer CP",
      "cat": "Trainer CP",
      "clicks": 1,
-     "impressions": 93,
-     "position": 6.7,
-     "recentPos": 6,
-     "recentImpr": 34,
+     "impressions": 41,
+     "position": 9.3,
+     "recentPos": 7.8,
+     "recentImpr": 26,
      "tier": "page1",
-     "quiet": false
+     "quiet": true
     },
     {
      "course": "EC Trainer CP",
      "cat": "Trainer CP",
-     "clicks": 1,
-     "impressions": 54,
-     "position": 6.4,
-     "recentPos": 6.3,
-     "recentImpr": 15,
+     "clicks": 0,
+     "impressions": 7,
+     "position": 8.4,
+     "recentPos": 4,
+     "recentImpr": 3,
+     "tier": "page1",
+     "quiet": true
+    },
+    {
+     "course": "ไฟฟ้ากรมสวัสดิ์",
+     "cat": "ช่างไฟฟ้า & ช่างแอร์",
+     "clicks": 8,
+     "impressions": 198,
+     "position": 8.1,
+     "recentPos": 5.6,
+     "recentImpr": 71,
      "tier": "page1",
      "quiet": false
     },
@@ -1038,9 +967,64 @@ window.REPORT = {
      "course": "A CP",
      "cat": "ผู้รับเหมา CP",
      "clicks": 1,
-     "impressions": 148,
-     "position": 6.4,
-     "recentPos": 5.7,
+     "impressions": 37,
+     "position": 7.9,
+     "recentPos": 9.6,
+     "recentImpr": 19,
+     "tier": "page1",
+     "quiet": true
+    },
+    {
+     "course": "Trainer -G",
+     "cat": "Trainer AIS",
+     "clicks": 1,
+     "impressions": 60,
+     "position": 7.3,
+     "recentPos": 6,
+     "recentImpr": 28,
+     "tier": "page1",
+     "quiet": false
+    },
+    {
+     "course": "อับอากาศ - ผู้อนุญาต",
+     "cat": "อับอากาศ",
+     "clicks": 2,
+     "impressions": 220,
+     "position": 7.1,
+     "recentPos": 5.9,
+     "recentImpr": 86,
+     "tier": "page1",
+     "quiet": false
+    },
+    {
+     "course": "อับอากาศ 4 ผู้",
+     "cat": "อับอากาศ",
+     "clicks": 3,
+     "impressions": 323,
+     "position": 7.1,
+     "recentPos": 7.4,
+     "recentImpr": 155,
+     "tier": "page1",
+     "quiet": false
+    },
+    {
+     "course": "EC CP",
+     "cat": "ผู้รับเหมา CP",
+     "clicks": 3,
+     "impressions": 45,
+     "position": 6.6,
+     "recentPos": 7.4,
+     "recentImpr": 27,
+     "tier": "page1",
+     "quiet": true
+    },
+    {
+     "course": "T CP",
+     "cat": "ผู้รับเหมา CP",
+     "clicks": 5,
+     "impressions": 63,
+     "position": 6.2,
+     "recentPos": 4.2,
      "recentImpr": 35,
      "tier": "page1",
      "quiet": false
@@ -1048,451 +1032,429 @@ window.REPORT = {
     {
      "course": "refresh E AIS",
      "cat": "ผู้รับเหมา AIS",
-     "clicks": 2,
-     "impressions": 109,
+     "clicks": 0,
+     "impressions": 74,
      "position": 6.1,
      "recentPos": 6.1,
-     "recentImpr": 47,
+     "recentImpr": 39,
      "tier": "page1",
      "quiet": false
     },
     {
-     "course": "การทำงานบนที่สูง เสาส่งสัญญาณ",
-     "cat": "งานบนที่สูง",
+     "course": "G Trainer CP",
+     "cat": "Trainer CP",
      "clicks": 8,
-     "impressions": 714,
-     "position": 6,
-     "recentPos": 5.4,
-     "recentImpr": 249,
+     "impressions": 99,
+     "position": 5.8,
+     "recentPos": 6.3,
+     "recentImpr": 57,
      "tier": "page1",
      "quiet": false
     },
     {
-     "course": "ผู้ปฏิบัติงาน ถังขนส่งก๊าซธรรมชาติเฉพาะพนักงานรับหรือจ่ายก๊าซธรรมชาติ",
-     "cat": "กรมธุรกิจพลังงาน",
-     "clicks": 0,
-     "impressions": 33,
-     "position": 5.9,
-     "recentPos": 7.5,
-     "recentImpr": 12,
-     "tier": "page1",
-     "quiet": true
-    },
-    {
-     "course": "T CP",
-     "cat": "ผู้รับเหมา CP",
+     "course": "R Trainer CP",
+     "cat": "Trainer CP",
      "clicks": 1,
-     "impressions": 141,
-     "position": 5.9,
-     "recentPos": 6.8,
-     "recentImpr": 60,
-     "tier": "page1",
-     "quiet": false
-    },
-    {
-     "course": "H CP",
-     "cat": "ผู้รับเหมา CP",
-     "clicks": 4,
-     "impressions": 203,
-     "position": 5.7,
-     "recentPos": 5.9,
-     "recentImpr": 53,
+     "impressions": 400,
+     "position": 5.8,
+     "recentPos": 6.1,
+     "recentImpr": 265,
      "tier": "page1",
      "quiet": false
     },
     {
      "course": "T AIS",
      "cat": "ผู้รับเหมา AIS",
-     "clicks": 6,
-     "impressions": 313,
-     "position": 5.6,
-     "recentPos": 5.5,
-     "recentImpr": 66,
+     "clicks": 5,
+     "impressions": 142,
+     "position": 5.5,
+     "recentPos": 5.7,
+     "recentImpr": 69,
      "tier": "page1",
      "quiet": false
     },
     {
-     "course": "EC CP",
+     "course": "ผู้ปฏิบัติงาน ถังขนส่งก๊าซธรรมชาติเฉพาะพนักงานรับหรือจ่ายก๊าซธรรมชาติ",
+     "cat": "กรมธุรกิจพลังงาน",
+     "clicks": 2,
+     "impressions": 32,
+     "position": 5.2,
+     "recentPos": 4.8,
+     "recentImpr": 19,
+     "tier": "page1",
+     "quiet": true
+    },
+    {
+     "course": "H CP",
      "cat": "ผู้รับเหมา CP",
-     "clicks": 8,
-     "impressions": 96,
-     "position": 3.5,
-     "recentPos": 4,
-     "recentImpr": 34,
+     "clicks": 5,
+     "impressions": 104,
+     "position": 5.1,
+     "recentPos": 5.7,
+     "recentImpr": 51,
      "tier": "page1",
      "quiet": false
     },
     {
-     "course": "อับอากาศ 4 ผู้",
-     "cat": "อับอากาศ",
-     "clicks": 19,
-     "impressions": 427,
-     "position": 10,
-     "recentPos": 7.7,
-     "recentImpr": 166,
+     "course": "R CP",
+     "cat": "ผู้รับเหมา CP",
+     "clicks": 3,
+     "impressions": 46,
+     "position": 4.9,
+     "recentPos": 4.6,
+     "recentImpr": 25,
+     "tier": "page1",
+     "quiet": true
+    },
+    {
+     "course": "DDT",
+     "cat": "Trainer CP",
+     "clicks": 8,
+     "impressions": 43,
+     "position": 4.5,
+     "recentPos": 3.9,
+     "recentImpr": 33,
+     "tier": "page1",
+     "quiet": true
+    },
+    {
+     "course": "SP CP",
+     "cat": "ผู้รับเหมา CP",
+     "clicks": 9,
+     "impressions": 230,
+     "position": 4.4,
+     "recentPos": 4.9,
+     "recentImpr": 157,
+     "tier": "page1",
+     "quiet": false
+    },
+    {
+     "course": "ความปลอดภัยในการทำงานที่สูงบนหลังคา",
+     "cat": "งานบนที่สูง",
+     "clicks": 9,
+     "impressions": 148,
+     "position": 4.3,
+     "recentPos": 3.6,
+     "recentImpr": 71,
+     "tier": "page1",
+     "quiet": false
+    },
+    {
+     "course": "Solar Cell",
+     "cat": "ความปลอดภัยในงานที่สูง โซล่าเซลล์",
+     "clicks": 27,
+     "impressions": 460,
+     "position": 7.9,
+     "recentPos": 7.6,
+     "recentImpr": 177,
      "tier": "good",
      "quiet": false
     },
     {
      "course": "จป.บริหาร",
      "cat": "จป & คปอ",
-     "clicks": 11,
-     "impressions": 475,
-     "position": 7.9,
-     "recentPos": 5.4,
-     "recentImpr": 191,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "Solar Cell",
-     "cat": "ความปลอดภัยในงานที่สูง โซล่าเซลล์",
-     "clicks": 42,
-     "impressions": 1186,
-     "position": 7.8,
-     "recentPos": 8.7,
-     "recentImpr": 252,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "จป.เทคนิค",
-     "cat": "จป & คปอ",
-     "clicks": 19,
-     "impressions": 717,
+     "clicks": 12,
+     "impressions": 542,
      "position": 7.5,
-     "recentPos": 6.1,
-     "recentImpr": 407,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "TSM 6 ชั่วโมง",
-     "cat": "ADR & TSM",
-     "clicks": 21,
-     "impressions": 576,
-     "position": 6.9,
-     "recentPos": 6.3,
-     "recentImpr": 219,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "ช่างแอร์ ระดับ 1",
-     "cat": "ช่างไฟฟ้า & ช่างแอร์",
-     "clicks": 35,
-     "impressions": 1004,
-     "position": 6.5,
-     "recentPos": 6.5,
-     "recentImpr": 359,
+     "recentPos": 6.7,
+     "recentImpr": 277,
      "tier": "good",
      "quiet": false
     },
     {
      "course": "ดับเพลิงขั้นต้น",
      "cat": "การป้องกันและระงับอัคคีภัย",
-     "clicks": 64,
-     "impressions": 2192,
-     "position": 6.5,
-     "recentPos": 6.4,
-     "recentImpr": 894,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "ADR - พื้นฐาน",
-     "cat": "ADR & TSM",
-     "clicks": 48,
-     "impressions": 1412,
-     "position": 6.3,
-     "recentPos": 6.5,
-     "recentImpr": 432,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "ต่ออายุต่อบัตร",
-     "cat": "กรมธุรกิจพลังงาน",
-     "clicks": 25,
-     "impressions": 766,
-     "position": 6.3,
-     "recentPos": 6.7,
-     "recentImpr": 360,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "TSM 18 ชั่วโมง",
-     "cat": "ADR & TSM",
-     "clicks": 36,
-     "impressions": 1089,
-     "position": 6.2,
-     "recentPos": 6,
-     "recentImpr": 431,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "TSM ทบทวน 3 ชั่วโมง",
-     "cat": "ADR & TSM",
-     "clicks": 62,
-     "impressions": 734,
-     "position": 6.1,
-     "recentPos": 5.1,
-     "recentImpr": 175,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "ไฟฟ้ากรมสวัสดิ์",
-     "cat": "ช่างไฟฟ้า & ช่างแอร์",
-     "clicks": 10,
-     "impressions": 401,
-     "position": 5.9,
-     "recentPos": 6,
-     "recentImpr": 136,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "ก๊าซแอมโมเนีย",
-     "cat": "กรมโรงงานอุตสาหกรรม",
-     "clicks": 83,
-     "impressions": 553,
-     "position": 5.8,
-     "recentPos": 6.4,
-     "recentImpr": 165,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "ช่างไฟฟ้า ระดับ 1",
-     "cat": "ช่างไฟฟ้า & ช่างแอร์",
-     "clicks": 435,
-     "impressions": 11250,
-     "position": 5.8,
-     "recentPos": 5.7,
-     "recentImpr": 3522,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "สถานที่ใช้ LPG",
-     "cat": "กรมธุรกิจพลังงาน",
-     "clicks": 347,
-     "impressions": 2431,
-     "position": 5.7,
-     "recentPos": 6.7,
-     "recentImpr": 710,
+     "clicks": 28,
+     "impressions": 739,
+     "position": 6.7,
+     "recentPos": 6.9,
+     "recentImpr": 358,
      "tier": "good",
      "quiet": false
     },
     {
      "course": "จป.หัวหน้างาน",
      "cat": "จป & คปอ",
-     "clicks": 54,
-     "impressions": 2238,
-     "position": 5.6,
-     "recentPos": 5,
-     "recentImpr": 846,
+     "clicks": 33,
+     "impressions": 1304,
+     "position": 6.4,
+     "recentPos": 6.7,
+     "recentImpr": 601,
      "tier": "good",
      "quiet": false
     },
     {
-     "course": "โรยตัว",
-     "cat": "งานบนที่สูง",
-     "clicks": 46,
-     "impressions": 1121,
-     "position": 5.6,
-     "recentPos": 5.6,
-     "recentImpr": 403,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "ร้านจำหน่ายและโรงเก็บ LPG",
-     "cat": "กรมธุรกิจพลังงาน",
-     "clicks": 37,
-     "impressions": 383,
-     "position": 5.6,
-     "recentPos": 5.7,
-     "recentImpr": 92,
+     "course": "จป.เทคนิค",
+     "cat": "จป & คปอ",
+     "clicks": 22,
+     "impressions": 721,
+     "position": 6.2,
+     "recentPos": 7.2,
+     "recentImpr": 229,
      "tier": "good",
      "quiet": false
     },
     {
      "course": "ADR - พื้นฐาน+แท๊งค์",
      "cat": "ADR & TSM",
-     "clicks": 31,
-     "impressions": 626,
-     "position": 5.5,
-     "recentPos": 4.9,
-     "recentImpr": 219,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "ความปลอดภัยในงานที่สูง",
-     "cat": "งานบนที่สูง",
-     "clicks": 103,
-     "impressions": 2394,
-     "position": 5.4,
-     "recentPos": 5,
-     "recentImpr": 912,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "ความปลอดภัยในการทำงานที่สูงบนหลังคา",
-     "cat": "งานบนที่สูง",
      "clicks": 10,
-     "impressions": 309,
-     "position": 5,
-     "recentPos": 5.3,
-     "recentImpr": 98,
+     "impressions": 214,
+     "position": 6.1,
+     "recentPos": 6.1,
+     "recentImpr": 84,
      "tier": "good",
      "quiet": false
     },
     {
-     "course": "สถานีบริการน้ำมัน",
+     "course": "ร้านจำหน่ายและโรงเก็บ LPG",
      "cat": "กรมธุรกิจพลังงาน",
-     "clicks": 132,
-     "impressions": 1520,
-     "position": 4.8,
-     "recentPos": 4.5,
-     "recentImpr": 376,
+     "clicks": 20,
+     "impressions": 166,
+     "position": 6,
+     "recentPos": 5.8,
+     "recentImpr": 79,
      "tier": "good",
      "quiet": false
     },
     {
-     "course": "SP CP",
-     "cat": "ผู้รับเหมา CP",
-     "clicks": 17,
-     "impressions": 345,
-     "position": 4.7,
-     "recentPos": 4.9,
-     "recentImpr": 94,
+     "course": "การทำงานบนที่สูง เสาส่งสัญญาณ",
+     "cat": "งานบนที่สูง",
+     "clicks": 13,
+     "impressions": 448,
+     "position": 5.8,
+     "recentPos": 6,
+     "recentImpr": 230,
      "tier": "good",
      "quiet": false
     },
     {
-     "course": "G Trainer CP",
-     "cat": "Trainer CP",
-     "clicks": 14,
-     "impressions": 122,
-     "position": 4.7,
-     "recentPos": 4.9,
-     "recentImpr": 51,
+     "course": "ADR - พื้นฐาน",
+     "cat": "ADR & TSM",
+     "clicks": 26,
+     "impressions": 1152,
+     "position": 5.7,
+     "recentPos": 5.6,
+     "recentImpr": 564,
      "tier": "good",
      "quiet": false
     },
     {
-     "course": "สถานที่เก็บรักษาน้ำมัน",
+     "course": "TSM 18 ชั่วโมง",
+     "cat": "ADR & TSM",
+     "clicks": 26,
+     "impressions": 769,
+     "position": 5.7,
+     "recentPos": 5.9,
+     "recentImpr": 366,
+     "tier": "good",
+     "quiet": false
+    },
+    {
+     "course": "ต่ออายุต่อบัตร",
      "cat": "กรมธุรกิจพลังงาน",
-     "clicks": 150,
-     "impressions": 1314,
-     "position": 4.7,
-     "recentPos": 4.3,
-     "recentImpr": 345,
+     "clicks": 32,
+     "impressions": 933,
+     "position": 5.7,
+     "recentPos": 5.8,
+     "recentImpr": 598,
      "tier": "good",
      "quiet": false
     },
     {
-     "course": "G CP",
-     "cat": "ผู้รับเหมา CP",
-     "clicks": 97,
-     "impressions": 1632,
-     "position": 4.6,
-     "recentPos": 4.1,
-     "recentImpr": 509,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "E CP",
-     "cat": "ผู้รับเหมา CP",
-     "clicks": 46,
-     "impressions": 693,
-     "position": 4.6,
-     "recentPos": 4,
-     "recentImpr": 219,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "H AIS",
-     "cat": "ผู้รับเหมา AIS",
+     "course": "ช่างแอร์ ระดับ 1",
+     "cat": "ช่างไฟฟ้า & ช่างแอร์",
      "clicks": 28,
-     "impressions": 685,
-     "position": 4.5,
-     "recentPos": 4.2,
-     "recentImpr": 187,
+     "impressions": 635,
+     "position": 5.5,
+     "recentPos": 5.6,
+     "recentImpr": 319,
      "tier": "good",
      "quiet": false
     },
     {
-     "course": "สถานีบรรจุ LPG",
-     "cat": "กรมธุรกิจพลังงาน",
-     "clicks": 49,
-     "impressions": 696,
-     "position": 4.3,
-     "recentPos": 3.6,
-     "recentImpr": 208,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "R CP",
-     "cat": "ผู้รับเหมา CP",
-     "clicks": 11,
-     "impressions": 121,
-     "position": 4.3,
-     "recentPos": 4.8,
-     "recentImpr": 32,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "รถขนส่งน้ำมัน",
-     "cat": "กรมธุรกิจพลังงาน",
-     "clicks": 15,
-     "impressions": 120,
-     "position": 4.2,
-     "recentPos": 5.1,
-     "recentImpr": 41,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "G AIS",
-     "cat": "ผู้รับเหมา AIS",
-     "clicks": 56,
-     "impressions": 654,
-     "position": 4.1,
-     "recentPos": 3.7,
-     "recentImpr": 171,
-     "tier": "good",
-     "quiet": false
-    },
-    {
-     "course": "สถานที่ใช้ NG",
-     "cat": "กรมธุรกิจพลังงาน",
-     "clicks": 120,
-     "impressions": 1806,
-     "position": 4.1,
-     "recentPos": 4,
-     "recentImpr": 562,
+     "course": "ช่างไฟฟ้า ระดับ 1",
+     "cat": "ช่างไฟฟ้า & ช่างแอร์",
+     "clicks": 297,
+     "impressions": 6659,
+     "position": 5.4,
+     "recentPos": 5.2,
+     "recentImpr": 3077,
      "tier": "good",
      "quiet": false
     },
     {
      "course": "E AIS",
      "cat": "ผู้รับเหมา AIS",
-     "clicks": 35,
-     "impressions": 375,
+     "clicks": 18,
+     "impressions": 296,
+     "position": 5.3,
+     "recentPos": 5,
+     "recentImpr": 163,
+     "tier": "good",
+     "quiet": false
+    },
+    {
+     "course": "โรยตัว",
+     "cat": "งานบนที่สูง",
+     "clicks": 27,
+     "impressions": 674,
+     "position": 5.3,
+     "recentPos": 5.4,
+     "recentImpr": 355,
+     "tier": "good",
+     "quiet": false
+    },
+    {
+     "course": "TSM ทบทวน 3 ชั่วโมง",
+     "cat": "ADR & TSM",
+     "clicks": 37,
+     "impressions": 358,
+     "position": 5.1,
+     "recentPos": 5.1,
+     "recentImpr": 167,
+     "tier": "good",
+     "quiet": false
+    },
+    {
+     "course": "ความปลอดภัยในงานที่สูง",
+     "cat": "งานบนที่สูง",
+     "clicks": 61,
+     "impressions": 1493,
+     "position": 5,
+     "recentPos": 4.9,
+     "recentImpr": 712,
+     "tier": "good",
+     "quiet": false
+    },
+    {
+     "course": "H AIS",
+     "cat": "ผู้รับเหมา AIS",
+     "clicks": 11,
+     "impressions": 341,
+     "position": 5,
+     "recentPos": 5.1,
+     "recentImpr": 169,
+     "tier": "good",
+     "quiet": false
+    },
+    {
+     "course": "TSM 6 ชั่วโมง",
+     "cat": "ADR & TSM",
+     "clicks": 33,
+     "impressions": 691,
+     "position": 5,
+     "recentPos": 5,
+     "recentImpr": 335,
+     "tier": "good",
+     "quiet": false
+    },
+    {
+     "course": "E CP",
+     "cat": "ผู้รับเหมา CP",
+     "clicks": 45,
+     "impressions": 499,
+     "position": 4.7,
+     "recentPos": 4.5,
+     "recentImpr": 293,
+     "tier": "good",
+     "quiet": false
+    },
+    {
+     "course": "รถขนส่งน้ำมัน",
+     "cat": "กรมธุรกิจพลังงาน",
+     "clicks": 17,
+     "impressions": 149,
+     "position": 4.6,
+     "recentPos": 4.5,
+     "recentImpr": 97,
+     "tier": "good",
+     "quiet": false
+    },
+    {
+     "course": "สถานที่ใช้ NG",
+     "cat": "กรมธุรกิจพลังงาน",
+     "clicks": 112,
+     "impressions": 1027,
+     "position": 4.3,
+     "recentPos": 4.6,
+     "recentImpr": 591,
+     "tier": "good",
+     "quiet": false
+    },
+    {
+     "course": "สถานีบรรจุ LPG",
+     "cat": "กรมธุรกิจพลังงาน",
+     "clicks": 28,
+     "impressions": 391,
+     "position": 4.2,
+     "recentPos": 4.6,
+     "recentImpr": 162,
+     "tier": "good",
+     "quiet": false
+    },
+    {
+     "course": "ก๊าซแอมโมเนีย",
+     "cat": "กรมโรงงานอุตสาหกรรม",
+     "clicks": 53,
+     "impressions": 330,
+     "position": 4.1,
+     "recentPos": 4.3,
+     "recentImpr": 169,
+     "tier": "good",
+     "quiet": false
+    },
+    {
+     "course": "G AIS",
+     "cat": "ผู้รับเหมา AIS",
+     "clicks": 22,
+     "impressions": 314,
+     "position": 4,
+     "recentPos": 4,
+     "recentImpr": 166,
+     "tier": "good",
+     "quiet": false
+    },
+    {
+     "course": "สถานที่เก็บรักษาน้ำมัน",
+     "cat": "กรมธุรกิจพลังงาน",
+     "clicks": 114,
+     "impressions": 653,
+     "position": 4,
+     "recentPos": 3.8,
+     "recentImpr": 367,
+     "tier": "good",
+     "quiet": false
+    },
+    {
+     "course": "G CP",
+     "cat": "ผู้รับเหมา CP",
+     "clicks": 61,
+     "impressions": 787,
+     "position": 3.9,
+     "recentPos": 4,
+     "recentImpr": 430,
+     "tier": "good",
+     "quiet": false
+    },
+    {
+     "course": "สถานที่ใช้ LPG",
+     "cat": "กรมธุรกิจพลังงาน",
+     "clicks": 268,
+     "impressions": 1497,
+     "position": 3.8,
+     "recentPos": 3.5,
+     "recentImpr": 744,
+     "tier": "good",
+     "quiet": false
+    },
+    {
+     "course": "สถานีบริการน้ำมัน",
+     "cat": "กรมธุรกิจพลังงาน",
+     "clicks": 87,
+     "impressions": 786,
      "position": 3.5,
-     "recentPos": 2.9,
-     "recentImpr": 108,
+     "recentPos": 3.2,
+     "recentImpr": 395,
      "tier": "good",
      "quiet": false
     }
@@ -1500,128 +1462,208 @@ window.REPORT = {
    "locations": [
     [
      "chiangmai",
-     67,
-     575
+     38,
+     501
     ],
     [
      "hatyai",
-     51,
-     461
+     23,
+     318
     ],
     [
      "nonthaburi",
-     24,
-     576
+     18,
+     440
     ],
     [
      "khonkaen",
-     21,
-     187
+     8,
+     124
     ],
     [
      "online",
-     19,
-     157
-    ],
-    [
-     "korat",
-     12,
-     221
-    ],
-    [
-     "phitsanulok",
-     5,
-     73
+     8,
+     119
     ],
     [
      "rayong",
-     4,
-     147
+     7,
+     70
     ]
    ],
    "locationsPrev": [
     [
-     "hatyai",
-     47,
-     450
-    ],
-    [
-     "phitsanulok",
-     25,
-     217
-    ],
-    [
      "chiangmai",
-     22,
-     223
+     45,
+     405
+    ],
+    [
+     "hatyai",
+     34,
+     285
+    ],
+    [
+     "khonkaen",
+     20,
+     185
     ],
     [
      "nonthaburi",
-     12,
-     211
-    ],
-    [
-     "korat",
-     11,
-     130
-    ],
-    [
-     "suratthani",
-     11,
-     103
-    ],
-    [
-     "rayong",
-     6,
-     229
+     14,
+     344
     ],
     [
      "online",
-     3,
-     57
+     12,
+     96
     ],
     [
-     "chachoengsao",
+     "korat",
+     9,
+     142
+    ],
+    [
+     "phitsanulok",
+     4,
+     54
+    ],
+    [
+     "rayong",
+     3,
+     145
+    ],
+    [
+     "suratthani",
      0,
-     4
+     6
     ]
    ]
   },
 
   seoText: {
-    headline: '<em>SEO</em> ภาพรวม',
-    headline2: '<em>SEO</em> แยกตามหลักสูตร',
-    headline3: '<em>SEO</em> สถานะการติดอันดับ',
-    insights: [
-      '<b>ก.ย. = เดือนที่ได้คลิกจาก Google มากที่สุด</b> 3,637 คลิก (ส.ค. 3,094 · ก.ค. 2,441)',
-      '<b>49 จาก 54 หลักสูตร อันดับเฉลี่ยอยู่หน้าแรก</b> (วัดจากทุกคำค้นของหน้าหลักสูตร)',
-      '<b>หน้าจังหวัดโตต่อ</b> เชียงใหม่ 67 คลิก (จาก 22) · หาดใหญ่ 51 · ขอนแก่น 21 (ใหม่)',
-    ],
-    brandNote: '<b>Google ไม่เปิดเผยคำค้นของ ~75% ของคลิก</b> — ตารางคำค้นจึงครอบคลุมราว 1 ใน 4 ของคลิก ส่วนการนับคลิกต่อหลักสูตรใช้หน้าที่ถูกคลิกจริง จึงครบทุกคลิก · คำค้นชื่อบริษัทคิดเป็น 49% ของคลิกที่เห็นคำค้น',
-    movers: [
-      { q: 'อบรมดับเพลิงขั้นต้น', from: 36.3, to: 6.2, impr: 796, clicks: 11 },
-      { q: 'อบรมที่สูง', from: 23.2, to: 5.0, impr: 337, clicks: 9 },
-      { q: 'อบรมช่างแอร์', from: 25.9, to: 7.2, impr: 49, clicks: 2 },
-      { q: 'อบรม tsm', from: 16.0, to: 8.0, impr: 98, clicks: 10 },
-      { q: 'อบรมช่างไฟฟ้า', from: 14.3, to: 5.4, impr: 51, clicks: 2 },
-      { q: 'จป หัวหน้างาน', from: 6.4, to: 3.0, impr: 432, clicks: 13 },
-      { q: 'อบรม adr ออนไลน์', from: 4.8, to: 1.1, impr: 77, clicks: 15 },
-    ],
-    gaps: [
-      { q: 'อบรมดับเพลิงขั้นต้นและซ้อมอพยพหนีไฟ', pos: 52.8, recent: 49.9, impr: 34, course: 'ดับเพลิง & อพยพหนีไฟ' },
-      { q: 'อบรมดับเพลิงและอพยพหนีไฟ', pos: 47.9, recent: 46.3, impr: 27, course: 'ดับเพลิง & อพยพหนีไฟ' },
-      { q: 'อบรมหนีไฟ', pos: 47.2, recent: 53.4, impr: 29, course: 'ดับเพลิง & อพยพหนีไฟ' },
-      { q: 'อบรมดับเพลิง', pos: 41.3, recent: 55.5, impr: 31, course: 'ดับเพลิง & อพยพหนีไฟ' },
-      { q: 'สถานีแก๊ส lpg', pos: 23.6, recent: 22.8, impr: 30, course: 'สถานที่ใช้ LPG' },
-      { q: 'ความปลอดภัยออนไลน์ฟรี', pos: 23.5, recent: 18.4, impr: 33, course: 'หน้ารวมหลักสูตร' },
-      { q: 'อบรม จป หัวหน้างาน', pos: 20.5, recent: 20.6, impr: 58, course: 'จป.หัวหน้างาน' },
-      { q: 'สถานที่เก็บน้ำมัน', pos: 16.3, recent: 17.7, impr: 30, course: 'สถานที่เก็บรักษาน้ำมัน' },
-    ],
-    notRankingNotes: [
-      '<b>ควรทำก่อน:</b> เติมเนื้อหาหน้า "ดับเพลิง &amp; อพยพหนีไฟ" และ "คปอ." — คำค้นกลุ่มนี้ยังอยู่หน้า 3–5 และมีคนค้นทุกวัน',
-      '<b>B CP (บูมลิฟต์)</b> — Google จับคู่หน้านี้กับคำ "ลิฟต์บ้าน" จึงอยู่ลึก ต้องปรับข้อความหน้าให้ชัดว่าเป็นหลักสูตรอบรม',
-      '<b>อันดับเป็นค่าเฉลี่ยจากผู้ค้นจริงทุกคน</b> — ผลค้นหาบนเครื่องเรามักดีกว่า เพราะ Google ปรับผลตามประวัติการเข้าเว็บและตำแหน่งของผู้ค้น',
-    ],
-    tierRule: 'วัดจากอันดับเฉลี่ยของหน้าหลักสูตรใน Search Console (รวมทุกคำค้น รวมคำที่ Google ไม่เปิดเผย) 4 ก.ย. – 13 ต.ค. · ได้คลิกดี = อันดับ ≤ 10 และคลิก ≥ 10 · หน้าแรก = อันดับ ≤ 10 · ขอบหน้าแรก = อันดับ 10–15 · ยังไม่ขึ้นหน้าแรก = อันดับ > 15 · ล่าสุด = 1–15 ต.ค.',
+   "headline": "<em>SEO</em> ภาพรวม",
+   "headline2": "<em>SEO</em> แยกตามหลักสูตร",
+   "headline3": "<em>SEO</em> สถานะการติดอันดับ",
+   "insights": [
+    "<b>คลิกจาก Google ทรงตัว</b> 109 คลิก/วัน เท่ารอบก่อน · ต.ค. 3,221 คลิก (ก.ย. 3,637 สูงสุด) · 1–11 พ.ย. กลับมา 118 คลิก/วัน",
+    "<b>หน้าหลักสูตรได้คลิกเพิ่ม +9%</b> (1,661 จาก 1,517) — 4 หลักสูตรกรมธุรกิจพลังงานโตทุกหน้า +17% ถึง +47%",
+    "<b>48 จาก 55 หลักสูตร อันดับเฉลี่ยอยู่หน้าแรก</b> (รอบก่อน 49 จาก 54) · ยังไม่ขึ้นหน้าแรก 4 หลักสูตร"
+   ],
+   "brandNote": "<b>Google ไม่เปิดเผยคำค้นของ ~74% ของคลิก</b> — ตารางคำค้นจึงครอบคลุมราว 1 ใน 4 ของคลิก ส่วนการนับคลิกต่อหลักสูตรใช้หน้าที่ถูกคลิกจริง จึงครบทุกคลิก · คำค้นชื่อบริษัทคิดเป็น 52% ของคลิกที่เห็นคำค้น",
+   "movers": [
+    {
+     "q": "อบรม จป บริหาร",
+     "from": 29.3,
+     "to": 12.2,
+     "impr": 40,
+     "clicks": 1
+    },
+    {
+     "q": "r training",
+     "from": 13.4,
+     "to": 5.8,
+     "impr": 177,
+     "clicks": 0
+    },
+    {
+     "q": "ช่างไฟฟ้าอุตสาหกรรม",
+     "from": 13,
+     "to": 7.2,
+     "impr": 29,
+     "clicks": 0
+    },
+    {
+     "q": "confined space training",
+     "from": 10.1,
+     "to": 3.3,
+     "impr": 24,
+     "clicks": 0
+    },
+    {
+     "q": "อบรม ais",
+     "from": 8.1,
+     "to": 3.4,
+     "impr": 20,
+     "clicks": 2
+    },
+    {
+     "q": "ไฟฟ้าภายในอาคาร ระดับ 1",
+     "from": 7.2,
+     "to": 3.3,
+     "impr": 25,
+     "clicks": 0
+    },
+    {
+     "q": "อบรม tsm",
+     "from": 6.4,
+     "to": 4.5,
+     "impr": 253,
+     "clicks": 16
+    }
+   ],
+   "gaps": [
+    {
+     "q": "อบรมโฟล์คลิฟท์",
+     "pos": 47.2,
+     "recent": 41.9,
+     "impr": 33,
+     "course": "forklift"
+    },
+    {
+     "q": "อบรมดับเพลิงขั้นต้นและซ้อมอพยพหนีไฟ",
+     "pos": 45.3,
+     "recent": 43.4,
+     "impr": 29,
+     "course": "ดับเพลิง & อพยพหนีไฟ"
+    },
+    {
+     "q": "อบรมอัคคีภัย",
+     "pos": 43.6,
+     "recent": 38.7,
+     "impr": 29,
+     "course": "หน้าหมวดอัคคีภัย"
+    },
+    {
+     "q": "อบรมดับเพลิงและอพยพหนีไฟ",
+     "pos": 43.6,
+     "recent": 41.1,
+     "impr": 26,
+     "course": "ดับเพลิง & อพยพหนีไฟ"
+    },
+    {
+     "q": "อบรมหนีไฟ",
+     "pos": 41.2,
+     "recent": 39.1,
+     "impr": 33,
+     "course": "ดับเพลิง & อพยพหนีไฟ"
+    },
+    {
+     "q": "ความปลอดภัยออนไลน์ฟรี",
+     "pos": 26.1,
+     "recent": 29.9,
+     "impr": 28,
+     "course": "หน้ารวมหลักสูตร"
+    },
+    {
+     "q": "อบรม จป หัวหน้างาน",
+     "pos": 25,
+     "recent": 23.9,
+     "impr": 28,
+     "course": "จป.หัวหน้างาน"
+    },
+    {
+     "q": "อบรมดับเพลิงขั้นต้น",
+     "pos": 19.8,
+     "recent": 18,
+     "impr": 47,
+     "course": "ดับเพลิงขั้นต้น"
+    }
+   ],
+   "notRankingNotes": [
+    "<b>ควรทำก่อน:</b> เติมเนื้อหาหน้า \"ดับเพลิง &amp; อพยพหนีไฟ\" และ \"forklift\" — คำค้นกลุ่มนี้ยังอยู่หน้า 3–5 ทั้งที่มีคนค้นทุกวัน",
+    "<b>\"อบรมดับเพลิงขั้นต้น\" ตกจากอันดับ 5.9 → 19.8</b> — แต่ \"อบรมดับเพลิงขั้นต้น ฟรี 2569\" อยู่อันดับ 3.7 และได้คลิกมากที่สุดของหน้านี้ (19 คลิก)",
+    "<b>อันดับเป็นค่าเฉลี่ยจากผู้ค้นจริงทุกคน</b> — ผลค้นหาบนเครื่องเรามักดีกว่า เพราะ Google ปรับผลตามประวัติการเข้าเว็บและตำแหน่งของผู้ค้น"
+   ],
+   "tierRule": "วัดจากอันดับเฉลี่ยของหน้าหลักสูตรใน Search Console (รวมทุกคำค้น รวมคำที่ Google ไม่เปิดเผย) 16 ต.ค. – 11 พ.ย. · ได้คลิกดี = อันดับ ≤ 10 และคลิก ≥ 10 · หน้าแรก = อันดับ ≤ 10 · ขอบหน้าแรก = อันดับ 10–15 · ยังไม่ขึ้นหน้าแรก = อันดับ > 15 · ล่าสุด = 29 ต.ค. – 11 พ.ย."
   },
 };
