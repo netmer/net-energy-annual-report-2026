@@ -2,7 +2,7 @@
    เด็ครายงานฝ่าย IT: พื้นกรมไล่เฉดกับแสงนีออน แล้วเป็นสี Aqua Splash (สีประจำปี 2027) ตอนเข้าแผนปีหน้า
    ตัวหนังสือวางบนพื้นโดยตรง ไม่มีกรอบการ์ด สีเปลี่ยนตาม data-tone ของเวที
    ============================================================ */
-:root { --night: radial-gradient(56% 66% at 68% 54%, #2fa9c84d 0, #2fa9c800 100%), linear-gradient(150deg, #0b1c50 0, #071236 100%); --aqua: linear-gradient(145deg, #a8e0e0 0, #85CED1 52%, #5db3bf 100%); --ease: cubic-bezier(.18, .84, .24, 1); --s: 1; }
+:root { --night: radial-gradient(56% 66% at 68% 54%, #2fa9c84d 0, #2fa9c800 100%), linear-gradient(150deg, #0b1c50 0, #071236 100%); --aqua: url(../assets/city/ripple.webp) 50% 100% / cover, linear-gradient(90deg, #2a94a24d 0, #2a94a200 40%, #2a94a200 60%, #2a94a24d 100%), linear-gradient(180deg, #2a94a24d 0, #2a94a200 34%), #85CED1; --ease: cubic-bezier(.18, .84, .24, 1); --s: 1; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; overflow: hidden; background: #081440; transition: background 2.2s ease; }
 html[data-tone="dawn"], html[data-tone="dawn"] body { background: #85CED1; }
@@ -12,7 +12,7 @@ svg.lucide { width: 1em; height: 1em; display: block; }
 
 #stage { --water: #0a1a4a; --ink: #eef4ff; --ink2: #b4c4ea; --ink3: #93a6d6; --hot: #85CED1; --line: rgba(180, 200, 240, .34); --cp: #e0679c; --ais: #3a86ff; --oth: #2bbd84;
   position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform: translate(-50%, -50%) scale(var(--s)); overflow: hidden; color: var(--ink); background: var(--night); }
-html[data-tone="dawn"] #stage { --water: #92d5d7; --ink: #0b1a44; --ink2: #24406b; --ink3: #2b4a75; --hot: #124a9e; --line: rgba(11, 26, 68, .42); }
+html[data-tone="dawn"] #stage { --water: #1d7f8e; --ink: #fff; --ink2: #fff; --ink3: #fff; --hot: #fff; --line: rgba(255, 255, 255, .5); }
 #lights, #neon, #plat, #sky, #veil, #slides, .slide { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; }
 #lights, #neon, #plat, #sky { pointer-events: none; }
 @property --r { syntax: '<length>'; inherits: false; initial-value: 0px; }
@@ -30,9 +30,10 @@ html[data-tone="dawn"] #day, html[data-tone="dawn"] #sky { --r: 2240px; opacity:
 #veil .left { --m: linear-gradient(90deg, #000 0, #000000f2 30%, transparent 62%); }
 #veil .right { --m: linear-gradient(270deg, #000 0, #000000f2 30%, transparent 62%); }
 #veil .top { --m: linear-gradient(180deg, #000 0, #000000e6 18%, transparent 44%); }
-#veil .dleft, #veil .dtop { background: var(--aqua); }
-#veil .dleft { --m: linear-gradient(90deg, #000 0, #000000f2 24%, transparent 54%); }
-#veil .dtop { --m: linear-gradient(180deg, #000 0, #000000f0 24%, transparent 52%); }
+#veil .dleft { background: var(--aqua); }
+#veil .dtop { background: linear-gradient(180deg, #2a94a24d 0, #2a94a24d 36%, #2a94a200 58%); }
+#veil .dleft { --m: linear-gradient(90deg, #000 0, #000 30%, transparent 56%); }
+#veil .dtop { -webkit-mask-image: none; mask-image: none; }
 #stage[data-veil="left"] #veil .left, #stage[data-veil="right"] #veil .right, #stage[data-veil="top"] #veil .top, #stage[data-veil="dleft"] #veil .dleft, #stage[data-veil="dtop"] #veil .dtop { opacity: 1; }
 
 /* ---------- แถบบนและเส้นทางด้านล่าง */
@@ -270,6 +271,14 @@ h2 { font-size: 54px; }
 .slide.off #barcode { opacity: 0; transition: opacity .3s; }
 
 /* ---------- แผนปีหน้า */
+/* Aqua Splash คู่กับตัวหนังสือสีขาวตัวหนา มีเงาสีน้ำทะเลเข้มบาง ๆ ให้อ่านชัดจากไกล */
+html[data-tone="dawn"] .slide, html[data-tone="dawn"] #chrome { font-weight: 600; text-shadow: 0 1px 2px #0f5c68b3, 0 0 6px #17707e8c, 0 0 18px #1d7f8e80; }
+html[data-tone="dawn"] :is(h1, h2, h3) { font-weight: 700; }
+html[data-tone="dawn"] :is(h1 small, h3 small, .lead, .hour time, #chapters button, #tools span) { font-weight: 600; }
+html[data-tone="dawn"] .pin p { font-size: 20px; } html[data-tone="dawn"] .pin h3 { font-size: 27px; } html[data-tone="dawn"] .note { font-size: 18px; }
+html[data-tone="dawn"] .q li { font-size: 20px; }
+html[data-tone="dawn"] .leads path { stroke-opacity: 1; stroke-width: 2; } html[data-tone="dawn"] .leads .core { stroke: #1d7f8e; stroke-width: 2; }
+html[data-tone="dawn"] #steps circle:not(.set) { fill: #3796a3; }
 #steps { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-events: none; }
 #steps path { fill: none; stroke: var(--hot); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.7s cubic-bezier(.4, .1, .3, 1) calc(var(--hold, 0s) + .9s); }
 .slide.on.go #steps path { stroke-dashoffset: 0; }

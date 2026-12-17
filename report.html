@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/icons/net-logo.png">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
-  :root { --ink: #0b1a44; --ink2: #43557f; --line: #d3ddf0; --sea: linear-gradient(160deg, #a8e0e0 0, #85CED1 55%, #62b7c2 100%); --hot: #124a9e; --cp: #c9507f; --ais: #2a6fdb; --oth: #1f9a73; }
+  :root { --ink: #0b1a44; --ink2: #43557f; --line: #d3ddf0; --sea: url(assets/city/ripple.webp) 100% 100% / auto 100%, linear-gradient(180deg, #2a94a273 0, #2a94a200 42%, #2a94a200 72%, #2a94a280 100%), #85CED1; --hot: #124a9e; --cp: #c9507f; --ais: #2a6fdb; --oth: #1f9a73; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Bai Jamjuree', 'Leelawadee UI', 'Noto Sans Thai', sans-serif; color: var(--ink); background: #e3eaf6; font-size: 10.6pt; line-height: 1.62; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .page { width: 210mm; min-height: 297mm; margin: 8mm auto; background: #fff; padding: 17mm 18mm 18mm; position: relative; box-shadow: 0 6px 30px rgba(11, 26, 68, .14); }
@@ -29,6 +29,7 @@
   tr { break-inside: avoid; }
   tfoot td { font-weight: 600; border-bottom: 0; border-top: 1pt solid var(--ink); }
   .cover { padding: 0; overflow: hidden; background: var(--sea); }
+  .cover { color: #fff; font-weight: 600; text-shadow: 0 .3mm .6mm #0f5c6899, 0 0 2mm #1d7f8e80; } .cover h1 { font-weight: 700; } .cover h1 small { font-weight: 600; }
   .cover .txt { padding: 24mm 20mm 0; }
   .cover img.logo { height: 9mm; border-radius: 1.4mm; display: block; margin-bottom: 18mm; }
   .cover .city { position: absolute; left: -12mm; width: 234mm; top: 92mm; }
@@ -36,7 +37,7 @@
   .facts b { display: block; font-size: 21pt; font-weight: 600; line-height: 1.2; }
   .facts span { font-size: 9.6pt; color: #1f3560; line-height: 1.45; display: block; }
   .inline { position: static; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; margin: 2mm 0 5mm; }
-  .inline span { color: var(--ink2); }
+  .inline span { color: var(--ink2); } .cover .facts b { font-weight: 700; } .cover .facts span { color: #fff; }
   .bars { display: grid; grid-template-columns: 12mm 1fr 14mm; gap: 1.3mm 3mm; align-items: center; font-size: 9.4pt; margin: 2mm 0 3mm; }
   .bars div { display: flex; gap: .5mm; height: 4.2mm; }
   .bars i { display: block; height: 100%; border-radius: .4mm; }
