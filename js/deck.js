@@ -54,8 +54,8 @@
   function go(i, instant) {
     i = Math.max(0, Math.min(slides.length - 1, i)); if (i === cur) return; const old = slides[cur], s = slides[i], quick = still || instant; cur = i;
     slides.forEach(x => { if (x !== old) x.classList.remove('off'); }); if (old) { old.classList.remove('on', 'go'); if (!quick) { old.classList.add('off'); setTimeout(() => old.classList.remove('off'), 560); } }
-    const dur = City.fly(specOf(s), quick), tone = s.dataset.tone || 'dusk', turned = html.dataset.tone !== tone; html.dataset.tone = tone; if (turned && tone === 'dusk' && !quick) { $$('#day,#sky').forEach(e => e.classList.add('out')); setTimeout(() => $$('#day,#sky').forEach(e => e.classList.remove('out')), 2200); } s.style.setProperty('--hold', turned && !quick ? '1.25s' : '0s'); stage.dataset.veil = s.dataset.veil || ''; City.lamp(tone === 'dawn' ? 0 : 1); City.hush('hush' in s.dataset ? 1 : 0);
-    s.style.setProperty('--land', quick ? '0s' : `${Math.max(.5, dur / 1000 * .78).toFixed(2)}s`);
+    const dur = City.fly(specOf(s), quick), tone = s.dataset.tone || 'dusk', turned = html.dataset.tone !== tone; html.dataset.tone = tone; City.tone(tone === 'dawn', quick); s.style.setProperty('--hold', turned && !quick ? '1.25s' : '0s'); stage.dataset.veil = s.dataset.veil || ''; City.lamp(tone === 'dawn' ? 0 : 1); City.hush('hush' in s.dataset ? 1 : 0);
+    s.style.setProperty('--land', quick ? '0s' : `${Math.max(.5, dur / 1000 * .84).toFixed(2)}s`);
     clearTimeout(timer); s.classList.add('on'); const show = () => { if (slides[cur] === s) s.classList.add('go'); };
     if (quick) { City.setForm(Forms.get(s.dataset.form), true); City.setFlow(Flows.get(s.dataset.flow), 0); show(); City.paint(); } else { void s.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(show)); City.setFlow(Flows.get(s.dataset.flow), 2600); const f = Forms.get(s.dataset.form); timer = setTimeout(() => City.setForm(f, false), f ? 260 : 0); }
     const ch = +s.dataset.ch || 0; chapters.forEach((b, k) => b.classList.toggle('on', k === ch && i > 0)); road.style.transform = `scaleX(${i / (slides.length - 1)})`; num.textContent = `${i + 1} / ${slides.length}`; document.title = `${s.dataset.title} | รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569`;
@@ -89,11 +89,22 @@
   let tx = null; stage.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true }); stage.addEventListener('touchend', e => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 50) d < 0 ? next() : prev(); }, { passive: true });
   addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1)); if (n) go(n - 1); });
 
+  // ---------- วาดทุกหน้าผ่าน ๆ หนึ่งรอบหลังม่านตอนโหลด การ์ดจอจะได้เตรียมคำสั่งวาดไว้ก่อน เปิดจริงแล้วไม่สะดุด
+  const tick = () => new Promise(r => requestAnimationFrame(r));
+  async function warm() {
+    const c = document.createElement('div'); c.id = 'curtain'; document.body.append(c); await Promise.all($$('.slide img').map(i => i.decode ? i.decode().catch(() => 0) : 0));
+    const until = performance.now() + 6000;
+    for (const s of slides) {
+      if (performance.now() > until) break; if (s.dataset.tone) html.dataset.tone = s.dataset.tone; stage.dataset.veil = s.dataset.veil || ''; s.classList.add('on'); await tick(); s.classList.add('go'); await tick(); html.classList.add('still'); await tick(); s.classList.remove('on', 'go'); html.classList.remove('still');
+    }
+    await City.warm(tick); html.classList.add('still'); html.dataset.tone = 'dusk'; stage.dataset.veil = ''; await tick(); await tick(); html.classList.remove('still'); c.classList.add('gone'); setTimeout(() => c.remove(), 900);
+  }
+
   // ---------- เริ่ม: รอฟอนต์กับภาพเมืองก่อน แล้วบินเข้าหน้าแรก
-  City.init({ world: $('#world'), day: $('#day'), canvas: $('#lights'), neon: $('#neon'), plat: $('#plat'), scale: () => scale, still }); fit.ok = true;
-  const fonts = document.fonts ? Promise.all(['300', '400', '500', '600', '700'].flatMap(w => [document.fonts.load(`${w} 40px 'Bai Jamjuree'`, 'กขฟ'), document.fonts.load(`${w} 40px 'Bai Jamjuree'`, '0123')])) : Promise.resolve();
-  Promise.race([Promise.all([fonts, still ? City.ready() : City.first()]), new Promise(r => setTimeout(r, 6000))]).then(() => {
-    prepare(); const n = parseInt(location.hash.slice(1)) || 1; if (!still && n === 1) City.fly({ art: 'city', x: 800, y: 520, w: 520, dim: .0 }, true);
+  City.init({ world: $('#world'), day: $('#day'), sky: $('#sky'), canvas: $('#lights'), neon: $('#neon'), plat: $('#plat'), scale: () => scale, still }); fit.ok = true;
+  const here = slides[(parseInt(location.hash.slice(1)) || 1) - 1]; const fonts = document.fonts ? Promise.all(['300', '400', '500', '600', '700'].flatMap(w => [document.fonts.load(`${w} 40px 'Bai Jamjuree'`, 'กขฟ'), document.fonts.load(`${w} 40px 'Bai Jamjuree'`, '0123')])) : Promise.resolve();
+  Promise.race([Promise.all([fonts, still ? City.ready() : City.first().then(() => City.load(here && here.dataset.art || 'city'))]), new Promise(r => setTimeout(r, 6000))]).then(async () => {
+    prepare(); if (!still) await warm(); const n = parseInt(location.hash.slice(1)) || 1; if (!still && n === 1) City.fly({ art: 'city', x: 800, y: 520, w: 520, dim: .0 }, true);
     go(n - 1, n !== 1 && !still ? false : still); html.classList.add('ready'); window.__ready = true; if (!still) { const h = $('#hint'); setTimeout(() => cur === 0 && h.classList.add('show'), 3200); setTimeout(() => h.classList.remove('show'), 9000); }
   });
   window.Deck = { go: n => go(n - 1), get at() { return cur + 1; }, n: slides.length };

@@ -50,7 +50,7 @@
   .tag { white-space: nowrap; color: var(--hot); }
   .tools { position: fixed; right: 16px; top: 16px; display: flex; gap: 8px; z-index: 5; }
   .tools a, .tools button { font: 500 14px 'Bai Jamjuree', sans-serif; color: #fff; background: var(--ink); border: 0; border-radius: 8px; padding: 9px 16px; text-decoration: none; cursor: pointer; }
-  .small td, .small th { font-size: 8.3pt; padding: .62mm 1.2mm; }
+  .small td, .small th { font-size: 8.3pt; padding: .62mm 1.2mm; } .small th { white-space: nowrap; } #courses { gap: 6mm; } #courses td, #courses th { padding-left: .8mm; padding-right: .8mm; }
   .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm 5mm; margin-bottom: 2mm; }
   .shots img { display: block; width: 100%; height: 29mm; object-fit: cover; object-position: 0 0; border: .5pt solid #a9b9dd; border-radius: 1.2mm; }
   .shots figcaption { font-size: 8.8pt; line-height: 1.5; margin-top: 1mm; }
@@ -69,167 +69,178 @@
     <p style="margin-top:4mm">พร้อมสรุปทั้งปี 2569 และร่างแผนปี 2570</p>
   </div>
   <img class="city" src="assets/city/dawn.webp" alt="">
-  <div class="facts"><div><b>782</b><span>งานพัฒนาในรอบนี้</span></div><div><b>224</b><span>งานของม่อนในรอบนี้</span></div><div><b>2,728</b><span>งานพัฒนาทั้งปี</span></div><div><b>21,317</b><span>คลิกจาก Google ตั้งแต่ปลาย เม.ย.</span></div></div>
+  <div class="facts"><div><b>1,304</b><span>เลข CP ที่ระบบออกให้ตั้งแต่ 1 ธ.ค.</span></div><div><b>62,554</b><span>บัตรจากทุกศูนย์ใน CP PASSPORT ปีนี้</span></div><div><b>18,216</b><span>เอกสารจาก Document Flow ปีนี้</span></div><div><b>21,317</b><span>คลิกจาก Google ตั้งแต่ปลาย เม.ย.</span></div></div>
 </section>
 
-<section class="page">
+<section class="page tight">
   <h2>ผลงานรอบนี้</h2>
-  <p>รอบนี้มี 34 วัน ส่งงานขึ้นระบบ 782 งาน เป็นงานของ ELMER 322 งาน NET IT Hub 175 งาน และระบบอื่น 285 งาน รอบก่อนส่ง 427 งานใน 29 วัน</p>
-  <div class="facts inline"><div><b>224</b><span>งานของม่อน</span></div><div><b>1,304</b><span>เลข CP ที่ระบบออกให้</span></div><div><b>3,865</b><span>ครั้งที่สอบออนไลน์</span></div><div><b>93</b><span>คำขอแก้ไขที่ทำเสร็จ</span></div></div>
+  <p>รอบนี้มี 34 วัน ทีมทำงานพัฒนา 782 งาน เป็นของ ELMER 322 งาน NET IT Hub 175 งาน และระบบที่เหลือรวมกัน 285 งาน รอบก่อนมี 427 งานใน 29 วัน (แก้หรือเพิ่มระบบ 1 ครั้งนับเป็น 1 งาน)</p>
+  <div class="facts inline"><div><b>1,304</b><span>เลข CP ที่ระบบออกให้</span></div><div><b>3,865</b><span>ครั้งที่สอบออนไลน์</span></div><div><b>34</b><span>คน ใช้บัญชี Google ของบริษัทแล้ว</span></div><div><b>27</b><span>เครื่อง อัปเดตจากส่วนกลาง</span></div></div>
 
   <h3>ทีมพัฒนามีม่อนเข้ามาช่วย</h3>
-  <p>ม่อนเข้ามาช่วยดูแลระบบ ELMER ส่งงานชิ้นแรกเมื่อ 12 พ.ย. รอบนี้เขียนไป 224 งาน แบ่งเป็น ERP-Elmer 186 งาน เว็บ elmer-int.com 30 งาน และระบบอื่นของ ELMER 8 งาน ผู้ดูแลทีมเป็นคนตรวจและอนุมัติก่อนขึ้นระบบจริง</p>
+  <p>ม่อนเข้ามาช่วยดูแลระบบ ELMER เริ่มส่งงานเมื่อ 12 พ.ย. รอบนี้ทำไป 224 งาน แบ่งเป็น ERP-Elmer 186 งาน เว็บ elmer-int.com 30 งาน และระบบอื่นของ ELMER 8 งาน ผู้ดูแลทีมเป็นคนตรวจและอนุมัติก่อนเปิดให้ใช้จริง</p>
 
   <h3>เรื่องที่บอกไว้รอบก่อน</h3>
   <table class="text"><thead><tr><th style="width:62mm">เรื่อง</th><th>ผล</th></tr></thead><tbody>
     <tr><td>ออกเลข CP อัตโนมัติทุกศูนย์</td><td>เสร็จแล้ว เปิดใช้ 1 ธ.ค. ถึงวันนี้ออกไป 1,304 เลข</td></tr>
-    <tr><td>เพิ่มความปลอดภัยให้ระบบ</td><td>ตรวจแล้วทั้ง 4 ระบบ พนักงาน 34 คนย้ายมาใช้บัญชีบริษัท คอมพิวเตอร์ 27 เครื่องอัปเดตจากส่วนกลาง เรื่องนี้ทำต่อปีหน้า</td></tr>
+    <tr><td>เพิ่มความปลอดภัยให้ระบบ</td><td>พนักงาน 34 คนใช้บัญชี Google ของบริษัทเข้า ERP และ NETMER-Flow แล้ว คอมพิวเตอร์ 27 เครื่องอัปเดตจากส่วนกลาง เรื่องนี้ทำต่อปีหน้า</td></tr>
   </tbody></table>
 
   <h3>ERP</h3>
   <ul>
-    <li>ลงทะเบียนหน้าห้องด้วยมือถือ ถ่ายบัตรแล้วระบบหาชื่อในรอบให้ เน็ตหลุดก็เช็กชื่อต่อได้ รูปบัตรเข้ารหัสไว้ในเครื่องจนกว่าจะส่งเสร็จ เริ่มใช้ 16 ธ.ค.</li>
-    <li>เที่ยงตรง LINE ส่งสรุปเข้ากลุ่มว่าแต่ละรอบมีคนทั้งหมดกี่คน มากี่คน เลื่อนกี่คน เริ่มใช้ 15 ธ.ค.</li>
-    <li>เลขรุ่นระบบใส่ให้ หน้าตรวจรายคนเปิดเต็มจอได้ และเลือกให้การส่งข้อสอบนับเป็นการมาเรียนได้</li>
-    <li>แบบใบรับรองจัดเป็นโฟลเดอร์ ลองพิมพ์ก่อนได้ และเลือกใช้เลขไทยได้</li>
+    <li>เช็กชื่อหน้าห้องด้วยมือถือ ถ่ายบัตรประชาชนแล้วระบบหาชื่อให้ เน็ตหลุดก็เช็กชื่อต่อได้ ระหว่างรอเน็ต รูปบัตรถูกเข้ารหัสไว้ในเครื่อง เริ่มใช้ 16 ธ.ค.</li>
+    <li>หน้าตรวจเอกสารรายคนเปิดเต็มจอได้ ระบบบอกว่าแต่ละคนยังขาดอะไร</li>
+    <li>วันแรกของรอบอบรมมีช่องให้ติ๊กว่าเปิดวิดีโอครบ 3 เรื่องแล้ว</li>
+    <li>ระบบใส่เลขรุ่นให้เอง และตั้งให้คนที่ส่งข้อสอบแล้วนับว่ามาเรียนได้</li>
     <li>เวลาอัปเดตระบบ หน้าฟอร์มที่เปิดค้างไว้ใช้งานต่อได้</li>
   </ul>
   <h3>CP PASSPORT</h3>
   <ul>
-    <li>ศูนย์เพิ่มชื่อแล้วได้เลข CP เลย ไม่ต้องกรอกเอง</li>
-    <li>เลขขึ้นต้นเป็นไปตามศูนย์ที่ออกบัตร</li>
-    <li>ถ้าบัตรวิทยากรหมดอายุ ระบบพักบัญชีไว้ก่อน ต่ออายุแล้วกลับมาใช้ได้ตามเดิม</li>
+    <li>ศูนย์เพิ่มชื่อแล้วได้เลข CP เลย ไม่ต้องกรอกเอง ดูเลขก็รู้ว่าศูนย์ไหนออกบัตร</li>
+    <li>บัตรวิทยากรหมดอายุ ระบบพักการใช้งานไว้ก่อน ต่ออายุแล้วใช้ได้ตามเดิม</li>
   </ul>
+  <h3>รอบแจ้งเตือนในกลุ่มไลน์</h3>
+  <table class="text"><thead><tr><th style="width:16mm">เวลา</th><th style="width:32mm">กลุ่ม</th><th>เรื่องที่แจ้ง</th></tr></thead><tbody>
+    <tr><td>08:00</td><td>ELMER</td><td>งานที่ใกล้ครบกำหนด และงานที่เลยกำหนดแล้ว</td></tr>
+    <tr><td>09:00</td><td>ทีมอบรม</td><td>รอบอบรมที่ยังไม่ลงผลตามกำหนด ส่งเฉพาะวันทำงานที่มีรอบค้าง เริ่ม 8 ธ.ค.</td></tr>
+    <tr><td>12:00</td><td>ทีมอบรม</td><td>รอบวันนี้มีกี่คน มากี่คน เลื่อนกี่คน เริ่ม 15 ธ.ค.</td></tr>
+    <tr><td>16:00</td><td>ทีมอบรม</td><td>พรุ่งนี้อบรมอะไร ที่ไหน ทีมไหนดูแล</td></tr>
+    <tr><td>16:00</td><td>ELMER</td><td>พรุ่งนี้ช่างคนไหนไปที่ไหน เริ่ม 7 ธ.ค.</td></tr>
+    <tr><td>ทันที</td><td>กลุ่มกลางของบริษัท</td><td>มีคนแจ้งปัญหา IT รถ หรืออาคาร ขอเบิกอุปกรณ์ IT และขอลา</td></tr>
+  </tbody></table>
   <footer><span>รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</span><span>2</span></footer>
 </section>
 
-<section class="page">
-  <h3 style="margin-top:0">ELMER งานที่ม่อนทำ</h3>
+<section class="page tight">
+  <h3 style="margin-top:0">งานที่ม่อนทำให้ ELMER</h3>
   <ul>
-    <li>ย้ายระบบน้ำดี (Water Analysis) เข้ามาอยู่ใน ERP-Elmer เมื่อ 16 ธ.ค. งานน้ำเสียกับงานน้ำดีจึงอยู่ระบบเดียวกัน</li>
-    <li>รายงาน FTOC ประจำปีออกเป็นไฟล์ Excel ได้ ลากรูปวางในรายงานได้</li>
+    <li>รวมงานน้ำดีเข้ามาอยู่ใน ERP-Elmer เมื่อ 16 ธ.ค. ทีมดูงานน้ำเสียกับงานน้ำดีได้ในที่เดียว</li>
+    <li>รายงานประจำปีของแต่ละสาขา (FTOC) ออกเป็นไฟล์ Excel ได้ ลากรูปวางในรายงานได้</li>
     <li>ส่งตัวอย่างน้ำให้แล็บผ่านระบบ แล็บเซ็นรับบนมือถือ แล้วแนบใบผลเข้ามาเอง</li>
     <li>ระบบอ่านค่าจากใบแล็บแล้วกรอกให้ก่อน คนตรวจซ้ำอีกครั้ง</li>
-    <li>จอทีวีและหน้างานเตือนเป็นสีแดงเมื่องานใกล้เกินกำหนด</li>
+    <li>จอทีวีติดตามงาน งานที่เลยกำหนดกะพริบเป็นสีแดง</li>
     <li>เว็บ elmer-int.com มีบทความใหม่ 5 เรื่อง เช่น กฎหมายน้ำทิ้งและการดูแลบ่อดักไขมัน</li>
   </ul>
-  <p>อีกส่วนที่ใช้งานแล้วคือผู้รับเหมาส่งรูปงานเข้าระบบเอง มี 1,168 รูปตั้งแต่ต้นเดือน พ.ย.</p>
+  <p>ผู้รับเหมาส่งรูปงานเข้าระบบเองแล้ว 1,168 รูป นับตั้งแต่ต้นเดือน พ.ย.</p>
   <h3>NETMER-Flow</h3>
   <ul>
-    <li>หน้าภาพรวมบริษัทขึ้นจอทีวีได้ เริ่มใช้ 8 ธ.ค.</li>
-    <li>งานเกินกำหนดเตือนใน LINE ของทีมอบรมทุกวัน 09:00</li>
-    <li>งาน PM ของ ELMER ลงแผนงานให้เอง เริ่ม 7 ธ.ค.</li>
-    <li>พนักงานแนบประวัติอบรมเองได้ HR กดอนุมัติในระบบ และหนึ่งคนมีได้หลายตำแหน่ง</li>
+    <li>แจ้งอุบัติเหตุจากมือถือได้ เหตุที่เกือบเกิดก็แจ้งได้ เริ่ม 17 ธ.ค.</li>
+    <li>แจ้งเรื่องร้องเรียนได้ ไม่บอกชื่อก็ได้ เริ่ม 17 ธ.ค.</li>
+    <li>NETMER STARS โหวตเพื่อนร่วมงานดีเด่นได้สัปดาห์ละ 1 คน ประกาศผลต้นเดือนถัดไป และเขียนชมกันในกระดานชื่นชมได้ตลอด</li>
+    <li>พนักงานแนบประวัติอบรมเองได้ HR ตรวจแล้วกดอนุมัติ</li>
+    <li>ภาพรวมบริษัทอยู่ในเมนู พนักงานทุกคนเปิดดูได้</li>
+    <li>งานดูแลตามรอบของ ELMER ขึ้นในแผนงานให้เอง เริ่ม 7 ธ.ค.</li>
   </ul>
   <h3>NET IT Hub</h3>
-  <p>เริ่มใช้ 11 ธ.ค. เป็นที่รวมคำขอแก้ไขระบบ งานดูแลเครือข่าย และการแจ้งปัญหาของ 4 ระบบ คือ ERP, CP PASSPORT, NETMER-Flow และ Document Flow ตอนนี้มีคำขอแก้ไขระบบ 116 รายการ ทำเสร็จแล้ว 93 รายการ</p>
+  <p>หน้าจอกลางของฝ่าย IT เริ่มใช้ 11 ธ.ค. ดูได้ว่า ERP, CP PASSPORT, NETMER-Flow และ Document Flow ยังเปิดได้ไหม สำรองข้อมูลล่าสุดเมื่อไร เน็ตติดที่จุดไหน ที่เก็บไฟล์กลางเหลือพื้นที่เท่าไร เรื่องที่พนักงานแจ้ง IT ก็มาเข้าที่นี่ และการแก้ระบบทุกครั้งมีประวัติว่าใครขอ ใครอนุมัติ</p>
   <h3>งานอื่น</h3>
   <ul>
-    <li>Document Flow ออกเอกสารภาษาอังกฤษได้ มี QR ให้ตรวจ และเข้าสู่ระบบด้วยบัญชีบริษัท</li>
-    <li>ทดลองส่งข้อมูลจาก Document Flow เข้า PEAK ผ่าน 120 จาก 130 กรณี ช่วงทดลองหมดวันที่ 27 ธ.ค.</li>
-    <li>NET-ID Photo มีรุ่นทดลองใช้แล้ว</li>
-    <li>Online Inspector แสดงผลตรวจครบทุกรายการในหน้าสรุป และนำเข้ารายชื่อช่างจาก Excel ได้</li>
+    <li>Document Flow ออกเอกสารภาษาอังกฤษได้ มี QR ให้สแกนตรวจ และเข้าใช้ด้วยบัญชี Google ของบริษัท</li>
+    <li>ทดลองส่งข้อมูลจาก Document Flow เข้าโปรแกรมบัญชี PEAK 130 แบบ ผ่าน 120 แบบ ช่วงทดลองหมดวันที่ 27 ธ.ค.</li>
+    <li>NET-ID Photo โปรแกรมทำรูปติดบัตร มีรุ่นให้ลองใช้แล้ว</li>
+    <li>Online Inspector ระบบตรวจความปลอดภัยหน้างาน หน้าสรุปแสดงผลตรวจครบทุกรายการ และนำเข้ารายชื่อช่างจาก Excel ได้</li>
   </ul>
   <h3>งานพัฒนาแต่ละสัปดาห์</h3>
   <table class="text"><thead><tr><th style="width:44mm">ช่วงวันที่</th><th style="width:18mm;text-align:right">งาน</th><th style="width:24mm;text-align:right">ของม่อน</th><th style="padding-left:8mm">เรื่องหลัก</th></tr></thead><tbody id="weeks"></tbody></table>
-  <p class="soft">1 งานคือการส่งโค้ดขึ้นระบบ 1 ครั้ง นับจากทุกโปรเจกต์</p>
   <footer><span>รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</span><span>3</span></footer>
 </section>
 
 <section class="page">
   <h2>Action1 และทรัพย์สิน IT</h2>
   <h3 style="margin-top:2mm">นำ Action1 เข้ามาใช้</h3>
-  <p>ทีม IT ใช้โปรแกรม Action1 อัปเดตคอมพิวเตอร์ของบริษัทจากส่วนกลาง ตอนนี้ดูแลอยู่ 27 เครื่อง เริ่มรอบแรกเมื่อ 8 ธ.ค.</p>
+  <p>ฝ่าย IT ใช้โปรแกรม Action1 อัปเดตคอมพิวเตอร์ของบริษัทจากส่วนกลาง ตอนนี้ดูแลอยู่ 27 เครื่อง อัปเดตครั้งแรกเมื่อ 8 ธ.ค.</p>
   <ul>
     <li>เครื่องของ IT และผู้บริหาร 5 เครื่องอัปเดตทุกวันอังคาร เครื่องพนักงาน 22 เครื่องอัปเดตทุกวันพฤหัส</li>
     <li>อัปเดตช่วงพักเที่ยง Windows เริ่ม 12:15 โปรแกรมอื่นเริ่ม 12:45</li>
-    <li>เครื่องที่ไม่ออนไลน์เกิน 7 วัน ระบบแจ้งทีม IT</li>
-    <li>พนักงานขอให้ IT ช่วยผ่านหน้าจอได้ โดยเจ้าของเครื่องต้องกดยอมรับก่อน</li>
+    <li>เครื่องไม่รีสตาร์ตเอง เปิดทำงานต่อได้เลย</li>
+    <li>เครื่องที่ไม่ได้ต่อเน็ตเกิน 7 วัน ระบบแจ้งฝ่าย IT</li>
+    <li>พนักงานขอให้ IT รีโมตเข้ามาช่วยได้ เจ้าของเครื่องต้องกดยอมรับก่อน</li>
   </ul>
-  <h3>ตรวจเช็คทรัพย์สิน IT</h3>
-  <p>ไล่ตรวจทีละชิ้นแล้วจดรุ่น หมายเลขเครื่อง คนที่ใช้ และสถานะ ตอนนี้อยู่ในทะเบียน 121 รายการ จดหมายเลขเครื่อง (S/N) แล้ว 94 รายการ คอมพิวเตอร์มีเลขทะเบียนแล้ว 27 จาก 39 เครื่อง จะทำให้เสร็จภายใน 31&nbsp;ธ.ค.&nbsp;2569</p>
+  <h3>ตรวจเช็กทรัพย์สิน IT</h3>
+  <p>ไล่ตรวจทีละชิ้นแล้วจดรุ่น หมายเลขเครื่อง คนที่ใช้ และสถานะ ตอนนี้ในทะเบียนมี 121 รายการ จดหมายเลขเครื่องแล้ว 94 รายการ จะตรวจให้เสร็จภายใน 31&nbsp;ธ.ค.&nbsp;2569</p>
   <div class="two small" id="assets"></div>
   <h3>หน้าจอของระบบ</h3>
   <div class="shots">
     <figure><img src="assets/screenshots/scr-action1.webp" alt=""><figcaption>ตารางอัปเดตใน Action1</figcaption></figure>
     <figure><img src="assets/screenshots/scr-cp-numbers.webp" alt=""><figcaption>เลข CP ที่ระบบออกให้</figcaption></figure>
     <figure><img src="assets/screenshots/scr-elmer-tv.webp" alt=""><figcaption>จอทีวีของทีม ELMER</figcaption></figure>
-    <figure><img src="assets/screenshots/scr-flow-board.webp" alt=""><figcaption>ภาพรวมบริษัทใน NETMER-Flow</figcaption></figure>
-    <figure><img src="assets/screenshots/scr-erp-review.webp" alt=""><figcaption>ตรวจรายคนใน ERP</figcaption></figure>
-    <figure><img src="assets/screenshots/scr-hub-systems.webp" alt=""><figcaption>สถานะ 4 ระบบใน NET IT Hub</figcaption></figure>
+    <figure><img src="assets/screenshots/scr-flow-stars.webp" alt=""><figcaption>โหวต NETMER STARS ใน NETMER-Flow</figcaption></figure>
+    <figure><img src="assets/screenshots/scr-erp-check.webp" alt=""><figcaption>ตรวจเอกสารรายคนใน ERP</figcaption></figure>
+    <figure><img src="assets/screenshots/scr-hub-tickets.webp" alt=""><figcaption>เรื่องที่พนักงานแจ้ง IT ใน NET IT Hub</figcaption></figure>
   </div>
-  <p class="soft">ภาพหน้าจอใช้ข้อมูลทดสอบ ยกเว้นตารางของ Action1 ที่เป็นตารางจริง</p>
+  <p class="soft">ภาพหน้าจอใช้ข้อมูลทดสอบ ชื่อและตัวเลขสมมติขึ้น ยกเว้นตารางของ Action1 ที่เป็นตารางจริง</p>
   <footer><span>รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</span><span>4</span></footer>
 </section>
 
 <section class="page">
-  <h2>เว็บเราบน Google</h2>
+  <h2>เว็บ NET บน Google</h2>
   <p>เทียบ 14 พ.ย. ถึง 15 ธ.ค. กับ 32 วันก่อนหน้า เว็บขึ้นในผลค้นหามากขึ้น 21% แต่คนคลิกเข้ามาลดลง 8% คลิกจากคอมพิวเตอร์ลดจาก 2,343 เหลือ 1,951 ส่วนมือถือเพิ่มจาก 1,180 เป็น 1,301</p>
-  <div class="scroll"><table><thead><tr><th></th><th>รอบนี้</th><th>รอบก่อน</th><th>ต่างกัน</th></tr></thead><tbody>
+  <div class="scroll"><table><thead><tr><th></th><th>14 พ.ย. ถึง 15 ธ.ค.</th><th>32 วันก่อนหน้า</th><th>ต่างกัน</th></tr></thead><tbody>
     <tr><td>คลิก</td><td>3,270</td><td>3,563</td><td>ลดลง 8%</td></tr>
-    <tr><td>จำนวนครั้งที่แสดง</td><td>71,288</td><td>58,756</td><td>เพิ่มขึ้น 21%</td></tr>
+    <tr><td>ครั้งที่แสดงบน Google</td><td>71,288</td><td>58,756</td><td>เพิ่มขึ้น 21%</td></tr>
     <tr><td>สัดส่วนคนคลิกต่อการแสดง</td><td>4.6%</td><td>6.1%</td><td>ลดลง 1.5 จุด</td></tr>
     <tr><td>อันดับเฉลี่ย</td><td>6.9</td><td>6.6</td><td>ลงมา 0.3 อันดับ</td></tr>
   </tbody></table></div>
-  <h3>คลิกรายเดือน</h3>
+  <h3>คลิกเฉลี่ยต่อวัน</h3>
   <div class="bars" id="clicks"></div>
-  <p class="soft">ธ.ค. มีข้อมูล 16 วัน รวมตั้งแต่ปลายเดือน เม.ย. 21,317 คลิก</p>
-  <h3>หลักสูตรที่ขยับมาก</h3>
+  <p class="soft">ธ.ค. คิดจาก 16 วันแรก รวมทั้งหมดตั้งแต่ปลายเดือน เม.ย. 21,317 คลิก</p>
+  <h3>หลักสูตรที่เปลี่ยนมาก</h3>
   <ul>
-    <li>รถยก (forklift) ขึ้นจากอันดับ 20.7 มาที่ 9.6 เข้าหน้าแรกแล้ว เรื่องนี้เป็นงานที่ตั้งใจแก้จากรอบก่อน</li>
-    <li>ดับเพลิงขั้นต้น ลงจากอันดับ 7 ไปที่ 11.6 จะแก้หน้านี้ก่อนในรอบหน้า</li>
-    <li>ช่างไฟฟ้า ระดับ 1 ยังเป็นหลักสูตรที่คนคลิกมากที่สุด 565 ครั้ง รอบก่อน 346 ครั้ง</li>
+    <li>รถยก (forklift) ขึ้นจากอันดับ 20.7 มาที่ 9.6 เข้าหน้าแรกแล้ว หน้านี้ตั้งใจแก้มาตั้งแต่รอบก่อน</li>
+    <li>ช่างไฟฟ้า ระดับ 1 คนคลิกมากที่สุด จาก 346 เป็น 565 ครั้ง</li>
+    <li>สถานที่ใช้ LPG คลิกลดจาก 323 เหลือ 245 ครั้ง รอบหน้าจะปรับหน้านี้</li>
+    <li>ดับเพลิงขั้นต้น ลงจากอันดับ 7 ไปที่ 11.6 รอบหน้าจะปรับหน้านี้ด้วย</li>
   </ul>
-  <p>มี 47 จาก 55 หลักสูตรที่อันดับเฉลี่ยอยู่ใน 10 อันดับแรก รอบก่อนมี 48 หลักสูตร รายชื่อทั้งหมดอยู่หน้าถัดไป</p>
+  <p>มี 47 จาก 55 หลักสูตรที่อันดับเฉลี่ยอยู่ใน 10 อันดับแรก ช่วงก่อนหน้ามี 48 หลักสูตร รายชื่อทั้งหมดอยู่หน้าถัดไป</p>
   <footer><span>รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</span><span>5</span></footer>
 </section>
 
 <section class="page">
   <h2>อันดับของทุกหลักสูตรบน Google</h2>
   <div class="two small" id="courses"></div>
-  <p class="soft">เรียงตามจำนวนคลิกรอบนี้ อันดับคืออันดับเฉลี่ยของคำค้นที่พาคนมาหน้าหลักสูตรนั้น เลขน้อยคืออยู่บนกว่า</p>
+  <p class="soft">เรียงตามจำนวนคลิกช่วง 14 พ.ย. ถึง 15 ธ.ค. ช่อง "ก่อนหน้า" คือ 32 วันก่อนนั้น อันดับคืออันดับเฉลี่ยของคำค้นที่พาคนมาหน้าหลักสูตรนั้น เลขน้อยคืออยู่บนกว่า</p>
   <h3>ที่มาของตัวเลข</h3>
-  <p class="soft">งานพัฒนานับจากประวัติการส่งโค้ดของทุกโปรเจกต์ จำนวนการใช้งานนับจากฐานข้อมูลของแต่ละระบบ ตัวเลข Google มาจาก Search Console ข้อมูลทั้งหมด ณ วันที่ 17 ธันวาคม 2569</p>
+  <p class="soft">งานพัฒนานับจากประวัติการแก้ไขของทุกโปรเจกต์ จำนวนการใช้งานนับจากฐานข้อมูลของแต่ละระบบ ณ วันที่ 17 ธันวาคม 2569 ตัวเลข Google มาจากรายงาน Search Console ของ Google</p>
   <footer><span>รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</span><span>6</span></footer>
 </section>
 
 <section class="page tight">
   <h2>สรุปปี 2569</h2>
-  <p>ตั้งแต่ ม.ค. ถึง 17 ธ.ค. ส่งงานขึ้นระบบ 2,728 งาน จาก 20 โปรเจกต์ เดือนที่ส่งมากที่สุดคือ ธ.ค. 542 งาน</p>
+  <p>ตั้งแต่ ม.ค. ถึง 17 ธ.ค. ทีมทำงานพัฒนา 2,728 งานใน 20 โปรเจกต์ กราฟนี้แยกตามระบบ</p>
   <div class="bars" id="systems" style="grid-template-columns:34mm 1fr 14mm"></div>
   <div class="key"><span><i style="background:var(--oth)"></i>งานของม่อน 231 งาน ตั้งแต่ 12 พ.ย.</span></div>
-  <h3>แต่ละระบบในปีนี้</h3>
+  <h3>ตัวเลขการใช้งานปี 2569</h3>
   <table class="text"><thead><tr><th style="width:38mm">ระบบ</th><th>ตัวเลขทั้งปี</th></tr></thead><tbody>
     <tr><td>ERP</td><td>สอบออนไลน์ 6,232 ครั้งตั้งแต่ ต.ค.</td></tr>
-    <tr><td>CP PASSPORT</td><td>ออกบัตร 62,554 ใบ</td></tr>
+    <tr><td>CP PASSPORT</td><td>บัตรจากทุกศูนย์รวม 62,554 ใบ</td></tr>
     <tr><td>Document Flow</td><td>ใบเสนอราคา 2,385 ใบ ใบแจ้งหนี้ 8,250 ใบ ใบเสร็จ 7,581 ใบ รวม 18,216 ใบ</td></tr>
-    <tr><td>NETMER-Flow</td><td>งานบนบอร์ด 13,857 งาน</td></tr>
-    <tr><td>ELMER</td><td>งานบริการ 3,695 งาน เสร็จแล้ว 3,228 งาน</td></tr>
+    <tr><td>NETMER-Flow</td><td>งานที่ลงไว้ในระบบ 13,857 งาน</td></tr>
+    <tr><td>ELMER</td><td>งานบริการที่อยู่ในระบบ 3,695 งาน</td></tr>
   </tbody></table>
   <h3>ระบบที่เปิดใช้ในแต่ละเดือน</h3>
   <table class="text"><thead><tr><th style="width:16mm">เดือน</th><th style="width:20mm;text-align:right">งานพัฒนา</th><th style="padding-left:8mm">เปิดใช้หรือปรับใหญ่</th></tr></thead><tbody id="months"></tbody></table>
   <footer><span>รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</span><span>7</span></footer>
 </section>
 
-<section class="page">
+<section class="page tight">
   <h2>ร่างแผนปี 2570</h2>
-  <p>แผนนี้ยังเป็นร่าง รายการที่เขียนว่า "มีกำหนดแล้ว" คือรู้ช่วงเวลาแล้ว ส่วน "ข้อเสนอ" รออนุมัติก่อนจึงเริ่ม</p>
+  <p>แผนนี้ยังเป็นร่าง รายการที่เขียนว่า "วางช่วงแล้ว" คือรู้ช่วงเวลาแล้ว ส่วน "ข้อเสนอ" รออนุมัติก่อนจึงเริ่ม</p>
   <p>NETMER-Flow จะแยกเป็น 2 ระบบ คือ NET-Flow สำหรับทีม NET และ Elmer-Flow สำหรับทีม ELMER พัฒนาให้เสร็จก่อนสิ้นปี 2569 แล้วเริ่มใช้ปี 2570</p>
   <table class="text"><thead><tr><th style="width:27mm">ช่วง</th><th>งาน</th><th style="width:30mm">สถานะ</th></tr></thead><tbody id="plan"></tbody></table>
-  <h3>อยากเห็นผลแบบไหนเมื่อจบปี</h3>
+  <h3>เรื่องที่ขอให้แต่ละทีมช่วย</h3>
   <ul>
-    <li>มีข้อสอบออนไลน์ครบทุกหลักสูตร ตอนนี้ยังเป็นร่างอยู่ 22 ชุด</li>
-    <li>งานบริการ ELMER ทั้งหมดอยู่ใน ERP-Elmer มีม่อนช่วยดูแล</li>
-    <li>ใบแจ้งหนี้เข้า PEAK เอง ถ้าตกลงใช้ต่อ</li>
-    <li>พร้อมให้ตรวจ ISO 27001 ภายในเดือน ก.ค.</li>
-    <li>หาช่างให้ตรงกับงานได้จากประวัติอบรมที่มีอยู่</li>
+    <li>ทุกแผนก เปิดคอมพิวเตอร์ไว้ช่วงพักเที่ยงวันพฤหัส และบอก IT ว่ามีอุปกรณ์อะไรอยู่กับตัว ก่อน 31 ธ.ค.</li>
+    <li>ทีมอบรม เช็กชื่อด้วยมือถือแล้วติดตรงไหน บอก IT ได้เลย</li>
+    <li>HR ตรวจประวัติอบรมที่พนักงานแนบ แล้วกดอนุมัติ</li>
+    <li>บัญชี สรุปผลทดลอง PEAK ก่อน 27 ธ.ค.</li>
+    <li>ทีม ELMER เตรียมย้ายไปใช้ Elmer-Flow ในปีหน้า</li>
   </ul>
   <h3>4 เรื่องที่ขอให้ตัดสินใจ</h3>
   <table class="text"><thead><tr><th style="width:62mm">เรื่อง</th><th>รายละเอียด</th></tr></thead><tbody>
-    <tr><td>ใช้ PEAK ต่อหรือไม่</td><td>ช่วงทดลองหมดวันที่ 27 ธ.ค. ทดลองผ่าน 120 จาก 130 กรณี</td></tr>
+    <tr><td>ใช้โปรแกรมบัญชี PEAK ต่อหรือไม่</td><td>ช่วงทดลองหมดวันที่ 27 ธ.ค. ทดลอง 130 แบบ ผ่าน 120 แบบ</td></tr>
     <tr><td>อนุมัติเอกสารความปลอดภัยข้อมูล</td><td>ต้องใช้ก่อนอบรมพนักงานเดือน ม.ค.</td></tr>
     <tr><td>ฐานข้อมูลช่างเก็บอะไรได้บ้าง</td><td>ใครดูได้ และขอความยินยอมจากช่างอย่างไร</td></tr>
-    <tr><td>งบระบบปี 2570</td><td>ค่าคลาวด์ ค่าบริการรายปี และค่าตรวจประเมิน</td></tr>
+    <tr><td>งบระบบปี 2570</td><td>ค่าเช่าเซิร์ฟเวอร์ ค่าบริการรายปี และค่าตรวจ ISO 27001</td></tr>
   </tbody></table>
   <footer><span>บริษัท เนเชอรัล เอ็นเนอร์ยี เทค จำกัด</span><span>8</span></footer>
 </section>
@@ -238,17 +249,18 @@
 <script>
 (function () {
   const R = window.REPORT, f = n => n.toLocaleString('en-US'), $ = id => document.getElementById(id);
-  const wk = [['14 ถึง 20 พ.ย.', 'เอกสารภาษาอังกฤษ เลข CP แยกตามศูนย์'], ['21 ถึง 27 พ.ย.', 'NET-ID Photo แนบประวัติอบรมใน Flow'], ['28 พ.ย. ถึง 4 ธ.ค.', 'งานซ่อมของ ELMER เว็บ elmer-int.com'], ['5 ถึง 11 ธ.ค.', 'รายงาน FTOC ย้ายบัญชีพนักงาน'], ['12 ถึง 17 ธ.ค.', 'NET IT Hub ลงทะเบียนหน้าห้อง']];
+  const wk = [['14 ถึง 20 พ.ย.', 'เอกสารภาษาอังกฤษ เลข CP แยกตามศูนย์'], ['21 ถึง 27 พ.ย.', 'NET-ID Photo แนบประวัติอบรมใน NETMER-Flow'], ['28 พ.ย. ถึง 4 ธ.ค.', 'งานซ่อมของ ELMER เว็บ elmer-int.com'], ['5 ถึง 11 ธ.ค.', 'รายงาน FTOC พนักงานเปลี่ยนมาใช้บัญชี Google ของบริษัท'], ['12 ถึง 17 ธ.ค.', 'NET IT Hub เช็กชื่อหน้าห้อง']];
   $('weeks').innerHTML = wk.map((w, i) => `<tr><td>${w[0]}</td><td style="text-align:right">${R.round.weeks[i]}</td><td style="text-align:right">${R.round.mon[i]}</td><td style="padding-left:8mm">${w[1]}</td></tr>`).join('');
-  const mc = Math.max(...R.seo.monthly.map(m => m.clicks)); $('clicks').innerHTML = R.seo.monthly.map(m => `<span>${m.m}</span><div><i style="width:${m.clicks / mc * 100}%;background:#2a6fdb${m.days < 28 ? ';opacity:.5' : ''}"></i></div><b>${f(m.clicks)}</b>`).join('');
+  const per = m => m.clicks / m.days, mc = Math.max(...R.seo.monthly.map(per)); $('clicks').innerHTML = R.seo.monthly.map(m => `<span>${m.m}</span><div><i style="width:${per(m) / mc * 100}%;background:#2a6fdb"></i></div><b>${Math.round(per(m))}</b>`).join('');
   const ms = R.systems[0].n; $('systems').innerHTML = R.systems.map(m => `<span>${m.name}</span><div>${m.mon ? `<i style="width:${m.mon / ms * 100}%;background:var(--oth)"></i>` : ''}<i style="width:${(m.n - (m.mon || 0)) / ms * 100}%;background:#2a6fdb"></i></div><b>${f(m.n)}</b>`).join('');
-  const cs = [...R.seo.courses].sort((a, b) => b.clicks - a.clicks), half = Math.ceil(cs.length / 2), tb = a => `<table><thead><tr><th>หลักสูตร</th><th>อันดับ</th><th>เดิม</th><th>คลิก</th><th>เดิม</th></tr></thead><tbody>${a.map(c => `<tr><td>${c.name === 'forklift' ? 'รถยก (forklift)' : c.name}</td><td>${c.pos.toFixed(1)}</td><td>${c.prevPos == null ? '' : c.prevPos.toFixed(1)}</td><td>${f(c.clicks)}</td><td>${f(c.prev)}</td></tr>`).join('')}</tbody></table>`;
+  const nice = { forklift: 'รถยก (forklift)', 'ADR - พื้นฐาน': 'ADR พื้นฐาน', 'ADR - พื้นฐาน+แท๊งค์': 'ADR พื้นฐานและแท็งก์', 'ดับเพลิง & อพยพหนีไฟ': 'ดับเพลิงและอพยพหนีไฟ', 'อับอากาศ - ผู้อนุญาต': 'อับอากาศ ผู้อนุญาต', 'อับอากาศ - ผู้ปฏิบัติงาน': 'อับอากาศ ผู้ปฏิบัติงาน', 'Trainer -G': 'Trainer G AIS', 'Trainer -E': 'Trainer E AIS', 'refresh E AIS': 'ทบทวน E AIS', 'refresh G AIS': 'ทบทวน G AIS' };
+  const cs = [...R.seo.courses].sort((a, b) => b.clicks - a.clicks), half = Math.ceil(cs.length / 2), tb = a => `<table><thead><tr><th>หลักสูตร</th><th>อันดับ</th><th>ก่อนหน้า</th><th>คลิก</th><th>ก่อนหน้า</th></tr></thead><tbody>${a.map(c => `<tr><td>${nice[c.name] || c.name}</td><td>${c.pos.toFixed(1)}</td><td>${c.prevPos == null ? '' : c.prevPos.toFixed(1)}</td><td>${f(c.clicks)}</td><td>${f(c.prev)}</td></tr>`).join('')}</tbody></table>`;
   $('courses').innerHTML = `<div>${tb(cs.slice(0, half))}</div><div>${tb(cs.slice(half))}</div>`;
-  const L = ['NET Safety Hero', '', 'ยังไม่มีระบบใหม่', 'ERP และเว็บใหม่', 'Online Inspector, ELMER งานน้ำเสีย', 'สรุปงานทาง LINE', 'CP PASSPORT ปรับตาม PDPA', 'ใบเสนอราคา ELMER, NET-ID Photo', 'นามบัตร NFC, จอประกาศ, SHE Audit', 'elmer-int.com, ภาพรวมบริษัท, สอบออนไลน์, ERP เชื่อม CP PASSPORT', 'ELMER รุ่นใหม่, โอบอ้อมบน LINE, NETMER STARS', 'NET IT Hub, เลข CP ทุกศูนย์, ลงทะเบียนหน้าห้อง, Action1'];
+  const L = ['NET Safety Hero', '', 'ยังไม่มีระบบใหม่', 'ERP และเว็บใหม่', 'Online Inspector, ระบบงานน้ำเสียของ ELMER', 'สรุปงานในกลุ่มไลน์', 'CP PASSPORT ปรับตาม PDPA', 'ใบเสนอราคา ELMER, NET-ID Photo', 'นามบัตร NFC, จอประกาศในออฟฟิศ, SHE Audit ตรวจสาขาลูกค้า', 'elmer-int.com, ภาพรวมบริษัท, สอบออนไลน์, ERP เชื่อม CP PASSPORT', 'ERP-Elmer รุ่นใหม่, โอบอ้อมช่วยตอบแชทในไลน์, NETMER STARS', 'NET IT Hub, เลข CP อัตโนมัติ, เช็กชื่อด้วยมือถือ, Action1'];
   $('months').innerHTML = R.commits.map((m, i) => m.n ? `<tr><td>${m.m}</td><td style="text-align:right">${m.n}</td><td style="padding-left:8mm">${L[i]}</td></tr>` : '').join('');
-  const ga = R.assets.groups, ta = a => `<table><thead><tr><th>หมวด</th><th>รายการ</th><th>จด S/N แล้ว</th></tr></thead><tbody>${a.map(g => `<tr><td>${g[0]}</td><td>${g[1]}</td><td>${g[2]}</td></tr>`).join('')}</tbody></table>`; $('assets').innerHTML = `<div>${ta(ga.slice(0, 5))}</div><div>${ta(ga.slice(5))}</div>`;
-  const P = [['ม.ค. ถึง มี.ค.', [['เริ่มใช้ NET-Flow และ Elmer-Flow แทน NETMER-Flow', 1], ['มีชุดทดสอบแยกครบ 4 ระบบ', 1], ['อบรมพนักงานเรื่องดูแลข้อมูล', 1], ['ตรวจประเมินภายใน และผู้บริหารทบทวนผล', 1], ['ทำข้อสอบที่ค้างอีก 22 ชุด', 0], ['ปรับหน้าอบรมดับเพลิงขั้นต้นให้กลับขึ้นหน้าแรกของ Google', 0]]], ['เม.ย. ถึง มิ.ย.', [['ตรวจ ISO 27001 ขั้นที่ 1 และแก้ข้อที่พบ', 1], ['ซ้อมรับมือข้อมูลรั่ว', 1], ['ต่อข้อมูลใบแจ้งหนี้เข้า PEAK', 0]]], ['ก.ค. ถึง ก.ย.', [['ตรวจ ISO 27001 ขั้นที่ 2', 1], ['ทบทวนผู้ให้บริการภายนอก', 1], ['เปิดขาย E-Learning', 0]]], ['ต.ค. ถึง ธ.ค.', [['ประเมินความเสี่ยงประจำปี', 1], ['เริ่มใช้ฐานข้อมูลช่าง', 0], ['สรุปปี และวางแผนปี 2571', 0]]]];
-  $('plan').innerHTML = P.map(([q, a]) => a.map((x, i) => `<tr><td>${i ? '' : q}</td><td>${x[0]}</td><td${x[1] ? '' : ' class="tag"'}>${x[1] ? 'มีกำหนดแล้ว' : 'ข้อเสนอ'}</td></tr>`).join('')).join('');
+  const ga = R.assets.groups, ta = a => `<table><thead><tr><th>หมวด</th><th>รายการ</th><th>จดเลขเครื่องแล้ว</th></tr></thead><tbody>${a.map(g => `<tr><td>${g[0]}</td><td>${g[1]}</td><td>${g[2]}</td></tr>`).join('')}</tbody></table>`; $('assets').innerHTML = `<div>${ta(ga.slice(0, 5))}</div><div>${ta(ga.slice(5))}</div>`;
+  const P = [['ม.ค. ถึง มี.ค.', [['เริ่มใช้ NET-Flow และ Elmer-Flow แทน NETMER-Flow', 1], ['มีระบบทดสอบแยกจากระบบจริง ครบ 4 ระบบ', 1], ['อบรมพนักงานเรื่องการดูแลข้อมูล', 1], ['ตรวจ ISO 27001 กันเองก่อน และผู้บริหารทบทวนผล', 1], ['ทำข้อสอบร่าง 22 ชุดให้เสร็จ', 0], ['ปรับหน้าหลักสูตรสถานที่ใช้ LPG และดับเพลิงขั้นต้นบนเว็บ', 0]]], ['เม.ย. ถึง มิ.ย.', [['ตรวจ ISO 27001 ขั้นที่ 1 และแก้ข้อที่พบ', 1], ['ซ้อมรับมือข้อมูลรั่ว', 1], ['เริ่มออกใบ cer จากระบบ', 0], ['ส่งใบแจ้งหนี้เข้า PEAK ถ้าตกลงใช้ต่อ', 0]]], ['ก.ค. ถึง ก.ย.', [['ตรวจ ISO 27001 ขั้นที่ 2', 1], ['ทบทวนผู้ให้บริการภายนอก', 1], ['เปิดขาย E-Learning', 0]]], ['ต.ค. ถึง ธ.ค.', [['ประเมินความเสี่ยงประจำปี', 1], ['เริ่มใช้ฐานข้อมูลช่าง', 0], ['สรุปปี และวางแผนปี 2571', 0]]]];
+  $('plan').innerHTML = P.map(([q, a]) => a.map((x, i) => `<tr><td>${i ? '' : q}</td><td>${x[0]}</td><td${x[1] ? '' : ' class="tag"'}>${x[1] ? 'วางช่วงแล้ว' : 'ข้อเสนอ'}</td></tr>`).join('')).join('');
 })();
 </script>
 </body>

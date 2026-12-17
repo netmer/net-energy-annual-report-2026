@@ -6,6 +6,8 @@
   const R = window.REPORT, N = City.N, NS = 'http://www.w3.org/2000/svg', HEX = ['#2bbd84', '#3a86ff', '#e0679c'];
   let seed = 99; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), AQUA = [.45, .95, .95], BLUE = [.30, .60, 1], VIO = [.68, .50, 1];
+  // ชื่อหลักสูตรในระบบบางชื่อเป็นชื่อย่อ แสดงเป็นชื่อที่อ่านเข้าใจ
+  const NICE = { forklift: 'รถยก (forklift)', 'ADR - พื้นฐาน': 'ADR พื้นฐาน', 'ADR - พื้นฐาน+แท๊งค์': 'ADR พื้นฐานและแท็งก์', 'ดับเพลิง & อพยพหนีไฟ': 'ดับเพลิงและอพยพหนีไฟ', 'อับอากาศ - ผู้อนุญาต': 'อับอากาศ ผู้อนุญาต', 'อับอากาศ - ผู้ปฏิบัติงาน': 'อับอากาศ ผู้ปฏิบัติงาน', 'Trainer -G': 'Trainer G AIS', 'Trainer -E': 'Trainer E AIS', 'refresh E AIS': 'ทบทวน E AIS', 'refresh G AIS': 'ทบทวน G AIS' }, nameOf = c => NICE[c.name] || c.name;
   const build = {
     // ยอดทั้งปี: จุดแสงนีออน 2,728 จุด อยู่ในหลอดนีออนรูปตัวเลข (1 จุด = 1 งาน)
     year() {
@@ -38,9 +40,10 @@
 
   const Charts = {
     // คลิกจาก Google รายเดือน
+    // คลิกเฉลี่ยต่อวันของแต่ละเดือน เดือน ธ.ค. มี 16 วันก็เทียบกันได้
     clicks(f) {
-      const d = R.seo.monthly, max = Math.max(...d.map(m => m.clicks)), H = f.clientHeight || 250;
-      d.forEach((m, i) => { const h = m.clicks / max * (H - 34), hit = el(f, 'div', 'hit'), peak = m.clicks === max, part = m.days < 28; el(hit, 'div', 'bar' + (peak ? ' peak' : '') + (part ? ' part' : ''), '', `height:${h}px;--d:${1.2 + i * .07}s`); if (peak || i >= d.length - 2 || !i) { const v = el(hit, 'em', '', fmt(m.clicks), `bottom:${h + 6}px;--d:${1.8 + i * .07}s`); v.dataset.in = 'rise'; } el(hit, 'small', '', m.m + (part ? '<br>16 วัน' : '')); tipOf(hit, m.m + (part ? ' (16 วัน)' : ''), `${fmt(m.clicks)} คลิก จากการแสดงผล ${fmt(m.impr)} ครั้ง`); });
+      const d = R.seo.monthly, per = m => m.clicks / m.days, max = Math.max(...d.map(per)), H = f.clientHeight || 250;
+      d.forEach((m, i) => { const h = per(m) / max * (H - 34), hit = el(f, 'div', 'hit'), peak = per(m) === max; el(hit, 'div', 'bar' + (peak ? ' peak' : ''), '', `height:${h}px;--d:${1.2 + i * .07}s`); const v = el(hit, 'em', '', Math.round(per(m)), `bottom:${h + 6}px;--d:${1.8 + i * .07}s`); v.dataset.in = 'rise'; el(hit, 'small', '', m.m); tipOf(hit, m.m, `เฉลี่ยวันละ ${Math.round(per(m))} คลิก รวม ${fmt(m.clicks)} คลิกใน ${m.days} วัน`); });
     },
     // 5 สัปดาห์: ลำแสงยาวตามจำนวนงาน ส่วนสีเขียวคืองานของม่อน
     beams(f) {
@@ -64,11 +67,11 @@
       const at = {}; list.forEach((c, i) => {
         const w = 3 + 14 * Math.sqrt(c.clicks / 565), x = X(i), y = Y(c.pos), off = c.pos > 10, g = svg(s, 'g', { class: 'drop hit', style: `--d:${(.6 + i * .022).toFixed(2)}s;--len:${(y - top).toFixed(0)}px` }); at[c.name] = { x, y, w };
         svg(g, 'rect', { x: x - step / 2, y: top, width: step, height: y - top + 8, fill: 'transparent' }); const b = svg(g, 'g', { class: 'fall' }); svg(b, 'rect', { x: x - w / 2 - 4, y: top, width: w + 8, height: y - top, rx: w / 2 + 4, fill: `url(#drop${off ? 'B' : 'A'})`, opacity: .22 }); svg(b, 'rect', { x: x - w / 2, y: top, width: w, height: y - top, rx: w / 2, fill: `url(#drop${off ? 'B' : 'A'})` }); svg(b, 'rect', { x: x - w / 2, y: y - Math.min(16, 6 + w), width: w, height: Math.min(16, 6 + w), rx: w / 2, fill: off ? '#ffe3ee' : '#eaffff' });
-        tipOf(g, c.name === 'forklift' ? 'รถยก (forklift)' : c.name, `อันดับ ${c.pos}${c.prevPos ? ` (รอบก่อน ${c.prevPos})` : ''} คลิก ${fmt(c.clicks)} ครั้ง`);
+        tipOf(g, nameOf(c), `อันดับ ${c.pos}${c.prevPos ? ` (ช่วงก่อนหน้า ${c.prevPos})` : ''} คลิก ${fmt(c.clicks)} ครั้ง`);
       });
       const lab = (name, t, sub, x, y, anchor, from) => { const a = at[name]; const p = svg(s, 'path', { class: 'lead', pathLength: 1, d: `M${a.x} ${from ?? a.y + 8}L${a.x} ${y - 24}${x !== a.x && anchor !== 'middle' ? `L${x + (anchor === 'end' ? 8 : -8)} ${y - 10}` : ''}` }); const e = svg(s, 'text', { class: 'lab', x, y, 'text-anchor': anchor }); svg(e, 'tspan', {}, t); svg(e, 'tspan', { class: 's', x, dy: 23 }, sub); return p; };
       const c = n => list.find(k => k.name === n), u = c('forklift'), d = c('ดับเพลิงขั้นต้น'), el1 = 'ช่างไฟฟ้า ระดับ 1', lp = 'สถานที่ใช้ LPG';
-      lab(el1, 'ช่างไฟฟ้า ระดับ 1', `${fmt(c(el1).clicks)} คลิก มากที่สุด`, at[el1].x, 664, 'middle'); lab(lp, 'สถานที่ใช้ LPG', `${fmt(c(lp).clicks)} คลิก`, at[lp].x, 664, 'middle');
+      lab(el1, 'ช่างไฟฟ้า ระดับ 1', `จาก ${fmt(c(el1).prev)} เป็น ${fmt(c(el1).clicks)} คลิก`, at[el1].x, 664, 'middle'); lab(lp, 'สถานที่ใช้ LPG', `จาก ${fmt(c(lp).prev)} เหลือ ${fmt(c(lp).clicks)} คลิก`, at[lp].x, 664, 'middle');
       // สองหลักสูตรที่ขยับมากที่สุด
       const U = at.forklift, D = at['ดับเพลิงขั้นต้น']; svg(s, 'path', { class: 'move up', pathLength: 1, d: `M${U.x} ${Y(u.prevPos)}L${U.x} ${U.y + 14}` }); svg(s, 'path', { class: 'move up', pathLength: 1, d: `M${U.x - 7} ${U.y + 22}L${U.x} ${U.y + 12}L${U.x + 7} ${U.y + 22}` });
       const t1 = svg(s, 'text', { class: 'lab', x: U.x - 18, y: Y(u.prevPos) - 14, 'text-anchor': 'end' }); svg(t1, 'tspan', {}, 'รถยก'); svg(t1, 'tspan', { class: 's', x: U.x - 18, dy: 23 }, `จาก ${u.prevPos} ขึ้นมา ${u.pos}`);
@@ -115,7 +118,7 @@
   // ตารางของแต่ละกราฟ
   const tr = (a, t = 'td') => '<tr>' + a.map(x => `<${t}>${x}</${t}>`).join('') + '</tr>', table = (h, r) => `<table><thead>${tr(h, 'th')}</thead><tbody>${r.map(x => tr(x)).join('')}</tbody></table>`;
   window.Sheets = {
-    clicks: () => ['คลิกจาก Google รายเดือน', table(['เดือน', 'คลิก', 'แสดงผล', 'วัน'], R.seo.monthly.map(m => [m.m, fmt(m.clicks), fmt(m.impr), m.days]))],
-    ranks: () => ['อันดับของแต่ละหลักสูตร', table(['หลักสูตร', 'อันดับ', 'เดิม', 'คลิก', 'เดิม'], [...R.seo.courses].sort((a, b) => b.clicks - a.clicks).map(c => [c.name === 'forklift' ? 'รถยก (forklift)' : c.name, c.pos.toFixed(1), c.prevPos == null ? '' : c.prevPos.toFixed(1), fmt(c.clicks), fmt(c.prev)]))],
+    clicks: () => ['คลิกจาก Google รายเดือน', table(['เดือน', 'คลิก', 'ครั้งที่แสดง', 'จำนวนวัน'], R.seo.monthly.map(m => [m.m, fmt(m.clicks), fmt(m.impr), m.days]))],
+    ranks: () => ['อันดับของแต่ละหลักสูตร', table(['หลักสูตร', 'อันดับ', 'อันดับก่อนหน้า', 'คลิก', 'คลิกก่อนหน้า'], [...R.seo.courses].sort((a, b) => b.clicks - a.clicks).map(c => [nameOf(c), c.pos.toFixed(1), c.prevPos == null ? '' : c.prevPos.toFixed(1), fmt(c.clicks), fmt(c.prev)]))],
   };
 })();

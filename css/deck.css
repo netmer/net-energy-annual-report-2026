@@ -15,15 +15,7 @@ svg.lucide { width: 1em; height: 1em; display: block; }
 html[data-tone="dawn"] #stage { --water: #1d7f8e; --ink: #fff; --ink2: #fff; --ink3: #fff; --hot: #fff; --line: rgba(255, 255, 255, .5); }
 #lights, #neon, #plat, #sky, #veil, #slides, .slide { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; }
 #lights, #neon, #plat, #sky { pointer-events: none; }
-@property --r { syntax: '<length>'; inherits: false; initial-value: 0px; }
-#world, #day { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; overflow: hidden; }
-/* แผนปีหน้า: สีของปี 2027 กวาดจากขอบขวาไปทั่วจอ ใช้มุมกล้องเดียวกับภาพกลางคืน */
-#sky { background: var(--aqua); }
-#day, #sky { --r: 0px; transition: --r 2.1s cubic-bezier(.45, .05, .35, 1); opacity: 0;
-  -webkit-mask-image: radial-gradient(circle at 1640px 260px, #000 calc(var(--r) - 420px), transparent var(--r)); mask-image: radial-gradient(circle at 1640px 260px, #000 calc(var(--r) - 420px), transparent var(--r)); }
-html[data-tone="dawn"] #day, html[data-tone="dawn"] #sky { --r: 2240px; opacity: 1; }
-#day.out, #sky.out { opacity: 1; }
-#world .art, #day .art { position: absolute; left: 0; top: 0; width: 1536px; height: 1024px; transform-origin: 0 0; will-change: transform, opacity; }
+#world, #day { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; pointer-events: none; }
 #veil { width: 1600px; height: 900px; pointer-events: none; }
 #veil i { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
 #veil i { background: var(--night); -webkit-mask-image: var(--m); mask-image: var(--m); }
@@ -103,7 +95,7 @@ h2 { font-size: 54px; }
 .leads circle.ring { fill: none; stroke: var(--hot); stroke-width: 1.5; }
 .slide.on.go .leads path { stroke-dashoffset: 0; }
 .slide.on.go .leads circle { transform: none; }
-.slide.on.go .leads circle.ring { animation: ring 2.8s ease-out calc(var(--d, 0s) + .3s) infinite; }
+.slide.on.go .leads circle.ring { animation: ring 1.8s ease-out calc(var(--d, 0s) + .3s) both; }
 .slide.off .leads path { stroke-dashoffset: 1; transition: stroke-dashoffset .3s ease-in; }
 .slide.off .leads circle { transform: scale(0); transition: transform .25s; }
 @keyframes ring { 0% { transform: scale(.4); opacity: .9; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
@@ -180,8 +172,8 @@ h2 { font-size: 54px; }
 #tube text { font: 700 500px 'Bai Jamjuree'; letter-spacing: 6px; fill: none; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 2600; stroke-dashoffset: 2600; transition: stroke-dashoffset 2.6s cubic-bezier(.5, .05, .3, 1) .3s; }
 #tube .halo { stroke-width: 22; opacity: .42; filter: blur(16px); } #tube .glow { stroke-width: 9; opacity: .62; filter: blur(5px); } #tube .core { stroke-width: 3.4; }
 .slide.on.go #tube text { stroke-dashoffset: 0; }
-.slide.on.go #tube { animation: ignite 1.1s 2.5s both; }
-@keyframes ignite { 0%, 12%, 30% { opacity: 1; } 6%, 20% { opacity: .45; } 38%, 100% { opacity: 1; } }
+.slide.on.go #tube { animation: ignite 1.6s 1.4s ease-out both; }
+@keyframes ignite { from { opacity: .55; } to { opacity: 1; } }
 
 /* ---------- ผังชิป: พื้นที่ช่อง = สัดส่วนงาน */
 .die { position: absolute; border-radius: 10px; border: 1.5px solid #5aa6ff; background: radial-gradient(120% 90% at 0 0, #2459c866, #0d235e66 60%, #0a1a4a66), #0a1a4a; box-shadow: 0 0 22px -6px #3a86ff, inset 0 0 46px -18px #5aa6ff; clip-path: inset(50% 50% 50% 50%); opacity: 0; transition: clip-path 1s var(--ease) var(--d, 0s), opacity .4s var(--d, 0s), border-color .3s; }
@@ -213,9 +205,9 @@ h2 { font-size: 54px; }
 .phone { position: absolute; width: 312px; height: 650px; border-radius: 46px; background: #060d26; padding: 9px; box-shadow: 0 0 0 1.5px #5aa6ff, 0 0 60px -6px #3a86ff88, 0 40px 90px rgba(2, 6, 24, .6); }
 .phone div { position: relative; width: 100%; height: 100%; border-radius: 38px; overflow: hidden; background: #fff; }
 .phone img { position: absolute; left: 0; top: 0; width: 100%; display: block; }
-.slide.on.go .phone img + img { animation: swap 9s 3.2s infinite both; }
+.slide.on.go .phone img + img { animation: swap 12s 3.2s ease-in-out infinite both; }
 .phone img + img { opacity: 0; }
-@keyframes swap { 0% { opacity: 0; transform: translateY(40px); } 7%, 52% { opacity: 1; transform: none; } 60%, 100% { opacity: 0; transform: none; } }
+@keyframes swap { 0% { opacity: 0; } 12%, 54% { opacity: 1; } 66%, 100% { opacity: 0; } }
 .line { position: absolute; width: 396px; border-radius: 18px; background: #f7faff; color: #0b1a44; padding: 18px 22px 16px; box-shadow: 0 0 50px -8px #85CED188, 0 30px 70px rgba(2, 6, 24, .5); }
 .line header { display: flex; justify-content: space-between; font-weight: 600; font-size: 20px; border-bottom: 1px solid #cfdaf0; padding-bottom: 10px; }
 .line div { display: grid; grid-template-columns: 1fr 70px 60px 60px; font-size: 18px; line-height: 2; text-align: right; font-variant-numeric: tabular-nums; }
@@ -230,25 +222,22 @@ h2 { font-size: 54px; }
 .hour h3 { font-size: 26px; font-weight: 600; line-height: 1.4; }
 .hour p { font-size: 19px; line-height: 1.55; color: var(--ink2); text-wrap: balance; }
 .hour time { font-size: 21px; color: var(--hot); font-weight: 500; display: block; line-height: 1.5; }
+/* ข้อความในกลุ่มไลน์: สีข้างเวลาบอกกลุ่มที่ได้รับ */
+.msg time { font-size: 30px; font-weight: 600; color: #8fc0ff; line-height: 1.35; } .msg.elm time { color: #7dffc6; }
+.msg h3 { font-size: 24px; text-wrap: balance; }
+.msg em { font-style: normal; font-size: 15px; font-weight: 600; line-height: 1; padding: 5px 10px 6px; margin: 0 12px; border-radius: 20px; vertical-align: 5px; background: #85CED1; color: #0a1a4a; }
 
-/* ---------- จอภาพระบบ: เส้นแสงกางออกก่อน แล้วภาพเปิดจากกลางจอ กดเพื่อขยาย */
+/* ---------- จอภาพระบบ: ลอยขึ้นมาพร้อมค่อย ๆ ชัด กดเพื่อขยาย */
 .scr { position: absolute; display: block; cursor: zoom-in; transform-origin: 50% 50%; }
-[data-in="screen"] { transform: perspective(1700px) translate3d(0, 90px, -520px) rotateY(calc(var(--ry, 0deg) * 4)); transition-duration: .5s, 1.25s, .9s; }
+[data-in="screen"] { transform: perspective(1700px) translate3d(0, 46px, -150px) rotateY(calc(var(--ry, 0deg) * 1.6)); transition-duration: 1s, 1.5s, .9s; will-change: transform, opacity; }
 .slide.on.go [data-in="screen"] { transform: perspective(1700px) rotateY(var(--ry, 0deg)); }
 .slide.off [data-in="screen"] { transform: perspective(1700px) translate3d(0, -20px, -260px) rotateY(var(--ry, 0deg)); }
 .glass { position: relative; display: block; overflow: hidden; border-radius: 10px; outline: 1.5px solid #8ff0f4; outline-offset: 5px; box-shadow: 0 0 0 6px #0c2560e6, 0 0 34px 4px #3a9be0a6, 0 0 110px 6px #3a86ff59, 0 40px 70px rgba(2, 6, 24, .5); transition: box-shadow .35s; }
 .glass img { display: block; width: 100%; }
-.glass::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 34%; background: linear-gradient(180deg, transparent, #85f0ef59 92%, #f1ffff); opacity: 0; pointer-events: none; }
 .scr::before { content: ''; position: absolute; left: 6%; right: 6%; bottom: -34px; height: 30px; border-radius: 50%; background: radial-gradient(50% 50% at 50% 50%, #58b9e08c, #3a86ff00); }
 .scr:hover .glass { box-shadow: 0 0 0 6px #0c2560e6, 0 0 44px 10px #85CED1cc, 0 0 120px 10px #3a86ff80, 0 40px 70px rgba(2, 6, 24, .5); }
 .scr:focus-visible { outline: none; } .scr:focus-visible .glass { outline: 3px solid #f1ffff; }
-.slide.on.go .glass { animation: open 1.15s cubic-bezier(.3, .7, .2, 1) calc(var(--hold, 0s) + var(--d, 0s) + .25s) backwards; }
-.slide.on.go .glass::after { animation: scan 1.1s ease-in-out calc(var(--hold, 0s) + var(--d, 0s) + 1.15s) both; }
-@keyframes open { 0% { clip-path: inset(49.4% 48% round 10px); } 36% { clip-path: inset(49.4% -14px round 10px); } 100% { clip-path: inset(-14px round 16px); } }
-.glass::before { content: ''; position: absolute; inset: 0; z-index: 1; background: #a9f3f5; opacity: 0; pointer-events: none; }
-.slide.on.go .glass::before { animation: warm 1.5s linear calc(var(--hold, 0s) + var(--d, 0s) + .25s) backwards; }
-@keyframes warm { 0%, 24% { opacity: 1; background: #a9f3f5; } 52% { opacity: .9; background: #2b7fb8; } 100% { opacity: 0; background: #123a78; } }
-@keyframes scan { 0% { opacity: 0; transform: translateY(-100%); } 20%, 80% { opacity: .8; } 100% { opacity: 0; transform: translateY(300%); } }
+#curtain { position: fixed; inset: 0; z-index: 99; background: #081440; opacity: .996; transition: opacity .8s ease; } #curtain.gone { opacity: 0; pointer-events: none; }
 #zoom { position: absolute; inset: 0; z-index: 25; visibility: hidden; pointer-events: none; background: #050d2c00; transition: background .45s, visibility 0s .5s; cursor: zoom-out; }
 #zoom.show { visibility: visible; pointer-events: auto; background: #050d2ceb; transition: background .45s, visibility 0s; }
 #zoom img { position: absolute; transform-origin: 0 0; border-radius: 10px; box-shadow: 0 0 0 6px #0c2560, 0 0 0 7.5px #8ff0f4, 0 0 90px 4px #3a86ff80; transition: transform .6s var(--ease), opacity .25s; opacity: 0; }
@@ -316,3 +305,15 @@ html[data-tone="dawn"] #steps circle:not(.set) { fill: #3796a3; }
 #hint.show { opacity: 1; }
 a { color: inherit; text-decoration: none; }
 .key .dot { margin: 0; }
+
+/* หน้า "แต่ละทีมได้อะไรใหม่": ไอคอน ชื่อทีม แล้วสิ่งที่ได้ กดเพื่อไปหน้านั้น */
+.give { display: flex; flex-direction: column; gap: 6px; }
+.give button { display: flex; align-items: center; gap: 20px; text-align: left; height: 78px; border-radius: 14px; }
+.give button > span:first-child { width: 54px; height: 54px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #8ef0f2; background: #14337acc; box-shadow: inset 0 0 0 1.5px #3ddcff8c, 0 0 18px #3ddcff3d; }
+.give button > span:first-child svg { font-size: 26px; margin: 0; }
+.give small { display: block; font-size: 18px; line-height: 1.4; color: var(--hot); font-weight: 500; }
+.give b { display: block; font-size: 25px; line-height: 1.4; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.give button:hover b { color: var(--hot); }
+/* ระบบที่ม่อนช่วยดูแล */
+.own li { list-style: none; font-size: 30px; font-weight: 600; line-height: 1.4; padding: 9px 0; white-space: nowrap; }
+.q.tight li { padding: 3px 0 3px 24px; } .q.tight li .dot { top: 11px; }

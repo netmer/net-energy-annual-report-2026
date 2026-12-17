@@ -1,69 +1,75 @@
 // ============================================================
-// เมือง NET: กล้องที่บินเหนือภาพเมือง เส้นแสงนีออนตามถนน และจุดแสง 2,728 จุดในหน้ายอดทั้งปี
-// พิกัดโลก = พิกเซลของภาพเมือง (1536 × 1024) ส่วนภาพย่านวางทับตึกเดียวกันในเมือง กล้องจึงซูมเข้าไปได้เลย
+// เมือง NET: ภาพเมืองกับภาพย่านที่ละลายต่อกันตอนเปลี่ยนหน้า เส้นแสงนีออนตามถนน และจุดแสง 2,728 จุดในหน้ายอดทั้งปี
+// cx,cy,w ใน ART = ตำแหน่งของย่านนั้นบนภาพเมือง (1536 × 1024) ใช้ตอนซูมจากเมืองเข้าย่าน
 // ============================================================
 window.City = (function () {
   const W = 1600, H = 900, NW = 1536, NH = 1024;
-  const A = (file, cx, cy, w) => ({ file, cx, cy, w, k: w / NW });
+  const A = (file, cx, cy, w) => ({ file, cx, cy, w });
   const ART = {
     city: A('city', 768, 512, 1536), dawn: A('dawn', 768, 512, 1536),
     centre: A('centre', 751, 402, 584), cards: A('cards', 280, 450, 620), water: A('water', 450, 235, 500), studio: A('studio', 450, 250, 520),
     hub: A('tower', 1105, 280, 480), office: A('office', 1255, 450, 480), shops: A('shops', 1180, 690, 560),
-    search: A('light', 1900, 830, 820), fleet: A('fleet', 751, 402, 620), scan: A('scan', 751, 402, 620), plan: A('plan', 372, 690, 600), choice: A('choice', 780, 480, 620), split: A('split', 1255, 450, 560),
+    search: A('light', 1900, 830, 820), fleet: A('fleet', 751, 402, 620), scan: A('scan', 751, 402, 620), plan: A('plan', 372, 690, 600), choice: A('choice', 780, 480, 620), split: A('split', 1255, 450, 560), teams: A('teams', 780, 480, 620), year: A('year', 372, 690, 600),
   };
-  const DAY = { dawn: 1, plan: 1, choice: 1, split: 1 };
+  const DAY = { dawn: 1, plan: 1, choice: 1, split: 1, teams: 1 };
   const isCity = a => a === 'city' || a === 'dawn';
 
-  let world, canvas, scaleOf = () => 1;
-  const el = {};
-  const cam = { x: 768, y: 512, w: W };            // w = ความกว้างของโลกที่มองเห็น (ยิ่งน้อยยิ่งซูม)
-  let cur = { art: 'city', dim: 1 }, flight = null, weights = { city: 1 };
-  let still = false;
+  let canvas, scaleOf = () => 1, still = false;
 
-  // ---------- กล้อง
-  // spec = { art, x, y, w, dim }  x,y = จุดบนเวทีที่กึ่งกลางภาพไปวาง  w = ความกว้างของภาพบนเวที
-  function camFor(s) { const a = ART[s.art || 'city'], z = s.w / a.w; return { x: a.cx - (s.x - W / 2) / z, y: a.cy - (s.y - H / 2) / z, w: W / z }; }
-  const toStage = (wx, wy, c) => { const z = W / c.w; return [(wx - c.x) * z + W / 2, (wy - c.y) * z + H / 2]; };
-  const artPoint = (art, px, py) => { const a = ART[art]; return [a.cx + (px - NW / 2) * a.k, a.cy + (py - NH / 2) * a.k]; };
-  function pointOnStage(spec, px, py) { const [x, y] = artPoint(spec.art || 'city', px, py); return toStage(x, y, camFor(spec)); }
-
-  // เส้นทางบินแบบถอยออกแล้วซูมเข้า (van Wijk & Nuij)
-  function zoomPath(a, b) {
-    const rho = 1.25, r2 = rho * rho, r4 = r2 * r2, dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy, w0 = a.w, w1 = b.w;
-    if (d2 < 1) { const S = Math.abs(Math.log(w1 / w0)) / rho; return { S, at: t => ({ x: a.x + dx * t, y: a.y + dy * t, w: w0 * Math.exp(Math.log(w1 / w0) * t) }) }; }
-    const d1 = Math.sqrt(d2), b0 = (w1 * w1 - w0 * w0 + r4 * d2) / (2 * w0 * r2 * d1), b1 = (w1 * w1 - w0 * w0 - r4 * d2) / (2 * w1 * r2 * d1);
-    const R0 = Math.log(Math.sqrt(b0 * b0 + 1) - b0), R1 = Math.log(Math.sqrt(b1 * b1 + 1) - b1), S = (R1 - R0) / rho;
-    return { S, at: t => { const s = t * S, c = Math.cosh(R0), u = w0 / (r2 * d1) * (c * Math.tanh(rho * s + R0) - Math.sinh(R0)); return { x: a.x + u * dx, y: a.y + u * dy, w: w0 * c / Math.cosh(rho * s + R0) }; } };
-  }
+  // ---------- ภาพ: วาดลงผืนผ้าใบสองผืน (กลางคืน กับกลางวัน)
+  // แต่ละภาพมีจุดกึ่งกลาง x,y ความกว้าง w บนเวที และความทึบ a  เปลี่ยนหน้า = ค่าเหล่านี้ไหลไปหาค่าใหม่พร้อมกันทั้งหมด
+  const now = {}, pic = {}, born = {}; let flight = null, dirty = true, nightX, dayX, skyX;
   const ss = (a, b, t) => { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const glide = t => 1 - Math.pow(1 - Math.pow(t, 1.7), 2.6), settle = t => 1 - Math.pow(1 - t, 3);   // ออกตัวนุ่มแล้วค่อย ๆ จอด / กดรัวระหว่างทางให้ไหลต่อเลย
+  const shownA = k => now[k] ? now[k].a : 0;
+  const pointOnStage = (s, px, py) => [s.x + (px - NW / 2) * s.w / NW, s.y + (py - NH / 2) * s.w / NW];
+  // ภาพ b อยู่ตรงไหนเมื่อภาพ a อยู่ที่ r : ตึกในเมืองใช้ตำแหน่งจริงของตึกนั้น (ซูมเข้าออก) ส่วนย่านกับย่านใช้กรอบเดียวกัน (ภาพละลายต่อกันอยู่กับที่)
+  function beside(a, b, r) { if (a === 'search' || b === 'search' || !(isCity(a) || isCity(b)) || a === b) return { x: r.x, y: r.y, w: r.w }; const A = ART[a], B = ART[b], z = r.w / A.w; return { x: r.x + (B.cx - A.cx) * z, y: r.y + (B.cy - A.cy) * z, w: B.w * z }; }
 
-  function weightsAt(f, t) {
-    const a = f.from, b = f.to, o = {}, dim = a.dim + (b.dim - a.dim) * ss(0, 1, t), add = (k, v) => { o[k] = Math.max(o[k] || 0, v); };
-    if (a.art === b.art) { add(a.art, dim); return o; }
-    if (isCity(a.art) && isCity(b.art)) { add(a.art, dim); add(b.art, dim); return o; }   // ค่ำกับเช้าอยู่คนละชั้น ชั้นเช้าถูกเปิดด้วยแสงกวาด (css #day)
-    if (ART[a.art].cx === ART[b.art].cx && ART[a.art].w === ART[b.art].w) { add(a.art, dim * (1 - ss(.25, .9, t))); add(b.art, dim * ss(.05, .5, t)); return o; }   // ฉากเดียวกันที่ส่องไฟคนละจุด
-    const tone = DAY[a.art] || DAY[b.art] ? 'dawn' : 'city';
-    if (isCity(a.art)) { add(a.art, dim * (1 - ss(.62, .97, t))); add(b.art, dim * ss(.42, .86, t)); return o; }
-    if (isCity(b.art)) { add(a.art, dim * (1 - ss(.14, .58, t))); add(b.art, dim * ss(.03, .4, t)); return o; }
-    add(a.art, dim * (1 - ss(.12, .45, t))); add(tone, dim * ss(.04, .34, t) * (1 - ss(.66, .96, t))); add(b.art, dim * ss(.55, .88, t)); return o;
-  }
-  function place() {
-    const z = W / cam.w;
-    for (const k in ART) {
-      const e = el[k], v = weights[k] || 0, a = ART[k];
-      if (v < .004) { if (e._on) { e.style.visibility = 'hidden'; e._on = false; } continue; }
-      if (!e._on) { e.style.visibility = 'visible'; e._on = true; }
-      const s = a.k * z, x = (a.cx - cam.x) * z + W / 2 - NW / 2 * s, y = (a.cy - cam.y) * z + H / 2 - NH / 2 * s;
-      e.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(5)})`; e.style.opacity = v.toFixed(3);
-    }
-  }
   function fly(spec, instant) {
-    const b = camFor(spec), to = { art: spec.art || 'city', dim: spec.dim == null ? 1 : spec.dim };
-    if (instant) { Object.assign(cam, b); cur = to; flight = null; weights = { [to.art]: to.dim }; place(); return 0; }
-    const p = zoomPath({ x: cam.x, y: cam.y, w: cam.w }, b), same = to.art === cur.art, sunrise = isCity(to.art) && isCity(cur.art) && !same;
-    const dur = sunrise ? 2600 : Math.min(2100, Math.max(same ? 900 : 1500, 900 + Math.abs(p.S) * 420));
-    flight = { p, from: cur, to, t0: performance.now(), dur, start: { ...weights } }; cur = to; return dur;
+    const to = spec.art || 'city', dim = spec.dim == null ? 1 : spec.dim, T = { x: spec.x, y: spec.y, w: spec.w }, seen = Object.keys(now).filter(k => now[k].a > .004), lead = seen.filter(k => k !== to).sort((p, q) => now[q].a - now[p].a)[0];
+    dirty = true; if (instant) { for (const k in now) delete now[k]; now[to] = { ...T, a: dim }; flight = null; return 0; }
+    const turn = seen.some(k => !DAY[k] !== !DAY[to]) && dim > 0, busy = !!flight, moves = [];
+    const go = (k, from, end, a0, a1, hold) => { const r = end.w / from.w; moves.push({ k, from, end, a0, a1, hold, r }); now[k] = { ...from, a: a0 }; };
+    if (dim > 0) go(to, shownA(to) > .004 ? { ...now[to] } : lead ? beside(lead, to, now[lead]) : { x: T.x, y: T.y + 34, w: T.w * .94 }, T, turn && shownA(to) <= .004 ? dim : shownA(to), dim);
+    for (const k of seen) { if (k === to && dim > 0) continue; const c = { ...now[k] }; go(k, c, dim > 0 ? beside(to, k, T) : { x: c.x, y: c.y - 14, w: c.w * 1.03 }, c.a, 0, turn && !DAY[k] !== !DAY[to]); }   // ค่ำกับเช้าอยู่คนละผืน ผืนเช้าถูกเปิดด้วยแสงกวาด จึงไม่ต้องจาง
+    const far = moves.reduce((m, v) => v.k === to || dim === 0 ? Math.max(m, Math.hypot(v.end.x - v.from.x, v.end.y - v.from.y) / 900 + Math.abs(Math.log(v.r)) * .8) : m, 0), dur = turn ? 2300 : moves.length ? 1250 + Math.min(650, far * 620) : 0;
+    flight = { moves, t0: performance.now(), dur, ease: busy ? settle : glide }; return dur;
+  }
+  function step(t) {
+    const f = flight, e = f.ease(t), m = ss(.06, .74, t);
+    for (const v of f.moves) { const u = Math.abs(v.r - 1) < .002 ? e : (Math.pow(v.r, e) - 1) / (v.r - 1), n = now[v.k]; n.x = v.from.x + (v.end.x - v.from.x) * u; n.y = v.from.y + (v.end.y - v.from.y) * u; n.w = v.from.w + (v.end.w - v.from.w) * u; n.a = v.hold ? v.a0 : v.a0 + (v.a1 - v.a0) * m; }
+    if (t >= 1) { for (const v of f.moves) if (v.a1 < .004) delete now[v.k]; flight = null; }
+    dirty = true;
+  }
+
+  // ย่อภาพเตรียมไว้หลายขนาด แล้วผสมขนาดที่ใกล้กัน ใบไม้กับหน้าต่างเล็ก ๆ จึงไม่ยิบตอนภาพเล็กลง
+  function shrink(k, im) {
+    const out = [im]; for (const w of [1086, 768, 543]) { const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = w; c.height = Math.round(w * NH / NW); g.imageSmoothingQuality = 'high'; g.drawImage(out[out.length - 1], 0, 0, c.width, c.height); out.push(c); }
+    const c = document.createElement('canvas'); c.width = NW; c.height = NH; c.getContext('2d').drawImage(im, 0, 0, NW, NH); out[0] = c; pic[k] = out; born[k] = performance.now(); dirty = true;
+  }
+  // สีของปี 2027: แสงกวาดจากขอบขวาไปทั่วจอ  reach = รัศมีที่เปิดแล้ว (0 = กลางคืน, FULL = เช้าเต็มจอ)
+  const FULL = 2240; let reach = 0, sweep = null, skyArt = null, skyDirty = true;
+  function drawSky(ripple) {
+    const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = W; c.height = H; g.fillStyle = '#85CED1'; g.fillRect(0, 0, W, H);
+    const tint = (x, y, stops) => { const q = g.createLinearGradient(0, 0, x, y); stops.forEach(([o, a]) => q.addColorStop(o, `rgba(42,148,162,${a})`)); g.fillStyle = q; g.fillRect(0, 0, W, H); }; tint(0, H, [[0, .3], [.34, 0], [1, 0]]); tint(W, 0, [[0, .3], [.4, 0], [.6, 0], [1, .3]]);
+    if (ripple) { const h = W * ripple.naturalHeight / ripple.naturalWidth; g.imageSmoothingQuality = 'high'; g.drawImage(ripple, 0, H - h, W, h); } skyArt = c; skyDirty = dirty = true;
+  }
+  function open(g) { if (reach >= FULL) return; g.globalCompositeOperation = 'destination-in'; g.globalAlpha = 1; const q = g.createRadialGradient(1640, 260, Math.max(0, reach - 420), 1640, 260, Math.max(1, reach)); q.addColorStop(0, '#000'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, W, H); }
+  function paintSky() { const g = skyX, s = g.canvas.width / W; skyDirty = false; g.setTransform(s, 0, 0, s, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); if (!reach || !skyArt) return; g.drawImage(skyArt, 0, 0, W, H); open(g); }
+  function tone(day, instant) { const to = day ? FULL : 0; if (instant) { reach = to; sweep = null; skyDirty = dirty = true; return; } if ((sweep ? sweep.to : reach) === to) return; sweep = { from: reach, to, t0: performance.now(), dur: 2100 * Math.max(.35, Math.abs(to - reach) / FULL) }; }
+  function widen(ms) { const t = Math.min(1, Math.max(0, (ms - sweep.t0) / sweep.dur)), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; reach = sweep.from + (sweep.to - sweep.from) * e; skyDirty = dirty = true; if (t >= 1) sweep = null; }
+
+  function paintArt(t) {
+    for (const [g, day] of [[nightX, false], [dayX, true]]) {
+      const list = day && !reach ? [] : Object.keys(now).filter(k => !!DAY[k] === day && now[k].a > .003 && pic[k]); if (!list.length && !g._full) continue; g._full = list.length;
+      const s = g.canvas.width / W; g.setTransform(s, 0, 0, s, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter';   // บวกกันตรง ๆ ความสว่างรวมจึงคงที่ตลอดช่วงที่สองภาพละลายต่อกัน
+      for (const k of list) {
+        const n = now[k], fresh = still ? 1 : ss(0, 450, t - born[k]), p = Math.max(0, Math.log2(NW / Math.max(1, n.w * s)) * 2), i = Math.min(3, Math.floor(p)), mix = i < 3 ? ss(.72, 1, p - i) : 0, h = n.w * NH / NW; if (fresh < 1) dirty = true;
+        const put = (c, a) => { if (a < .002) return; g.globalAlpha = a; g.drawImage(c, n.x - n.w / 2, n.y - h / 2, n.w, h); }; put(pic[k][i], n.a * fresh * (1 - mix)); if (mix) put(pic[k][i + 1], n.a * fresh * mix);
+      }
+      g.globalAlpha = 1; if (day && list.length) open(g);
+    }
   }
 
   // ---------- เส้นแสงนีออนที่วิ่งตามถนนและสายไฟ (พิกัดพิกเซลของภาพนั้น)
@@ -90,31 +96,31 @@ window.City = (function () {
   }
   for (const k in ROAD) ROAD[k].lines = ROAD[k].paths.map(p => smooth(p));
   const NEON = ['133,236,240', '120,190,255', '178,150,255'], GREEN = '96,255,178';
-  let neon, nx, plat, gx, flow = null, flowAt = 0, flowA = 0, hush = 0, hushTo = 0;
+  let neon, nx, plat, gx, flow = null, flowTo = null, flowAt = 0, flowA = 0, hush = 0, hushTo = 0;
   function at(l, d) { if (d <= 0) return l.p[0]; if (d >= l.len) return l.p[l.p.length - 1]; let a = 0, b = l.L.length - 1; while (b - a > 1) { const m = a + b >> 1; l.L[m] <= d ? a = m : b = m; } const f = (d - l.L[a]) / (l.L[b] - l.L[a] || 1); return [l.p[a][0] + (l.p[b][0] - l.p[a][0]) * f, l.p[a][1] + (l.p[b][1] - l.p[a][1]) * f]; }
   // หัวสว่าง หางค่อย ๆ จาง (ไล่สีตามแนวจากหัวไปหาง)
   function comet(l, d, tail, w, rgb, alpha, map) {
     const d1 = Math.min(d, l.len), d0 = Math.max(0, d - tail); if (d1 - d0 < 2) return; const n = Math.max(2, Math.ceil((d1 - d0) / 10)), p = []; for (let i = 0; i <= n; i++) p.push(map(at(l, d1 - (d1 - d0) * i / n)));
-    const a = p[0], b = p[n], k = 1 - (d - d1) / tail, g = (m, c0) => { const q = nx.createLinearGradient(a[0], a[1], b[0] + .01, b[1]); q.addColorStop(0, `rgba(${c0},${(m * k).toFixed(3)})`); q.addColorStop(.22, `rgba(${rgb},${(m * k * .72).toFixed(3)})`); q.addColorStop(1, `rgba(${rgb},0)`); return q; };
+    const a = p[0], b = p[n], k = (1 - (d - d1) / tail) * Math.min(1, d / tail), g = (m, c0) => { const q = nx.createLinearGradient(a[0], a[1], b[0] + .01, b[1]); q.addColorStop(0, `rgba(${c0},${(m * k).toFixed(3)})`); q.addColorStop(.22, `rgba(${rgb},${(m * k * .72).toFixed(3)})`); q.addColorStop(1, `rgba(${rgb},0)`); return q; };
     nx.beginPath(); nx.moveTo(a[0], a[1]); for (let i = 1; i <= n; i++) nx.lineTo(p[i][0], p[i][1]); nx.lineJoin = 'round';
     for (const [m, s] of [[5.4, .10], [2.8, .20]]) { nx.lineWidth = w * m; nx.strokeStyle = g(alpha * s, rgb); nx.stroke(); } nx.lineWidth = Math.max(1.3, w * .8); nx.strokeStyle = g(alpha, '242,255,255'); nx.stroke();
   }
   function trails(T) {
-    const s = neon.width / W; nx.setTransform(s, 0, 0, s, 0, 0); nx.clearRect(0, 0, W, H); nx.globalCompositeOperation = 'lighter'; nx.lineCap = 'round'; const z = W / cam.w;
+    const s = neon.width / W; nx.setTransform(s, 0, 0, s, 0, 0); nx.clearRect(0, 0, W, H); nx.globalCompositeOperation = 'lighter'; nx.lineCap = 'round';
     for (const art in ROAD) {
-      const wt = (weights[art] || 0) * lamp * (1 - hush); if (wt < .03) continue; const R = ROAD[art], A = ART[art], k = A.k * z, map = p => [((A.cx + (p[0] - NW / 2) * A.k) - cam.x) * z + W / 2, ((A.cy + (p[1] - NH / 2) * A.k) - cam.y) * z + H / 2];
+      const wt = shownA(art) * lamp * (1 - hush); if (wt < .01) continue; const R = ROAD[art], r = now[art], k = r.w / NW, map = p => pointOnStage(r, p[0], p[1]);
       R.lines.forEach((l, j) => { const n = Math.max(1, Math.round(l.len / R.gap)), span = l.len + R.tail; for (let i = 0; i < n; i++) { const d = (T * R.v * (.85 + (j * 37 % 10) / 30) + (i + (j * .37) % 1) * span / n) % span; comet(l, d, R.tail, Math.max(1.4, R.w * k), R.green ? GREEN : NEON[(i + j) % 3 === 2 ? 2 : j % 2], wt * .95, map); } });
     }
-    flowA += ((flow ? 1 : 0) - flowA) * (still ? 1 : .06);
-    if (flow && flowA > .02 && (still || T * 1000 > flowAt)) flow.lines.forEach((l, j) => { const span = l.len + flow.tail; for (let i = 0; i < (flow.n || 1); i++) comet(l, (T * flow.v + (i + j * .41) * span / (flow.n || 1)) % span, flow.tail, flow.w, flow.rgb || NEON[0], flowA * (flow.a || 1), p => p); });
+    if (flow !== flowTo && flowA < .02) flow = flowTo; flowA = near(flowA, flow && flow === flowTo && T * 1000 > flowAt ? 1 : 0, 2.6);
+    if (flow && flowA > .01) flow.lines.forEach((l, j) => { const span = l.len + flow.tail; for (let i = 0; i < (flow.n || 1); i++) comet(l, (T * flow.v + (i + j * .41) * span / (flow.n || 1)) % span, flow.tail, flow.w, flow.rgb || NEON[0], flowA * (flow.a || 1), p => p); });
   }
   // วงแหวนแสงใต้เกาะ ให้เมืองเหมือนลอยอยู่บนแท่นฉายภาพ ส่วนหน้ากราฟเป็นลายวงจรจาง ๆ
   const PCB = [[[1600, 210], [1480, 210], [1420, 150], [1290, 150]], [[1600, 250], [1500, 250], [1380, 130], [1210, 130]], [[1600, 320], [1556, 320], [1540, 304], [1540, 236]], [[1600, 640], [1560, 640], [1544, 656], [1544, 790]], [[0, 700], [34, 700], [56, 722], [56, 830], [96, 870], [420, 870]], [[0, 760], [22, 760], [38, 776], [38, 842], [84, 888], [760, 888]], [[1600, 720], [1572, 720], [1564, 728], [1564, 852], [1528, 888], [1010, 888]]].map(p => { const L = [0]; for (let i = 1; i < p.length; i++) L.push(L[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); return { p, L, len: L[L.length - 1] }; });
   function platform(T) {
-    const s = plat.width / W; gx.setTransform(s, 0, 0, s, 0, 0); gx.clearRect(0, 0, W, H); const z = W / cam.w; let shown = 0;
-    for (const k in ART) {
-      const v = weights[k] || 0; shown += v; if (v < .03 || k === 'plan' || k === 'scan' || k === 'split') continue; const A = ART[k], x = (A.cx - cam.x) * z + W / 2, y = (A.cy + A.w * .022 - cam.y) * z + H / 2, w = A.w * z, rgb = DAY[k] ? '255,255,255' : '133,206,209', c = DAY[k] ? 1.5 : 1;
-      [[.515, .50, 1.6, [w * .16, w * .03], 9], [.553, .34, 1, [w * .012, w * .016], -5], [.60, .26, 1.4, [w * .42, w * .10], -7], [.66, .12, 1, [], 0]].forEach(([r, a, lw, dash, sp]) => { gx.beginPath(); gx.ellipse(x, y, w * r, w * r * .60, 0, 0, Math.PI * 2); gx.setLineDash(dash); gx.lineDashOffset = T * sp; gx.lineWidth = lw; gx.strokeStyle = `rgba(${rgb},${(a * v * c).toFixed(3)})`; gx.stroke(); });
+    const s = plat.width / W; gx.setTransform(s, 0, 0, s, 0, 0); gx.clearRect(0, 0, W, H); let shown = 0;
+    for (const k in now) {
+      const r = now[k], v = r.a * (DAY[k] ? 1 - lamp : lamp), x = r.x, y = r.y + r.w * .022, w = r.w; shown += r.a; if (v < .01 || k === 'plan' || k === 'scan' || k === 'split') continue; const rgb = DAY[k] ? '255,255,255' : '133,206,209', c = DAY[k] ? 1.5 : 1;
+      [[.515, .50, 1.6, [w * .16, w * .03], 9], [.553, .34, 1, [w * .012, w * .016], -5], [.60, .26, 1.4, [w * .42, w * .10], -7], [.66, .12, 1, [], 0]].forEach(([q, a, lw, dash, sp]) => { gx.beginPath(); gx.ellipse(x, y, w * q, w * q * .60, 0, 0, Math.PI * 2); gx.setLineDash(dash); gx.lineDashOffset = T * sp; gx.lineWidth = lw; gx.strokeStyle = `rgba(${rgb},${(a * v * c).toFixed(3)})`; gx.stroke(); });
     }
     const chip = Math.max(0, 1 - shown * 1.4) * lamp; gx.setLineDash([]);
     if (chip > .02) PCB.forEach((l, j) => { gx.beginPath(); l.p.forEach((p, i) => i ? gx.lineTo(...p) : gx.moveTo(...p)); gx.lineWidth = 1.2; gx.strokeStyle = `rgba(133,206,209,${(.22 * chip).toFixed(3)})`; gx.stroke(); const e = l.p[l.p.length - 1]; gx.beginPath(); gx.arc(e[0], e[1], 4, 0, 7); gx.stroke(); const d = (T * 110 + j * 260) % (l.len + 900); if (d < l.len + 120) comet2(l, d, chip); });
@@ -129,7 +135,7 @@ window.City = (function () {
     if (f === form) return; const first = f && !form; form = f; if (f) shape = f; if (instant) { change = null; drawn = -1; return; }
     if (first && !change) for (let i = 0; i < N; i++) { px[i] = h2[i] * W; py[i] = H + 20 + h1[i] * 120; pa[i] = 0; } sx.set(px); sy.set(py); sa.set(pa); change = { t0: performance.now(), dur };
   }
-  function setFlow(f, delay) { flow = f; flowA = still ? 1 : 0; flowAt = performance.now() + (delay || 0); }
+  function setFlow(f, delay) { flowTo = f; if (still) { flow = f; flowA = f ? 1 : 0; } flowAt = performance.now() + (delay || 0); }
   function initGL() {
     gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true }); if (!gl) { ctx2 = canvas.getContext('2d'); return; }
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }; prog = gl.createProgram();
@@ -140,7 +146,7 @@ window.City = (function () {
     const p = gl.getAttribLocation(prog, 'p'), c = gl.getAttribLocation(prog, 'c'); gl.enableVertexAttribArray(p); gl.enableVertexAttribArray(c); gl.vertexAttribPointer(p, 3, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(c, 4, gl.FLOAT, false, 28, 12);
     loc = gl.getUniformLocation(prog, 's'); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   }
-  function resize() { const s = scaleOf() * Math.min(2, window.devicePixelRatio || 1), w = Math.max(2, Math.round(W * s)), h = Math.max(2, Math.round(H * s)); for (const c of [canvas, neon, plat]) if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } drawn = -1; }
+  function resize() { const s = scaleOf() * Math.min(2, window.devicePixelRatio || 1), w = Math.max(2, Math.round(W * s)), h = Math.max(2, Math.round(H * s)); for (const c of [canvas, neon, plat]) if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } const k = Math.min(1, 2560 / w); for (const g of [nightX, dayX, skyX]) { const c = g.canvas, a = Math.round(w * k), b = Math.round(h * k); if (c.width !== a || c.height !== b) { c.width = a; c.height = b; g.imageSmoothingQuality = 'high'; dirty = skyDirty = true; } } drawn = -1; }
   function dots(now, T) {
     if (!form && !change && !drawn) return; let n = 0, done = true; const ch = change;
     if (shape && (form || ch)) for (let i = 0; i < N; i++) {
@@ -156,16 +162,18 @@ window.City = (function () {
     else if (ctx2) { ctx2.setTransform(s, 0, 0, s, 0, 0); ctx2.clearRect(0, 0, W, H); for (let i = 0; i < n; i++) { const b = i * 7, r = buf[b + 2] / 2; ctx2.fillStyle = `rgba(${buf[b + 3] * 255 | 0},${buf[b + 4] * 255 | 0},${buf[b + 5] * 255 | 0},${buf[b + 6].toFixed(2)})`; ctx2.fillRect(buf[b] - r, buf[b + 1] - r, r * 2, r * 2); } }
   }
 
-  const draw = now => { const T = still ? 12.4 : now / 1000; lamp += (lampTo - lamp) * (still ? 1 : .05); hush += (hushTo - hush) * (still ? 1 : .06); platform(T); trails(T); dots(now, T); };
-  function frame(now) {
-    if (flight) { const t = Math.min(1, (now - flight.t0) / flight.dur), e = ease(t); Object.assign(cam, flight.p.at(e)); weights = weightsAt(flight, t); place(); if (t >= 1) { weights = { [flight.to.art]: flight.to.dim }; flight = null; place(); } }
-    draw(now); if (!still) requestAnimationFrame(frame);
-  }
+  let last = 0, dt = 0; const near = (v, to, rate) => still ? to : v + (to - v) * (1 - Math.exp(-dt * rate));
+  const draw = ms => { const T = still ? 12.4 : ms / 1000; dt = Math.min(.1, Math.max(0, T - last)); last = T; lamp = near(lamp, lampTo, 3); hush = near(hush, hushTo, 3.6); if (sweep) widen(ms); if (skyDirty) paintSky(); if (dirty) { dirty = false; paintArt(ms); } platform(T); trails(T); dots(ms, T); };
+  function frame(ms) { if (flight) step(Math.min(1, Math.max(0, (ms - flight.t0) / flight.dur))); draw(ms); if (!still) requestAnimationFrame(frame); }
+  const queue = [], loads = {}; let water;
+  function feed() { const job = queue[0]; if (!job) return; if (!flight || now[job[0]] || still) { queue.shift(); shrink(...job); job[2](); } if (queue.length) still ? feed() : requestAnimationFrame(feed); }   // เตรียมภาพทีละใบตอนที่จอไม่ได้เล่นอะไรอยู่ จะได้ไม่สะดุด
+  function load(k) { return loads[k] ??= new Promise(ok => { const im = new Image(); im.decoding = 'async'; im.src = `assets/city/${ART[k].file}.webp`; im.decode().then(() => { queue.push([k, im, ok]); if (queue.length === 1) feed(); }, () => ok()); }); }
   function init(o) {
-    world = o.world; canvas = o.canvas; neon = o.neon; nx = neon.getContext('2d'); plat = o.plat; gx = plat.getContext('2d'); scaleOf = o.scale; still = !!o.still;
-    for (const k in ART) { const im = new Image(); im.src = `assets/city/${ART[k].file}.webp`; im.alt = ''; im.decoding = 'async'; im.className = 'art'; im.style.visibility = 'hidden'; (DAY[k] ? o.day : world).appendChild(im); el[k] = im; }
-    initGL(); resize(); place(); if (!still) requestAnimationFrame(frame);
+    nightX = o.world.getContext('2d'); dayX = o.day.getContext('2d'); skyX = o.sky.getContext('2d'); canvas = o.canvas; neon = o.neon; nx = neon.getContext('2d'); plat = o.plat; gx = plat.getContext('2d'); scaleOf = o.scale; still = !!o.still;
+    initGL(); resize(); drawSky(); const im = new Image(); im.src = 'assets/city/ripple.webp'; water = im.decode().then(() => drawSky(im), () => 0); load('city').then(() => { for (const k in ART) load(k); }); if (!still) requestAnimationFrame(frame);
   }
-  const paint = () => { resize(); place(); draw(performance.now()); };
-  return { init, fly, setForm, setFlow, smooth, resize, paint, pointOnStage, lamp: v => { lampTo = v; if (still) lamp = v; }, hush: v => { hushTo = v; if (still) hush = v; }, N, get still() { return still; }, first: () => el.city.decode ? el.city.decode().catch(() => 0) : Promise.resolve(), ready: () => Promise.all(Object.values(el).map(i => i.decode ? i.decode().catch(() => 0) : 0)) };
+  const paint = () => { resize(); dirty = true; draw(performance.now()); };
+  return { init, fly, setForm, setFlow, smooth, resize, paint, pointOnStage, lamp: v => { lampTo = v; if (still) lamp = v; }, hush: v => { hushTo = v; if (still) hush = v; }, N, get still() { return still; }, load, first: () => load('city'), ready: () => Promise.all([water, ...Object.keys(ART).map(load)]), tone,
+    // ตอนโหลด: วาดแสงกวาดกับภาพผ่าน ๆ หลังม่านหนึ่งรอบ
+    async warm(tick) { await water; now.dawn = { x: 800, y: 500, w: 900, a: .5 }; for (const r of [700, 1500, FULL]) { reach = r; skyDirty = dirty = true; await tick(); } delete now.dawn; reach = 0; skyDirty = dirty = true; await tick(); } };
 })();
