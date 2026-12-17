@@ -1,140 +1,91 @@
 // ============================================================
-// Deck runtime — stage scaling, navigation, reveal, count-up, theme, chart rendering
+// ควบคุมสไลด์: กล้องบินก่อน แล้วตัวหนังสือ หมุด ตัวเลข ทยอยเข้าทีละชิ้น
+// ปุ่ม: ← → เลื่อน  M สารบัญ  F เต็มจอ  Esc ปิดแผง   ลิงก์ตรง index.html#5   ภาพนิ่ง ?static=1
 // ============================================================
 (function () {
-  const root = document.documentElement;
-  const stage = document.getElementById('stage');
-  const slides = Array.from(document.querySelectorAll('.slide'));
-  const total = slides.length;
-  let cur = -1;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const html = document.documentElement, stage = $('#stage'), slides = $$('.slide'), NS = 'http://www.w3.org/2000/svg';
+  const still = /[?&]static=1/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches; if (still) html.classList.add('still');
+  let cur = -1, scale = 1, timer = 0;
 
-  // ---------- background layers (aurora + dot grid) on every slide
-  slides.forEach(s => {
-    const a = document.createElement('div'); a.className = 'aurora'; a.appendChild(document.createElement('i'));
-    const g = document.createElement('div'); g.className = 'gridbg';
-    s.prepend(g); s.prepend(a);
-  });
+  const fit = () => { scale = Math.min(innerWidth / 1600, innerHeight / 900); stage.style.setProperty('--s', scale.toFixed(5)); if (City.ready && fit.ok) City.resize(); };
+  addEventListener('resize', () => { fit(); if (still) City.paint(); }); fit();
 
-  // ---------- theme: ?theme=light|dark wins, then the viewer's last choice, else dark
-  const themeBtn = document.getElementById('theme-btn');
-  function setTheme(t, persist) {
-    root.setAttribute('data-theme', t);
-    if (themeBtn && window.NetIcons) { themeBtn.innerHTML = NetIcons.svg(t === 'dark' ? 'sun' : 'moon'); themeBtn.title = t === 'dark' ? 'ธีมสว่าง (T)' : 'ธีมมืด (T)'; }
-    if (persist) { try { localStorage.setItem('net-deck-theme', t); } catch (e) { /* storage blocked — theme still applies */ } }
+  // ---------- เตรียมแต่ละสไลด์
+  const words = window.Intl && Intl.Segmenter ? new Intl.Segmenter('th', { granularity: 'word' }) : null;
+  function splitWords(h) {
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) { const f = document.createDocumentFragment(); (words ? [...words.segment(n.data)].map(s => s.segment) : n.data.split(/(\s+)/)).forEach(t => { if (!t) return; if (!t.trim()) { f.append(' '); return; } const w = document.createElement('span'), i = document.createElement('i'); w.className = 'w'; i.textContent = t; w.append(i); f.append(w); }); n.replaceWith(f); }
+      else if (n.nodeType === 1) walk(n);
+    }); h.setAttribute('aria-label', h.textContent); walk(h);
   }
-  const qTheme = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
-  let saved = null; try { saved = localStorage.getItem('net-deck-theme'); } catch (e) { saved = null; }
-  setTheme(qTheme || (saved === 'light' || saved === 'dark' ? saved : 'dark'), false);
-  const toggleTheme = () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
-  if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
-
-  // ---------- scale the 1600×900 stage to the viewport
-  function fit() {
-    const s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
-    stage.style.setProperty('--s', s.toFixed(4));
-    window.__deckScale = s;
+  function odometer(e) {
+    const t = e.textContent.trim(), n = (t.match(/\d/g) || []).length; let k = 0; e.setAttribute('aria-label', t); e.textContent = '';
+    for (const ch of t) { if (!/\d/.test(ch)) { e.append(ch); continue; } const b = document.createElement('b'), u = document.createElement('u'), i = document.createElement('i'); u.textContent = ch; const turns = 1 + Math.min(2, k), end = turns * 10 + +ch; let s = ''; for (let d = 0; d <= end; d++) s += `<s>${d % 10}</s>`; i.innerHTML = s; i.style.setProperty('--to', `${-end * 1.16}em`); i.style.setProperty('--dd', (k * .09).toFixed(2)); b.append(u, i); e.append(b); k++; }
+    e.classList.add('odo');
   }
-  window.addEventListener('resize', fit); fit();
-
-  // ---------- chrome
-  const fill = document.getElementById('progress-fill');
-  const curNum = document.getElementById('cur-num');
-  const totNum = document.getElementById('total-num');
-  const dots = document.getElementById('dots');
-  const menuList = document.getElementById('menu-list');
-  totNum.textContent = total;
-  slides.forEach((s, i) => {
-    const d = document.createElement('i'); d.title = s.dataset.title || ''; d.addEventListener('click', () => goTo(i)); dots.appendChild(d);
-    const m = document.createElement('div'); m.className = 'menu-item';
-    m.innerHTML = `<span class="n">${String(i + 1).padStart(2, '0')}</span><span class="ic"><span data-icon="${s.dataset.navIcon || 'file-text'}"></span></span><span class="t"></span>`;
-    m.querySelector('.t').textContent = s.dataset.title || ('Slide ' + (i + 1));
-    m.addEventListener('click', () => { goTo(i); closeMenu(); });
-    menuList.appendChild(m);
-  });
-  if (window.NetIcons) NetIcons.hydrate(document);
-
-  // ---------- count-up
-  const STATIC = /[?&]static=1/.test(location.search);
-  if (STATIC) root.classList.add('no-anim');
-  const reduce = STATIC || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function countUps(slide) {
-    slide.querySelectorAll('[data-count]').forEach(el => {
-      const target = parseFloat(el.dataset.count); if (isNaN(target)) return;
-      const dec = (el.dataset.dec ? parseInt(el.dataset.dec) : 0);
-      const pre = el.dataset.pre || '', suf = el.dataset.suf || '';
-      const f = v => pre + (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US')) + suf;
-      if (reduce) { el.textContent = f(target); return; }
-      const t0 = performance.now(), dur = 1200;
-      if (el._raf) cancelAnimationFrame(el._raf);
-      const tick = now => { const p = Math.min(1, (now - t0) / dur); const e = 1 - Math.pow(1 - p, 3); el.textContent = f(target * e); if (p < 1) el._raf = requestAnimationFrame(tick); };
-      el._raf = requestAnimationFrame(tick);
+  const specOf = s => ({ art: s.dataset.art || 'city', x: +s.dataset.x || 800, y: +s.dataset.y || 450, w: +s.dataset.w || 1536, dim: s.dataset.dim == null ? 1 : +s.dataset.dim });
+  function leads(s) {
+    const pins = $$('.pin', s); if (!pins.length) return; const g = document.createElementNS(NS, 'svg'); g.setAttribute('class', 'leads'); const spec = specOf(s);
+    pins.forEach((p, i) => {
+      const [lx, ly] = p.dataset.l.split(',').map(Number); p.style.left = lx + 'px'; p.style.top = ly + 'px'; const d = `calc(var(--land) + ${(i * .16).toFixed(2)}s)`;
+      if (p.dataset.p) {
+        const [x, y] = City.pointOnStage(spec, ...p.dataset.p.split(',').map(Number)), side = p.classList.contains('r') ? 1 : p.classList.contains('l') ? -1 : 0, ex = side ? lx - side * Math.min(46, Math.abs(lx - x) * .6) : lx, ey = side ? ly : ly + (p.classList.contains('t') ? 1 : -1) * Math.min(26, Math.abs(ly - y) * .5);
+        const path = document.createElementNS(NS, 'path'); path.setAttribute('pathLength', 1); path.setAttribute('d', `M${x.toFixed(1)} ${y.toFixed(1)}L${ex.toFixed(1)} ${ey.toFixed(1)}L${lx} ${ly}`); path.style.setProperty('--d', d);
+        for (const c of ['ring', 'core']) { const o = document.createElementNS(NS, 'circle'); o.setAttribute('cx', x.toFixed(1)); o.setAttribute('cy', y.toFixed(1)); o.setAttribute('r', c === 'ring' ? 8 : 5); o.setAttribute('class', c); o.style.setProperty('--d', d); g.append(o); } g.prepend(path);
+      }
+      const box = p.firstElementChild; [...box.children].forEach((c, k) => { if (!c.dataset.in) c.dataset.in = p.classList.contains('l') ? 'wipel' : p.classList.contains('r') ? 'wipe' : 'rise'; c.style.setProperty('--d', `calc(var(--land) + ${(i * .16 + .4 + k * .12).toFixed(2)}s)`); });
+    }); s.prepend(g);
+  }
+  function prepare() {
+    $$('[data-icon]').forEach(e => { e.innerHTML = NetIcons.svg(e.dataset.icon); });
+    $$('[data-chart]').forEach(f => { try { Charts[f.dataset.chart](f); } catch (e) { console.error('chart', f.dataset.chart, e); } });
+    $$('.num[data-roll], [data-n]').forEach(odometer); $$('h1,h2').forEach(splitWords); slides.forEach(leads);
+    slides.forEach(s => {
+      $$('.at.num', s).forEach(e => { if (!e.dataset.in) e.dataset.in = 'rise'; });
+      $$('.w > i', s).forEach((w, i) => { w.style.setProperty('--d', `${(.28 + i * .055).toFixed(2)}s`); w.style.setProperty('--x', `${(i * .018).toFixed(2)}s`); });
+      let k = 0; $$('[data-in]', s).forEach(e => { if (!e.style.getPropertyValue('--d')) e.style.setProperty('--d', e.dataset.d ? `${e.dataset.d}s` : `${(.55 + k * .11).toFixed(2)}s`); e.style.setProperty('--x', `${(k++ % 8 * .025).toFixed(2)}s`); });
+      $$('.odo', s).forEach(o => { const h = o.closest('[data-in]'), b = o.dataset.d ? `${o.dataset.d}s` : h ? h.style.getPropertyValue('--d') : '.6s'; $$('b > i', o).forEach(i => i.style.setProperty('--d', `calc(var(--hold, 0s) + ${b} + ${i.style.getPropertyValue('--dd')}s)`)); });
     });
   }
 
-  // ---------- navigation
-  function goTo(i) {
-    i = Math.max(0, Math.min(total - 1, i));
-    if (i === cur) return;
-    if (cur >= 0) {
-      const prev = slides[cur];
-      prev.classList.remove('is-active');
-      prev.querySelectorAll('[data-reveal]').forEach(e => e.classList.remove('in'));
-      Charts.reset(prev);
-    }
-    cur = i;
-    const s = slides[i];
-    s.classList.add('is-active');
-    const rev = Array.from(s.querySelectorAll('[data-reveal]'));
-    rev.forEach((e, k) => { if (!e.style.getPropertyValue('--d')) e.style.setProperty('--d', (0.1 + k * 0.06).toFixed(2) + 's'); });
-    requestAnimationFrame(() => requestAnimationFrame(() => { rev.forEach(e => e.classList.add('in')); Charts.reveal(s); countUps(s); }));
-    fill.style.width = ((i + 1) / total * 100) + '%';
-    curNum.textContent = i + 1;
-    Array.from(dots.children).forEach((d, k) => d.classList.toggle('on', k === i));
-    Array.from(menuList.children).forEach((m, k) => m.classList.toggle('on', k === i));
-    history.replaceState(null, '', location.search + '#' + (i + 1));
-    Charts.hideTip();
+  // ---------- เปลี่ยนสไลด์
+  const chapters = $$('#chapters button'), road = $('#road i'), num = $('#now');
+  function go(i, instant) {
+    i = Math.max(0, Math.min(slides.length - 1, i)); if (i === cur) return; const old = slides[cur], s = slides[i], quick = still || instant; cur = i;
+    slides.forEach(x => { if (x !== old) x.classList.remove('off'); }); if (old) { old.classList.remove('on', 'go'); if (!quick) { old.classList.add('off'); setTimeout(() => old.classList.remove('off'), 560); } }
+    const dur = City.fly(specOf(s), quick), tone = s.dataset.tone || 'dusk', turned = html.dataset.tone !== tone; html.dataset.tone = tone; if (turned && tone === 'dusk' && !quick) { $('#day').classList.add('out'); setTimeout(() => $('#day').classList.remove('out'), 2200); } s.style.setProperty('--hold', turned && !quick ? '1.25s' : '0s'); stage.dataset.veil = s.dataset.veil || ''; City.lamp(tone === 'dawn' ? 0 : 1);
+    s.style.setProperty('--land', quick ? '0s' : `${Math.max(.5, dur / 1000 * .78).toFixed(2)}s`);
+    clearTimeout(timer); s.classList.add('on'); const show = () => { if (slides[cur] === s) s.classList.add('go'); };
+    if (quick) { City.setForm(Forms.get(s.dataset.form), true); show(); City.paint(); } else { void s.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(show)); const f = Forms.get(s.dataset.form); timer = setTimeout(() => City.setForm(f, false), f ? 260 : 0); }
+    const ch = +s.dataset.ch || 0; chapters.forEach((b, k) => b.classList.toggle('on', k === ch && i > 0)); road.style.transform = `scaleX(${i / (slides.length - 1)})`; num.textContent = `${i + 1} / ${slides.length}`; document.title = `${s.dataset.title} | รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569`;
+    $$('#menu button.go').forEach((b, k) => b.classList.toggle('on', k === i)); hideTip(); closeSheet(); if (i) $('#hint').classList.remove('show'); if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', location.pathname + location.search + '#' + (i + 1));
   }
-  function next() { goTo(cur + 1); } function prev() { goTo(cur - 1); }
-  document.getElementById('next-btn').addEventListener('click', next);
-  document.getElementById('prev-btn').addEventListener('click', prev);
-  document.querySelectorAll('[data-jump]').forEach(el => el.addEventListener('click', () => goTo(parseInt(el.dataset.jump) - 1)));
+  const next = () => go(cur + 1), prev = () => go(cur - 1);
 
-  document.addEventListener('keydown', e => {
-    if (e.target && /input|textarea/i.test(e.target.tagName)) return;
-    switch (e.key) {
-      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': e.preventDefault(); next(); break;
-      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': e.preventDefault(); prev(); break;
-      case 'Home': goTo(0); break; case 'End': goTo(total - 1); break;
-      case 'm': case 'M': toggleMenu(); break;
-      case 'f': case 'F': toggleFs(); break;
-      case 't': case 'T': toggleTheme(); break;
-      case 'Escape': closeMenu(); break;
-    }
+  // ---------- สารบัญ แผงตาราง ป้ายค่า
+  const menu = $('#menu'), sheet = $('#sheet'), tip = $('#tip'); let last = -1;
+  slides.forEach((s, i) => { const c = +s.dataset.ch || 0; if (c !== last) { const h = document.createElement('h5'); h.textContent = chapters[c].textContent; menu.append(h); last = c; } const b = document.createElement('button'); b.className = 'go'; b.innerHTML = `<span>${i + 1}</span>`; b.append(s.dataset.title); b.onclick = () => { menu.classList.remove('show'); go(i); }; menu.append(b); });
+  const closeSheet = () => sheet.classList.remove('show'), hideTip = () => tip.classList.remove('show');
+  $$('[data-sheet]').forEach(b => b.onclick = () => { const [t, h] = Sheets[b.dataset.sheet](); $('#sheet h4').textContent = t; $('#sheet .body').innerHTML = h; sheet.scrollTop = 0; sheet.classList.add('show'); });
+  $$('.close').forEach(b => b.onclick = () => b.parentNode.classList.remove('show')); $('#btn-menu').onclick = () => menu.classList.toggle('show'); $('#btn-prev').onclick = prev; $('#btn-next').onclick = next;
+  const full = () => document.fullscreenElement ? document.exitFullscreen() : html.requestFullscreen && html.requestFullscreen(); $('#btn-full').onclick = full;
+  chapters.forEach(b => b.onclick = () => go(+b.dataset.go - 1)); $$('[data-jump]').forEach(b => b.addEventListener('click', () => go(+b.dataset.jump - 1)));
+  stage.addEventListener('pointermove', e => { const h = e.target.closest && e.target.closest('[data-tip]'); if (!h) { hideTip(); return; } const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / scale, y = (e.clientY - r.top) / scale; tip.innerHTML = ''; const b = document.createElement('b'); b.textContent = h.dataset.tip; tip.append(b, h.dataset.tips || ''); tip.style.left = `${Math.min(x + 18, 1600 - tip.offsetWidth - 16)}px`; tip.style.top = `${Math.max(10, y - tip.offsetHeight - 14)}px`; tip.classList.add('show'); });
+  addEventListener('keydown', e => {
+    const k = e.key; if (e.ctrlKey || e.metaKey || e.altKey) return; if ((k === ' ' || k === 'Enter') && document.activeElement && document.activeElement.tagName === 'BUTTON') return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(k)) { e.preventDefault(); next(); } else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); prev(); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(slides.length - 1); else if (/^[mMท]$/.test(k)) menu.classList.toggle('show'); else if (/^[fFด]$/.test(k)) full(); else if (k === 'Escape') { menu.classList.remove('show'); closeSheet(); }
   });
-  let px = null;
-  document.addEventListener('pointerdown', e => { px = e.clientX; });
-  document.addEventListener('pointerup', e => { if (px == null) return; const dx = e.clientX - px; px = null; if (Math.abs(dx) > 70 && e.pointerType === 'touch') (dx < 0 ? next() : prev()); });
-  window.addEventListener('hashchange', () => { const n = parseInt((location.hash || '').slice(1)); if (!isNaN(n)) goTo(n - 1); });
+  let tx = null; stage.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true }); stage.addEventListener('touchend', e => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 50) d < 0 ? next() : prev(); }, { passive: true });
+  addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1)); if (n) go(n - 1); });
 
-  // ---------- menu / fullscreen
-  const menu = document.getElementById('side-menu'), overlay = document.getElementById('menu-overlay');
-  function openMenu() { menu.classList.add('show'); overlay.classList.add('show'); }
-  function closeMenu() { menu.classList.remove('show'); overlay.classList.remove('show'); }
-  function toggleMenu() { menu.classList.contains('show') ? closeMenu() : openMenu(); }
-  document.getElementById('menu-btn').addEventListener('click', toggleMenu);
-  overlay.addEventListener('click', closeMenu);
-  function toggleFs() { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); else document.exitFullscreen && document.exitFullscreen(); }
-  document.getElementById('fs-btn').addEventListener('click', toggleFs);
-
-  const hint = document.getElementById('hint');
-  if (!STATIC) { setTimeout(() => hint.classList.add('show'), 900); setTimeout(() => hint.classList.remove('show'), 7000); }
-
-  // ---------- render charts from REPORT data
-  if (window.Renderers) {
-    document.querySelectorAll('[data-chart]').forEach(fig => { const fn = window.Renderers[fig.dataset.chart]; if (fn) { try { fn(fig, window.REPORT); } catch (err) { console.error('chart', fig.dataset.chart, err); } } });
-  }
-  if (window.NetIcons) NetIcons.hydrate(document);
-
-  const n = parseInt((location.hash || '').slice(1));
-  goTo(!isNaN(n) && n >= 1 && n <= total ? n - 1 : 0);
+  // ---------- เริ่ม: รอฟอนต์กับภาพเมืองก่อน แล้วบินเข้าหน้าแรก
+  City.init({ world: $('#world'), day: $('#day'), canvas: $('#lights'), scale: () => scale, still }); fit.ok = true;
+  const fonts = document.fonts ? Promise.all(['300', '400', '500', '600', '700'].flatMap(w => [document.fonts.load(`${w} 40px 'Bai Jamjuree'`, 'กขฟ'), document.fonts.load(`${w} 40px 'Bai Jamjuree'`, '0123')])) : Promise.resolve();
+  Promise.race([Promise.all([fonts, still ? City.ready() : City.first()]), new Promise(r => setTimeout(r, 6000))]).then(() => {
+    prepare(); const n = parseInt(location.hash.slice(1)) || 1; if (!still && n === 1) City.fly({ art: 'city', x: 800, y: 520, w: 520, dim: .0 }, true);
+    go(n - 1, n !== 1 && !still ? false : still); html.classList.add('ready'); window.__ready = true; if (!still) { const h = $('#hint'); setTimeout(() => cur === 0 && h.classList.add('show'), 3200); setTimeout(() => h.classList.remove('show'), 9000); }
+  });
+  window.Deck = { go: n => go(n - 1), get at() { return cur + 1; }, n: slides.length };
 })();

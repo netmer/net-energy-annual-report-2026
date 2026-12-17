@@ -2,364 +2,221 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>รายงานสรุปผลการปฏิบัติงาน · ต.ค.–พ.ย. 2569 | NET Energy</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>รายงานผลการปฏิบัติงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</title>
+<link rel="icon" href="assets/icons/net-logo.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
-  :root{
-    --paper:#f4f4f0; --surface:#fff; --surface-2:#f8f8f5; --ink:#0f172a; --ink-2:#3d4657; --muted:#6b7280; --faint:#9aa0ab;
-    --line:#e5e6e1; --line-2:#d3d5cf; --accent:#2a78d6; --accent-ink:#0b3a6e; --accent-soft:#e8f0fb;
-    --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --good-ink:#006300; --warn-ink:#8a5a00;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{font-family:'IBM Plex Sans Thai','IBM Plex Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:12.5px;-webkit-font-smoothing:antialiased}
-  b,strong{font-weight:600}
-  .toolbar{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center}
-  .toolbar .lbl{font-size:13px;opacity:.9}
-  .toolbar .btns{display:flex;gap:10px}
-  .btn{padding:7px 14px;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;cursor:pointer;font-family:inherit;font-size:13px;font-weight:500;text-decoration:none}
-  .btn.primary{background:var(--accent);border-color:transparent}
-  .paper{max-width:210mm;margin:22px auto;background:var(--surface);box-shadow:0 8px 30px rgba(15,23,42,.10);padding:16mm 15mm}
-
-  .doc-head{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:12px;margin-bottom:16px;border-bottom:3px solid var(--ink);position:relative}
-  .doc-head::after{content:"";position:absolute;left:0;bottom:-6px;width:70px;height:3px;background:var(--accent)}
-  .brand{display:inline-flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:6px}
-  .brand .logo{width:22px;height:22px;border-radius:6px;background:var(--accent);display:inline-block}
-  h1{font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
-  h1 .sub{display:block;font-size:13px;color:var(--muted);font-weight:500;margin-top:4px}
-  .doc-head .right{text-align:right;font-size:11px;color:var(--muted)}
-  .doc-head .right b{color:var(--ink);font-size:12.5px;display:block}
-
-  section{margin-bottom:18px}
-  h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding-left:10px;border-left:4px solid var(--accent);margin-bottom:10px}
-  h2 .num{color:var(--accent);margin-right:6px}
-  h3{font-size:12px;font-weight:700;margin:12px 0 4px;display:flex;align-items:center;gap:6px}
-  h3 .tag{font-weight:600;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-  p{color:var(--ink-2)}
-  .exec{background:linear-gradient(135deg,#eef4fc,#fbfbf8);border:1px solid var(--line);border-radius:10px;padding:13px 15px;font-size:12.5px;line-height:1.7;color:var(--ink)}
-  .exec b{color:var(--accent-ink)}
-
-  .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-  .kpi{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent-c,var(--accent));border-radius:8px;padding:9px 11px}
-  .kpi .lbl{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
-  .kpi .v{font-weight:700;font-size:22px;color:var(--ink);line-height:1.1;margin-top:2px}
-  .kpi .ds{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.35}
-
-  table.data{width:100%;border-collapse:collapse;font-size:11px;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:6px}
-  table.data thead{background:#f1f3f5}
-  table.data th{text-align:right;padding:6px 8px;font-weight:600;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line);white-space:nowrap}
-  table.data th:first-child{text-align:left}
-  table.data td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-  table.data td:first-child{text-align:left;white-space:normal;color:var(--ink)}
-  table.data tr:last-child td{border-bottom:0}
-  table.data tbody tr:nth-child(even){background:#fafbfc}
-  table.data .n{font-weight:600}
-  table.data .up{color:var(--good-ink);font-weight:700}
-  table.data .down{color:#b91c1c;font-weight:700}
-  table.data .flat{color:var(--faint);font-weight:600}
-  table.data .dim{color:var(--faint)}
-  table.data .kw{display:block;font-size:10.5px;color:var(--muted);font-weight:400;white-space:normal}
-  table.data tfoot td{font-weight:700;background:#f8fafc;border-top:1px solid var(--line-2)}
-  table.data.wide{font-size:10px;table-layout:fixed}
-  table.data.wide td,table.data.wide th{white-space:normal;padding:4px 6px;word-break:break-word}
-  table.data.wide td:first-child,table.data.wide th:first-child{width:30%}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
-  .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:start}
-  .note{font-size:10.5px;color:var(--faint);line-height:1.5;margin-top:5px}
-  .note b{color:var(--muted)}
-  .callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:0 8px 8px 0;font-size:11.5px;color:var(--ink-2);margin-top:8px}
-  .callout b{color:var(--ink)}
-  .callout.warn{border-color:var(--s4);background:#fff5da}
-
-  /* css bars */
-  .bars{display:flex;flex-direction:column;gap:5px;margin-top:6px}
-  .bar{display:grid;grid-template-columns:150px 1fr 40px;gap:8px;align-items:center;font-size:11px}
-  .bar .l{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bar .l small{display:block;font-size:9.5px;color:var(--muted)}
-  .bar .t{height:9px;background:var(--surface-2);border-radius:3px;overflow:hidden}
-  .bar .t i{display:block;height:100%;background:var(--accent);border-radius:0 3px 3px 0}
-  .bar .t i.s2{background:var(--s2)}
-  .bar .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-
-  /* blocks */
-  .blocks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .blk{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-  .blk .ti{font-size:11.5px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:6px}
-  .blk .ti .pill{font-size:9.5px;font-weight:600;padding:2px 7px;border-radius:999px;background:#fdeee7;color:#9a3b12;margin-left:auto}
-  .blk .ti .pill.live{background:#e9f7e9;color:var(--good-ink)}
-  .blk .ti .pill.wait{background:#fff5da;color:var(--warn-ink)}
-  .blk ul{list-style:none;font-size:11px;color:var(--ink);line-height:1.6}
-  .blk li{padding-left:12px;position:relative}
-  .blk li::before{content:"·";position:absolute;left:3px;color:var(--accent);font-weight:900}
-  .blk li b{color:var(--ink)}
-  .blk .meta{font-size:10px;color:var(--muted);margin-bottom:4px}
-
-  .weeks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .wk{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
-  .wk .h{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);font-weight:600}
-  .wk .h b{color:var(--accent-ink);font-size:13px}
-  .wk .t{font-size:11px;font-weight:700;margin:3px 0 4px;line-height:1.3}
-  .wk ul{list-style:none;font-size:10.5px;color:var(--ink-2);line-height:1.45}
-  .wk li{padding-left:9px;position:relative}
-  .wk li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:2px;background:var(--line-2)}
-  .wk.star{border-color:#f6cdb9;background:#fffaf7}
-
-  .doc-foot{margin-top:16px;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:10px;color:var(--faint)}
-  .doc-foot a{color:var(--accent);text-decoration:none;font-weight:500}
-
-  @media print{
-    body{background:#fff} .toolbar{display:none}
-    .paper{box-shadow:none;margin:0;max-width:none;width:100%;padding:12mm 11mm}
-    @page{size:A4;margin:0}
-    section{break-inside:avoid} .blk,.wk,table.data{break-inside:avoid}
-    section.seo{break-inside:auto} section.seo > .two, section.seo > table, section.seo > h3{break-inside:avoid}
-  }
+  :root { --ink: #06303d; --ink2: #3b6672; --line: #cfe0e3; --sea: #93d7d5; --hot: #8a3b16; --cp: #d95a30; --ais: #2f7fd0; --oth: #1f9a73; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Bai Jamjuree', 'Leelawadee UI', 'Noto Sans Thai', sans-serif; color: var(--ink); background: #dfecec; font-size: 10.6pt; line-height: 1.62; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; min-height: 297mm; margin: 8mm auto; background: #fff; padding: 17mm 18mm 18mm; position: relative; box-shadow: 0 6px 30px rgba(6, 48, 61, .14); }
+  .page > footer { position: absolute; left: 18mm; right: 18mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 8.4pt; color: var(--ink2); }
+  h1 { font-size: 30pt; line-height: 1.3; font-weight: 600; }
+  h1 small { display: block; font-weight: 300; font-size: 22pt; }
+  h2 { font-size: 18pt; line-height: 1.4; font-weight: 600; margin-bottom: 3mm; }
+  h3 { font-size: 12.5pt; line-height: 1.5; font-weight: 600; margin: 6mm 0 1.5mm; }
+  p { margin-bottom: 2.4mm; max-width: 165mm; text-wrap: pretty; }
+  ul { padding-left: 5mm; margin-bottom: 2mm; }
+  li { margin-bottom: 1mm; max-width: 165mm; }
+  .soft { color: var(--ink2); font-size: 9.4pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.4pt; line-height: 1.5; font-variant-numeric: tabular-nums; margin: 1mm 0 3mm; }
+  th { text-align: right; font-weight: 600; border-bottom: 1.2pt solid var(--ink); padding: 1.2mm 1.6mm; vertical-align: bottom; }
+  td { text-align: right; border-bottom: .5pt solid var(--line); padding: 1.1mm 1.6mm; vertical-align: top; }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  .text td, .text th { text-align: left; }
+  tr { break-inside: avoid; }
+  tfoot td { font-weight: 600; border-bottom: 0; border-top: 1pt solid var(--ink); }
+  .cover { padding: 0; overflow: hidden; background: var(--sea); }
+  .cover .txt { padding: 24mm 20mm 0; }
+  .cover img.logo { height: 9mm; border-radius: 1.4mm; display: block; margin-bottom: 18mm; }
+  .cover .city { position: absolute; left: -12mm; width: 234mm; top: 92mm; }
+  .cover .facts { position: absolute; left: 20mm; right: 20mm; bottom: 20mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; }
+  .facts b { display: block; font-size: 21pt; font-weight: 600; line-height: 1.2; }
+  .facts span { font-size: 9.6pt; color: #1f5563; line-height: 1.45; display: block; }
+  .inline { position: static; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; margin: 2mm 0 5mm; }
+  .inline span { color: var(--ink2); }
+  .bars { display: grid; grid-template-columns: 12mm 1fr 14mm; gap: 1.3mm 3mm; align-items: center; font-size: 9.4pt; margin: 2mm 0 3mm; }
+  .bars div { display: flex; gap: .5mm; height: 4.2mm; }
+  .bars i { display: block; height: 100%; border-radius: .4mm; }
+  .bars b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .key { display: flex; gap: 7mm; font-size: 9.2pt; color: var(--ink2); }
+  .key span { display: flex; align-items: center; gap: 2mm; }
+  .key i { width: 3mm; height: 3mm; border-radius: 50%; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; }
+  .tight h3 { margin-top: 4mm; } .tight td { padding-top: .75mm; padding-bottom: .75mm; } .tight .bars { gap: .9mm 3mm; }
+  .tag { white-space: nowrap; color: var(--hot); }
+  .tools { position: fixed; right: 16px; top: 16px; display: flex; gap: 8px; z-index: 5; }
+  .tools a, .tools button { font: 500 14px 'Bai Jamjuree', sans-serif; color: #fff; background: var(--ink); border: 0; border-radius: 8px; padding: 9px 16px; text-decoration: none; cursor: pointer; }
+  .small td, .small th { font-size: 8.3pt; padding: .62mm 1.2mm; }
+  @page { size: A4; margin: 0; }
+  @media print { body { background: #fff; } .page { margin: 0; box-shadow: none; break-after: page; min-height: 296.5mm; } .page:last-of-type { break-after: auto; } .tools { display: none; } }
+  @media screen and (max-width: 800px) { .page { width: 100%; min-height: 0; margin: 0 0 8px; padding: 28px 18px 60px; } .page > footer { left: 18px; right: 18px; } .cover { min-height: 640px; padding: 0; } .cover .city { width: 130%; left: -15%; top: 330px; } .cover .facts, .inline { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; } .scroll { overflow-x: auto; } .tools { top: auto; bottom: 12px; } }
 </style>
 </head>
 <body>
+<div class="tools"><a href="index.html">กลับไปงานนำเสนอ</a><button onclick="print()">พิมพ์หรือบันทึก PDF</button></div>
 
-<div class="toolbar">
-  <div class="lbl"><b>รายงานสรุปผลการปฏิบัติงาน</b> · 16 ต.ค. – 13 พ.ย. 2569</div>
-  <div class="btns">
-    <a href="index.html" class="btn">ดู Presentation แบบเต็ม</a>
-    <button class="btn primary" onclick="window.print()">Print / Save as PDF</button>
+<section class="page cover">
+  <div class="txt">
+    <img class="logo" src="assets/icons/net-wordmark.png" alt="NET">
+    <h1>รายงานผลการปฏิบัติงานฝ่าย IT<small>14 พฤศจิกายน ถึง 17 ธันวาคม 2569</small></h1>
+    <p style="margin-top:4mm">พร้อมสรุปทั้งปี 2569 และร่างแผนปี 2570</p>
   </div>
-</div>
+  <img class="city" src="assets/city/dawn.webp" alt="">
+  <div class="facts"><div><b>782</b><span>งานพัฒนาในรอบนี้</span></div><div><b>224</b><span>งานของม่อนในรอบนี้</span></div><div><b>2,728</b><span>งานพัฒนาทั้งปี</span></div><div><b>21,317</b><span>คลิกจาก Google ตั้งแต่ปลาย เม.ย.</span></div></div>
+</section>
 
-<div class="paper">
+<section class="page">
+  <h2>ผลงานรอบนี้</h2>
+  <p>รอบนี้มี 34 วัน ส่งงานขึ้นระบบ 782 งาน เป็นงานของ ELMER 322 งาน NET IT Hub 175 งาน และระบบอื่น 285 งาน รอบก่อนส่ง 427 งานใน 29 วัน</p>
+  <div class="facts inline"><div><b>224</b><span>งานของม่อน</span></div><div><b>1,304</b><span>เลข CP ที่ระบบออกให้</span></div><div><b>3,865</b><span>ครั้งที่สอบออนไลน์</span></div><div><b>93</b><span>คำขอแก้ไขที่ทำเสร็จ</span></div></div>
 
-  <div class="doc-head">
-    <div class="left">
-      <div class="brand"><span class="logo"></span> NET Energy · Progress Report 2569</div>
-      <h1>รายงานสรุปผลการปฏิบัติงาน
-        <span class="sub">รอบ ต.ค. – พ.ย. 2569 · 16 ตุลาคม – 13 พฤศจิกายน 2569 · ฝ่าย IT &amp; Digital Development</span>
-      </h1>
-    </div>
-    <div class="right">
-      <b>เอกสาร v7.0</b>
-      จัดทำ 14 พ.ย. 2569<br>บริษัท เนเชอรัล เอ็นเนอร์ยี เทค จำกัด
-    </div>
-  </div>
+  <h3>ทีมพัฒนามีม่อนเข้ามาช่วย</h3>
+  <p>ม่อนเข้ามาช่วยดูแลระบบ ELMER ส่งงานชิ้นแรกเมื่อ 12 พ.ย. รอบนี้เขียนไป 224 งาน แบ่งเป็น ERP-Elmer 186 งาน เว็บ elmer-int.com 30 งาน และระบบอื่นของ ELMER 8 งาน ผู้ดูแลทีมเป็นคนตรวจและอนุมัติก่อนขึ้นระบบจริง</p>
 
-  <!-- 01 -->
-  <section>
-    <h2><span class="num">01</span> Executive Summary</h2>
-    <div class="exec">
-      รอบนี้ (16 ต.ค. – 13 พ.ย. 2569 · 4 สัปดาห์) ฝ่าย IT ส่งงานพัฒนา <b>427 commits ใน 13 โปรเจกต์</b> (เฉลี่ย 14.7 งาน/วัน · รอบก่อน 7.8) ·
-      แผนรอบก่อน: <b>ERP เชื่อมกับ CP PASSPORT เสร็จและใช้จริงตั้งแต่ 21 ต.ค.</b> · ข้อสอบในคลังใช้จริง 24 จาก 48 ชุด (ร่างรอตรวจ 22) · ฐานข้อมูลจัดหางานยังไม่เริ่ม ·
-      งานเด่นเน้น<b>ลดงานซ้ำของทีมอบรม</b>และ<b>ให้ลูกค้าติดต่อได้ตลอดเวลา</b> — สอบออนไลน์ผ่าน QR พร้อมถ่ายบัตรประชาชน (<b>2,366 ครั้ง</b>), ผู้ช่วย <b>"โอบอ้อม" ตอบลูกค้าบน LINE</b> นอกเวลาทำการพร้อมงานติดตาม,
-      กรอกข้อมูลผู้อบรมครั้งเดียวใช้ได้ทุกรอบ, ใบประกาศพิมพ์ก่อนตรวจ, <b>ระบบงานซ่อม + พอร์ทัลผู้รับเหมาของ ELMER</b> และ <b>NETMER STARS</b> ·
-      ธุรกิจอบรม: ต.ค. <b>ผู้ผ่านการอบรม 1,573 คน</b> และ <b>เปิด 120 รอบ</b> (In-house 51) สูงสุดทั้งคู่ตั้งแต่เปิดระบบ ·
-      SEO: คลิกจาก Google ทรงตัว 109 คลิก/วัน · หน้าหลักสูตรได้คลิกเพิ่ม +9% · 48 จาก 55 หลักสูตรอยู่หน้าแรก ·
-      <b>ต้องแก้</b>: ระบบสถิติเว็บของเรายังไม่บันทึกการเข้าชม (ไม่มีข้อมูล ต.ค.–พ.ย. · หัวข้อ 08)
-    </div>
-  </section>
+  <h3>เรื่องที่บอกไว้รอบก่อน</h3>
+  <table class="text"><thead><tr><th style="width:62mm">เรื่อง</th><th>ผล</th></tr></thead><tbody>
+    <tr><td>ออกเลข CP อัตโนมัติทุกศูนย์</td><td>เสร็จแล้ว เปิดใช้ 1 ธ.ค. ถึงวันนี้ออกไป 1,304 เลข</td></tr>
+    <tr><td>เพิ่มความปลอดภัยให้ระบบ</td><td>ตรวจแล้วทั้ง 4 ระบบ พนักงาน 34 คนย้ายมาใช้บัญชีบริษัท คอมพิวเตอร์ 27 เครื่องอัปเดตจากส่วนกลาง เรื่องนี้ทำต่อปีหน้า</td></tr>
+  </tbody></table>
 
-  <!-- 02 -->
-  <section>
-    <h2><span class="num">02</span> ตัวเลขสำคัญ</h2>
-    <div class="kpi-row">
-      <div class="kpi"><div class="lbl">งานพัฒนา (commits)</div><div class="v">427</div><div class="ds">13 โปรเจกต์ · 29 วัน · รอบก่อน 327 ใน 42 วัน</div></div>
-      <div class="kpi" style="--accent-c:var(--s3)"><div class="lbl">ผู้ผ่านการอบรม · ต.ค.</div><div class="v">1,573</div><div class="ds">352 บริษัท · ก.ย. 1,375 คน (+14%) · สูงสุด</div></div>
-      <div class="kpi" style="--accent-c:var(--s1)"><div class="lbl">รอบอบรม · ต.ค.</div><div class="v">120</div><div class="ds">In-house 51 รอบ (ก.ย. 19) · ก.ย. 91 รอบ (+32%)</div></div>
-      <div class="kpi" style="--accent-c:var(--s2)"><div class="lbl">สอบออนไลน์ผ่าน QR</div><div class="v">2,366</div><div class="ds">ต.ค. 905 · 1–13 พ.ย. 1,461 ครั้ง · ข้อสอบใช้จริง 24 ชุด</div></div>
-    </div>
-  </section>
+  <h3>ERP</h3>
+  <ul>
+    <li>ลงทะเบียนหน้าห้องด้วยมือถือ ถ่ายบัตรแล้วระบบหาชื่อในรอบให้ เน็ตหลุดก็เช็กชื่อต่อได้ รูปบัตรเข้ารหัสไว้ในเครื่องจนกว่าจะส่งเสร็จ เริ่มใช้ 16 ธ.ค.</li>
+    <li>เที่ยงตรง LINE ส่งสรุปเข้ากลุ่มว่าแต่ละรอบมีคนทั้งหมดกี่คน มากี่คน เลื่อนกี่คน เริ่มใช้ 15 ธ.ค.</li>
+    <li>เลขรุ่นระบบใส่ให้ หน้าตรวจรายคนเปิดเต็มจอได้ และเลือกให้การส่งข้อสอบนับเป็นการมาเรียนได้</li>
+    <li>แบบใบรับรองจัดเป็นโฟลเดอร์ ลองพิมพ์ก่อนได้ และเลือกใช้เลขไทยได้</li>
+    <li>เวลาอัปเดตระบบ หน้าฟอร์มที่เปิดค้างไว้ใช้งานต่อได้</li>
+  </ul>
+  <h3>CP PASSPORT</h3>
+  <ul>
+    <li>ศูนย์เพิ่มชื่อแล้วได้เลข CP เลย ไม่ต้องกรอกเอง</li>
+    <li>เลขขึ้นต้นเป็นไปตามศูนย์ที่ออกบัตร</li>
+    <li>ถ้าบัตรวิทยากรหมดอายุ ระบบพักบัญชีไว้ก่อน ต่ออายุแล้วกลับมาใช้ได้ตามเดิม</li>
+  </ul>
+  <footer><span>รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</span><span>2</span></footer>
+</section>
 
-  <!-- 03 -->
-  <section>
-    <h2><span class="num">03</span> ธุรกิจอบรม · ตัวเลขจริงจากระบบ (ณ 13 พ.ย. 2569)</h2>
-    <div class="two">
-      <div>
-        <h3>รายเดือน 2569 <span class="tag">ลงทะเบียน · ผู้ผ่านการอบรม · รอบอบรม</span></h3>
-        <table class="data" id="t-months"></table>
-        <div class="note"><b>หมายเหตุ</b> ผู้ผ่านการอบรม = รายชื่อที่ยืนยันผลแล้ว จึงเพิ่มย้อนหลังได้ · พ.ย. ลงทะเบียน/ผู้ผ่านอบรมนับถึง 13 พ.ย. · รอบอบรม พ.ย.–ธ.ค. = รอบที่เปิดจองไว้แล้วทั้งเดือน</div>
-      </div>
-      <div>
-        <h3>รอบอบรมแยกตามรูปแบบ <span class="tag">ก.ย. 91 รอบ · ต.ค. 120 รอบ</span></h3>
-        <table class="data" id="t-rounds"></table>
-        <div class="note">ลงทะเบียน ต.ค. 849 ใบ · ยืนยัน 741 · ยกเลิก 70 (8%) · รอ 38 · บริษัทที่มีผู้ผ่านการอบรม ต.ค. 352 บริษัท (ก.ย. 247) · In-house เพิ่มจาก 19 เป็น 51 รอบ</div>
-      </div>
-    </div>
-    <h3>หลักสูตรที่มีผู้ผ่านการอบรมมากที่สุด · ต.ค. <span class="tag">10 อันดับ · จาก 1,573 คน</span></h3>
-    <div class="bars" id="b-top-trained"></div>
-  </section>
+<section class="page">
+  <h3 style="margin-top:0">ELMER งานที่ม่อนทำ</h3>
+  <ul>
+    <li>ย้ายระบบน้ำดี (Water Analysis) เข้ามาอยู่ใน ERP-Elmer เมื่อ 16 ธ.ค. งานน้ำเสียกับงานน้ำดีจึงอยู่ระบบเดียวกัน</li>
+    <li>รายงาน FTOC ประจำปีออกเป็นไฟล์ Excel ได้ ลากรูปวางในรายงานได้</li>
+    <li>ส่งตัวอย่างน้ำให้แล็บผ่านระบบ แล็บเซ็นรับบนมือถือ แล้วแนบใบผลเข้ามาเอง</li>
+    <li>ระบบอ่านค่าจากใบแล็บแล้วกรอกให้ก่อน คนตรวจซ้ำอีกครั้ง</li>
+    <li>จอทีวีและหน้างานเตือนเป็นสีแดงเมื่องานใกล้เกินกำหนด</li>
+    <li>เว็บ elmer-int.com มีบทความใหม่ 5 เรื่อง เช่น กฎหมายน้ำทิ้งและการดูแลบ่อดักไขมัน</li>
+  </ul>
+  <p>อีกส่วนที่ใช้งานแล้วคือผู้รับเหมาส่งรูปงานเข้าระบบเอง มี 1,168 รูปตั้งแต่ต้นเดือน พ.ย.</p>
+  <h3>NETMER-Flow</h3>
+  <ul>
+    <li>หน้าภาพรวมบริษัทขึ้นจอทีวีได้ เริ่มใช้ 8 ธ.ค.</li>
+    <li>งานเกินกำหนดเตือนใน LINE ของทีมอบรมทุกวัน 09:00</li>
+    <li>งาน PM ของ ELMER ลงแผนงานให้เอง เริ่ม 7 ธ.ค.</li>
+    <li>พนักงานแนบประวัติอบรมเองได้ HR กดอนุมัติในระบบ และหนึ่งคนมีได้หลายตำแหน่ง</li>
+  </ul>
+  <h3>NET IT Hub</h3>
+  <p>เริ่มใช้ 11 ธ.ค. เป็นที่รวมคำขอแก้ไขระบบ งานดูแลเครือข่าย และการแจ้งปัญหาของ 4 ระบบ คือ ERP, CP PASSPORT, NETMER-Flow และ Document Flow ตอนนี้มีคำขอแก้ไขระบบ 116 รายการ ทำเสร็จแล้ว 93 รายการ</p>
+  <h3>งานอื่น</h3>
+  <ul>
+    <li>Document Flow ออกเอกสารภาษาอังกฤษได้ มี QR ให้ตรวจ และเข้าสู่ระบบด้วยบัญชีบริษัท</li>
+    <li>ทดลองส่งข้อมูลจาก Document Flow เข้า PEAK ผ่าน 120 จาก 130 กรณี ช่วงทดลองหมดวันที่ 27 ธ.ค.</li>
+    <li>NET-ID Photo มีรุ่นทดลองใช้แล้ว</li>
+    <li>Online Inspector แสดงผลตรวจครบทุกรายการในหน้าสรุป และนำเข้ารายชื่อช่างจาก Excel ได้</li>
+  </ul>
+  <h3>งานพัฒนาแต่ละสัปดาห์</h3>
+  <table class="text"><thead><tr><th style="width:44mm">ช่วงวันที่</th><th style="width:18mm;text-align:right">งาน</th><th style="width:24mm;text-align:right">ของม่อน</th><th style="padding-left:8mm">เรื่องหลัก</th></tr></thead><tbody id="weeks"></tbody></table>
+  <p class="soft">1 งานคือการส่งโค้ดขึ้นระบบ 1 ครั้ง นับจากทุกโปรเจกต์</p>
+  <footer><span>รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</span><span>3</span></footer>
+</section>
 
-  <!-- 04 -->
-  <section>
-    <h2><span class="num">04</span> งานพัฒนา · 427 commits</h2>
-    <div class="two">
-      <div>
-        <h3>แยกตามระบบ</h3>
-        <div class="bars" id="b-repos"></div>
-      </div>
-      <div>
-        <h3>รายสัปดาห์</h3>
-        <table class="data" id="t-weeks"></table>
-        <div class="note"><b>ที่มา</b> git log --all --no-merges ทุก repo ใน E:\Devloper · 16 ต.ค. – 13 พ.ย. 2569 · ไม่นับ merge และ stash · ไม่นับโปรเจกต์ส่วนตัว · เว็บไซต์ + ERP 54% · CP Safety Passport 18% · ระบบ ELMER 11% (ทีม ELMER ร่วมพัฒนา 7 commits) · สัปดาห์สุดท้าย 8 วัน</div>
-      </div>
-    </div>
-  </section>
+<section class="page">
+  <h2>เว็บเราบน Google</h2>
+  <p>เทียบ 14 พ.ย. ถึง 15 ธ.ค. กับ 32 วันก่อนหน้า เว็บขึ้นในผลค้นหามากขึ้น 21% แต่คนคลิกเข้ามาลดลง 8% คลิกจากคอมพิวเตอร์ลดจาก 2,343 เหลือ 1,951 ส่วนมือถือเพิ่มจาก 1,180 เป็น 1,301</p>
+  <div class="scroll"><table><thead><tr><th></th><th>รอบนี้</th><th>รอบก่อน</th><th>ต่างกัน</th></tr></thead><tbody>
+    <tr><td>คลิก</td><td>3,270</td><td>3,563</td><td>ลดลง 8%</td></tr>
+    <tr><td>จำนวนครั้งที่แสดง</td><td>71,288</td><td>58,756</td><td>เพิ่มขึ้น 21%</td></tr>
+    <tr><td>สัดส่วนคนคลิกต่อการแสดง</td><td>4.6%</td><td>6.1%</td><td>ลดลง 1.5 จุด</td></tr>
+    <tr><td>อันดับเฉลี่ย</td><td>6.9</td><td>6.6</td><td>ลงมา 0.3 อันดับ</td></tr>
+  </tbody></table></div>
+  <h3>คลิกรายเดือน</h3>
+  <div class="bars" id="clicks"></div>
+  <p class="soft">ธ.ค. มีข้อมูล 16 วัน รวมตั้งแต่ปลายเดือน เม.ย. 21,317 คลิก</p>
+  <h3>หลักสูตรที่ขยับมาก</h3>
+  <ul>
+    <li>รถยก (forklift) ขึ้นจากอันดับ 20.7 มาที่ 9.6 เข้าหน้าแรกแล้ว เรื่องนี้เป็นงานที่ตั้งใจแก้จากรอบก่อน</li>
+    <li>ดับเพลิงขั้นต้น ลงจากอันดับ 7 ไปที่ 11.6 จะแก้หน้านี้ก่อนในรอบหน้า</li>
+    <li>ช่างไฟฟ้า ระดับ 1 ยังเป็นหลักสูตรที่คนคลิกมากที่สุด 565 ครั้ง รอบก่อน 346 ครั้ง</li>
+  </ul>
+  <p>มี 47 จาก 55 หลักสูตรที่อันดับเฉลี่ยอยู่ใน 10 อันดับแรก รอบก่อนมี 48 หลักสูตร รายชื่อทั้งหมดอยู่หน้าถัดไป</p>
+  <footer><span>รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</span><span>4</span></footer>
+</section>
 
-  <!-- 05 -->
-  <section>
-    <h2><span class="num">05</span> ติดตามแผนรอบก่อน (ตั้งไว้ 17 ต.ค.)</h2>
-    <div class="three">
-      <div class="blk"><div class="ti">ERP เชื่อมกับ CP PASSPORT <span class="pill live">เสร็จ</span></div>
-        <ul><li>ทีมอบรมค้นคน แจ้งจัดอบรม ส่งรายชื่อพร้อมรูปเข้า CP จาก ERP</li><li>ค้นผู้อบรมใน CP จาก ERP 320 ครั้งใน 22–29 ต.ค.</li><li>เลข CP ออกจากระบบ: ศูนย์ NET ใช้แล้ว · ทุกศูนย์ตามแผน 15 พ.ย.</li></ul></div>
-      <div class="blk"><div class="ti">ข้อสอบพร้อมใช้ใน ERP <span class="pill wait">คืบหน้า</span></div>
-        <ul><li>คลังข้อสอบ 48 ชุด: ใช้จริง 24 · ร่างรอตรวจ 22 · เลิกใช้ 2</li><li>ข้อสอบพร้อมเฉลย A4 ให้ทีม/วิทยากรตรวจ · บังคับตอบครบทุกข้อ</li><li>สอบจริงแล้ว 2,366 ครั้ง (ก่อนเรียน 1,032 · หลังเรียน 1,334)</li></ul></div>
-      <div class="blk"><div class="ti">ฐานข้อมูลจัดหางานช่าง/ผู้รับเหมา <span class="pill">ยังไม่เริ่ม</span></div>
-        <ul><li>วางฐานไว้แล้ว: 1 คน = 1 ประวัติ · ดึงประวัติจาก CP + ERP</li><li>ก่อนเริ่มต้องกำหนด: ใครค้นได้ · ข้อมูลไหนเปิดให้ผู้ว่าจ้าง · ความยินยอมของช่าง (PDPA)</li></ul></div>
-    </div>
-  </section>
+<section class="page">
+  <h2>อันดับของทุกหลักสูตรบน Google</h2>
+  <div class="two small" id="courses"></div>
+  <p class="soft">เรียงตามจำนวนคลิกรอบนี้ อันดับคืออันดับเฉลี่ยของคำค้นที่พาคนมาหน้าหลักสูตรนั้น เลขน้อยคืออยู่บนกว่า</p>
+  <h3>ที่มาของตัวเลข</h3>
+  <p class="soft">งานพัฒนานับจากประวัติการส่งโค้ดของทุกโปรเจกต์ จำนวนการใช้งานนับจากฐานข้อมูลของแต่ละระบบ ตัวเลข Google มาจาก Search Console ข้อมูลทั้งหมด ณ วันที่ 17 ธันวาคม 2569</p>
+  <footer><span>รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</span><span>5</span></footer>
+</section>
 
-  <!-- 06 -->
-  <section>
-    <h2><span class="num">06</span> งานเด่นรอบนี้</h2>
-    <div class="blocks">
-      <div class="blk"><div class="ti">CP PASSPORT ใน ERP <span class="pill live">ใช้งานจริง 21 ต.ค.</span></div><div class="meta">CP Safety Passport 78 commits + ERP ~22 commits</div>
-        <ul><li>ค้นคน · แจ้งจัดอบรม · ส่งรายชื่อพร้อมรูป/เอกสาร · ดึงรูปและวันเกิดกลับ — ส่งได้ครั้งละ 15 คน (เดิม 5)</li><li>เลข CP ออกจากระบบ 1 คน 1 เลข · เลขเดิม 9,878 เลขเข้าทะเบียนวันแรก · คืนเลขที่ยังไม่อนุมัติ 65 เลข (9 พ.ย.)</li><li>ไฟล์ฐานบัตร ZIP เดียว พิมพ์ได้ก่อนอนุมัติ ไม่มีเลขบัตรประชาชน · รับเลข Work Permit 13 หลัก (12 พ.ย.)</li></ul></div>
-      <div class="blk"><div class="ti">สอบออนไลน์ + บัตรประชาชน <span class="pill live">24 ต.ค. – 12 พ.ย.</span></div><div class="meta">ERP · ~23 commits</div>
-        <ul><li>ส่งข้อสอบออนไลน์ <b>2,366 ครั้ง</b> (ต.ค. 905 · 1–13 พ.ย. 1,461)</li><li>ถ่ายบัตรประชาชนที่หน้าสอบ AI อ่านให้ — เลขบัตรถูก 90% (เดิม 82.5%) · วันเกิด 88% (เดิม 48%) ทดสอบ 40 ใบ</li><li>สอบหลังเรียนเปิดเมื่อทีมกดหรือถึงเวลา · สลับเครื่องทำต่อได้ · สอบซ่อมเอง 1 ครั้ง · ข้อสอบพร้อมเฉลย A4</li></ul></div>
-      <div class="blk"><div class="ti">ผู้ช่วย "โอบอ้อม" บน LINE <span class="pill live">4–9 พ.ย.</span></div><div class="meta">ERP · ~74 commits</div>
-        <ul><li>ตอบลูกค้าบน LINE ของศูนย์ฯ นอกเวลาทำการ · ชุดคำถามจริงตอบถูก 98% (จาก 77%)</li><li>ห้องแชต LINE ใน ERP: รูป ไฟล์ สติกเกอร์ · เห็นว่าใครกำลังพิมพ์ · ค้นย้อนหลัง · โปรไฟล์ลูกค้า 222 จาก 289 แชต</li><li>เรื่องค้างกลายเป็นงานติดตามถึงคนรับเรื่อง · ฟอร์มขอบัตร/ใบประกาศแทน Google Form 3 ชุด (7 พ.ย.)</li></ul></div>
-      <div class="blk"><div class="ti">ERP · งานประจำวัน <span class="pill live">22 ต.ค. – 13 พ.ย.</span></div><div class="meta">ERP · ~90 commits</div>
-        <ul><li>กรอกข้อมูลผู้อบรมครั้งเดียวไปถึงทุกรอบของคนนั้น (คัดลอกเลขบัตรแล้ว 2,387 แถว) · ตารางแบบ Excel + ช่องตรวจเอกสาร</li><li>ลงทะเบียนหลายหลักสูตรในฟอร์มเดียว · ลิงก์ให้ลูกค้าส่งเอกสารที่ขาด · กันสแปม · สถานะ "เลื่อน – รอวันที่"</li><li>ใบประกาศพิมพ์ก่อนตรวจ ออกเลขอัตโนมัติ 17:00 ลูกค้าดาวน์โหลดเอง · สไลด์สรุปผลประเมินโฉมใหม่ (13 พ.ย.)</li></ul></div>
-      <div class="blk"><div class="ti">ELMER · งานน้ำเสีย + งานซ่อม <span class="pill live">2–13 พ.ย.</span></div><div class="meta">4 ระบบ ELMER · 48 commits (ทีม ELMER 7)</div>
-        <ul><li>สร้างระบบใหม่ตามงานจริงจากไฟล์ลูกค้ารายวัน · งานเกินกำหนดจริง 32 งาน (จอเดิมแสดง 640) · งานในระบบ 3,202 งาน</li><li>ระบบงานซ่อม: เคสซ่อม ประวัติอุปกรณ์ PDF ปิดงาน เปิดใบเสนอราคา/PO จากเคส · ช่างใช้ผ่าน NETMER-Flow</li><li>พอร์ทัลผู้รับเหมา (12 พ.ย.) · จอทีม "ทะเลลึก" + หน้าต่อคู่ผู้ประสานงาน · Water Analysis บันทึกแผนได้จริง</li></ul></div>
-      <div class="blk"><div class="ti">NETMER-Flow · NETMER STARS <span class="pill live">12 พ.ย.</span></div><div class="meta">27 commits</div>
-        <ul><li>โหวตพนักงานดีเด่นสัปดาห์ละ 1 ครั้งพร้อมเหตุผล · กระดานชื่นชม 7 หัวข้อ · คะแนนดูได้เฉพาะคณะกรรมการ</li><li>WFH ตามรอบเงินเดือน หัวหน้าอนุมัติ (20 ต.ค.) · อนุมัติผลงานรายวัน (พร้อมใช้ 19 ต.ค.)</li><li>รวมห้องอบรมเป็นงานเดียว (26 ต.ค.) · เชื่อมระบบงานซ่อม ELMER (4 พ.ย.)</li></ul></div>
-      <div class="blk"><div class="ti">NET Play <span class="pill live">27 ต.ค.</span></div><div class="meta">เกม + โพลสดในห้องอบรมและบูธ · 12 commits</div>
-        <ul><li>โพลสดรุ่นใหม่: ล็อบบี้ นับถอยหลัง กราฟเคลื่อนไหว เมฆคำ</li><li>เกมจับผิดภาพบน iPad 10 ภาพ × 5 จุด + กระดานคะแนน · เกมหาจุดเสี่ยง 3 ฉาก × 7 จุด</li><li>ย้ายฐานข้อมูลมาไว้ในประเทศไทย</li></ul></div>
-      <div class="blk"><div class="ti">ระบบอื่นที่ดูแลอยู่</div>
-        <ul><li>ช่างไฟ Lab: ปรับแผงฝึก 3 มิติ (21 ต.ค.)</li><li>NET-ID Photo: ตัวติดตั้งบอกสาเหตุเองได้ (16–22 ต.ค.)</li><li>LINE CSAT ใช้บัญชี LINE ร่วมกับโอบอ้อมได้ (4 พ.ย.) · NET × AXTRA แก้หน้าเข้าสู่ระบบผู้ดูแล (16 ต.ค.)</li></ul></div>
-    </div>
-  </section>
+<section class="page tight">
+  <h2>สรุปปี 2569</h2>
+  <p>ตั้งแต่ ม.ค. ถึง 17 ธ.ค. ส่งงานขึ้นระบบ 2,728 งาน จาก 20 โปรเจกต์ เดือนที่ส่งมากที่สุดคือ ธ.ค. 542 งาน</p>
+  <div class="bars" id="systems" style="grid-template-columns:34mm 1fr 14mm"></div>
+  <div class="key"><span><i style="background:var(--oth)"></i>งานของม่อน 231 งาน ตั้งแต่ 12 พ.ย.</span></div>
+  <h3>แต่ละระบบในปีนี้</h3>
+  <table class="text"><thead><tr><th style="width:38mm">ระบบ</th><th>ตัวเลขทั้งปี</th></tr></thead><tbody>
+    <tr><td>ERP</td><td>สอบออนไลน์ 6,232 ครั้งตั้งแต่ ต.ค.</td></tr>
+    <tr><td>CP PASSPORT</td><td>ออกบัตร 62,554 ใบ</td></tr>
+    <tr><td>Document Flow</td><td>ใบเสนอราคา 2,385 ใบ ใบแจ้งหนี้ 8,250 ใบ ใบเสร็จ 7,581 ใบ รวม 18,216 ใบ</td></tr>
+    <tr><td>NETMER-Flow</td><td>งานบนบอร์ด 13,857 งาน</td></tr>
+    <tr><td>ELMER</td><td>งานบริการ 3,695 งาน เสร็จแล้ว 3,228 งาน</td></tr>
+  </tbody></table>
+  <h3>ระบบที่เปิดใช้ในแต่ละเดือน</h3>
+  <table class="text"><thead><tr><th style="width:16mm">เดือน</th><th style="width:20mm;text-align:right">งานพัฒนา</th><th style="padding-left:8mm">เปิดใช้หรือปรับใหญ่</th></tr></thead><tbody id="months"></tbody></table>
+  <footer><span>รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</span><span>6</span></footer>
+</section>
 
-  <!-- 07 SEO -->
-  <section class="seo" id="sec-seo">
-    <h2><span class="num">07</span> SEO · Google Search Console</h2>
-    <div id="seo-body"><div class="callout warn">รอข้อมูล Google Search Console API</div></div>
-  </section>
-
-  <!-- 08 -->
-  <section>
-    <h2><span class="num">08</span> สิ่งที่ต้องตัดสินใจ / ติดตาม</h2>
-    <div class="blocks">
-      <div class="blk"><div class="ti">ระบบสถิติเว็บยังไม่บันทึก <span class="pill">ต้องแก้</span></div>
-        <ul><li>การเข้าชมที่บันทึกได้: ส.ค. <b>45,357</b> → ก.ย. <b>3,165</b> → ต.ค.–พ.ย. <b>ไม่มีข้อมูล</b> · วันสุดท้ายที่ข้อมูลครบ 2 ก.ย.</li><li>รายงานนี้ใช้คลิกจาก Google แทน · ข้อมูลช่วงที่ขาดกู้ย้อนหลังไม่ได้</li></ul></div>
-      <div class="blk"><div class="ti">แผนรอบถัดไป <span class="pill wait">รอบหน้า</span></div>
-        <ul><li><b>ยกระดับความปลอดภัยของระบบ</b> — ชุดปรับปรุงเตรียมไว้แล้ว รอทดสอบก่อนขึ้นใช้งาน · เตรียมความพร้อมตามแนวทาง ISO/IEC 27001</li><li><b>เลข CP อัตโนมัติทุกศูนย์</b> — ขยายจากศูนย์ NET ไปทุกศูนย์ฝึกอบรมใน CP PASSPORT</li></ul></div>
-      <div class="blk"><div class="ti">รอข้อมูล / รอทีม</div>
-        <ul><li>ข้อสอบร่าง 22 ชุดรอวิทยากรตรวจก่อนเปิดใช้</li><li>ฐานข้อมูลจัดหางาน: รอกำหนดขอบเขตข้อมูลที่เปิดให้ผู้ว่าจ้าง + ความยินยอม (PDPA)</li></ul></div>
-      <div class="blk"><div class="ti">SEO ที่ควรทำ</div>
-        <ul><li>เติมเนื้อหาหน้า "ดับเพลิง &amp; อพยพหนีไฟ" และ "forklift" — คำค้นยังอยู่หน้า 3–5</li><li>"อบรมดับเพลิงขั้นต้น" ตกจากอันดับ 5.9 เป็น 19.8 ควรติดตาม</li></ul></div>
-    </div>
-  </section>
-
-  <!-- 09 timeline -->
-  <section>
-    <h2><span class="num">09</span> ไทม์ไลน์รายสัปดาห์</h2>
-    <div class="weeks" style="grid-template-columns:repeat(4,1fr)">
-      <div class="wk star"><div class="h"><span>16–22 ต.ค.</span><b>124</b></div><div class="t">ERP ↔ CP PASSPORT ใช้จริง</div><ul><li>ERP เชื่อม CP + เลข CP จากระบบ</li><li>ไฟล์ฐานบัตร ZIP เดียว</li><li>กรอกเลขบัตรครั้งเดียว ใช้ทุกรอบ</li><li>WFH ตามรอบเงินเดือน · อนุมัติผลงาน</li></ul></div>
-      <div class="wk"><div class="h"><span>23–29 ต.ค.</span><b>82</b></div><div class="t">สอบออนไลน์ด้วยบัตร · NET Play</div><ul><li>ถ่ายบัตรประชาชนที่หน้าสอบ (24 ต.ค.)</li><li>ตารางรายชื่อแบบ Excel + ช่องตรวจ</li><li>รวมห้องในรอบเดียว</li><li>NET Play เกม + โพลสด (27 ต.ค.)</li></ul></div>
-      <div class="wk star"><div class="h"><span>30 ต.ค.–5 พ.ย.</span><b>111</b></div><div class="t">โอบอ้อมบน LINE · ELMER ระบบใหม่</div><ul><li>โอบอ้อมบน LINE + งานติดตาม (4 พ.ย.)</li><li>ELMER สร้างใหม่ + งานซ่อม (2–4 พ.ย.)</li><li>ลงทะเบียนหลายหลักสูตร · โต๊ะเอกสาร</li><li>ใบประกาศพิมพ์ก่อนตรวจ</li></ul></div>
-      <div class="wk star"><div class="h"><span>6–13 พ.ย.</span><b>110</b></div><div class="t">NETMER STARS · พอร์ทัลผู้รับเหมา</div><ul><li>NETMER STARS (12 พ.ย.)</li><li>ELMER พอร์ทัลผู้รับเหมา · หน้าจอต่อคู่</li><li>ฟอร์มขอบัตร/ใบประกาศ · ข้อสอบพร้อมเฉลย</li><li>Work Permit 13 หลัก · สไลด์ผลประเมินใหม่</li></ul></div>
-    </div>
-  </section>
-
-  <div class="doc-foot">
-    <div>© 2026 Natural Energy Tech Co., Ltd. · ฝ่าย IT &amp; Digital Development · ทุกตัวเลขดึงจาก git history · Firestore · Google Search Console API</div>
-    <div><a href="index.html">Interactive Deck</a></div>
-  </div>
-</div>
+<section class="page">
+  <h2>ร่างแผนปี 2570</h2>
+  <p>แผนนี้ยังเป็นร่าง รายการที่เขียนว่า "มีกำหนดแล้ว" อยู่ในปฏิทินงานอยู่แล้ว ส่วน "ข้อเสนอ" รออนุมัติก่อนจึงเริ่ม</p>
+  <table class="text"><thead><tr><th style="width:27mm">ช่วง</th><th>งาน</th><th style="width:30mm">สถานะ</th></tr></thead><tbody id="plan"></tbody></table>
+  <h3>อยากเห็นผลแบบไหนเมื่อจบปี</h3>
+  <ul>
+    <li>มีข้อสอบออนไลน์ครบทุกหลักสูตร ตอนนี้ยังเป็นร่างอยู่ 22 ชุด</li>
+    <li>งาน ELMER ทั้งหมดอยู่ใน ERP-Elmer มีม่อนช่วยดูแล</li>
+    <li>ใบแจ้งหนี้เข้า PEAK เอง ถ้าตกลงใช้ต่อ</li>
+    <li>พร้อมให้ตรวจ ISO 27001 ภายในเดือน ก.ค.</li>
+    <li>หาช่างให้ตรงกับงานได้จากประวัติอบรมที่มีอยู่</li>
+  </ul>
+  <h3>4 เรื่องที่ขอให้ตัดสินใจ</h3>
+  <table class="text"><thead><tr><th style="width:62mm">เรื่อง</th><th>รายละเอียด</th></tr></thead><tbody>
+    <tr><td>ใช้ PEAK ต่อหรือไม่</td><td>ช่วงทดลองหมดวันที่ 27 ธ.ค. ทดลองผ่าน 120 จาก 130 กรณี</td></tr>
+    <tr><td>อนุมัติเอกสารความปลอดภัยข้อมูล</td><td>ต้องใช้ก่อนอบรมพนักงานเดือน ม.ค.</td></tr>
+    <tr><td>ฐานข้อมูลช่างเก็บอะไรได้บ้าง</td><td>ใครดูได้ และขอความยินยอมจากช่างอย่างไร</td></tr>
+    <tr><td>งบระบบปี 2570</td><td>ค่าคลาวด์ ค่าบริการรายปี และค่าตรวจประเมิน</td></tr>
+  </tbody></table>
+  <footer><span>บริษัท เนเชอรัล เอ็นเนอร์ยี เทค จำกัด</span><span>7</span></footer>
+</section>
 
 <script src="js/report-data.js"></script>
 <script>
 (function () {
-  const D = window.REPORT, f = n => Number(n).toLocaleString('en-US');
-  const $ = id => document.getElementById(id);
-  const h = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-  const pct = (a, b) => b ? (a - b) / b * 100 : 0;
-  const dtxt = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(Math.abs(v) < 10 ? 1 : 0) + '%';
-  const dcls = v => Math.abs(v) < 0.5 ? 'flat' : v > 0 ? 'up' : 'down';
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const short = (q, n) => (q.length > n ? q.slice(0, n - 1) + '…' : q);
-  function table(el, head, rows, foot) {
-    el.replaceChildren();
-    const th = h('thead'), tr = h('tr'); head.forEach(x => tr.appendChild(h('th', null, x))); th.appendChild(tr); el.appendChild(th);
-    const tb = h('tbody');
-    rows.forEach(r => { const t = h('tr'); r.forEach(c => { const td = h('td'); if (c && typeof c === 'object') { td.className = c.cls || ''; if (c.html) td.innerHTML = c.html; else td.textContent = c.v; } else td.textContent = c; t.appendChild(td); }); tb.appendChild(t); });
-    el.appendChild(tb);
-    if (foot) { const tf = h('tfoot'), t = h('tr'); foot.forEach(c => t.appendChild(h('td', null, c))); tf.appendChild(t); el.appendChild(tf); }
-  }
-  function bars(el, rows) {
-    el.replaceChildren(); const max = Math.max(...rows.map(r => r.v));
-    rows.forEach(r => { const b = h('div', 'bar'); const l = h('div', 'l'); l.appendChild(document.createTextNode(r.l)); if (r.sub) l.appendChild(h('small', null, r.sub)); b.appendChild(l);
-      const t = h('div', 't'); const i = h('i', r.cls || ''); i.style.width = (100 * r.v / max).toFixed(1) + '%'; t.appendChild(i); b.appendChild(t); b.appendChild(h('div', 'v', f(r.v))); el.appendChild(b); });
-  }
-
-  // 03 business
-  const key = m => m.replace('*', '');
-  const months = ['พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-  table($('t-months'), ['เดือน', 'ลงทะเบียน (ใบ)', 'ผู้ผ่านการอบรม (คน)', 'รอบอบรม'], months.map(m => {
-    const r = D.biz.regs.find(x => key(x.m) === m), t = D.biz.trained.find(x => key(x.m) === m), rd = D.biz.rounds.find(x => x.m === m);
-    const lbl = m + (m === 'พ.ย.' ? ' (ถึง 13)' : m === 'ธ.ค.' ? ' (จองแล้ว)' : '');
-    return [lbl, r ? f(r.v) : '—', t ? { v: f(t.v), cls: 'n' } : '—', rd ? f(rd.v) : '—'];
-  }));
-  const sm = D.biz.sepMode, om = D.biz.octMode;
-  table($('t-rounds'), ['รูปแบบ', 'ก.ย.', 'ต.ค.'], sm.map((x, i) => [x.label, f(x.value), { v: f(om[i].value), cls: 'n' }]), ['รวม', f(D.biz.sep.rounds), f(D.biz.oct.rounds)]);
-  bars($('b-top-trained'), D.biz.octTopTrained.map(([l, v]) => ({ l, v })));
-
-  // 04 dev
-  bars($('b-repos'), D.dev.byRepo.map(r => ({ l: r.label, sub: r.sub, v: r.n, cls: r.kind === 'new' ? 's2' : '' })));
-  table($('t-weeks'), ['สัปดาห์', 'commits', 'สัดส่วน'], D.dev.weeks.map(w => [w.label, f(w.n), Math.round(100 * w.n / D.dev.total) + '%']), ['รวม', f(D.dev.total), '100%']);
-
-  // 07 SEO
-  const S = D.seo, T = D.seoText || {}; if (!S) return;
-  const body = $('seo-body'); body.replaceChildren();
-  const t = S.totals, p = S.prev, cpd = t.clicks / S.window.days, cpdP = p.clicks / S.prevWindow.days, ipd = t.impressions / S.window.days, ipdP = p.impressions / S.prevWindow.days;
-  const h3 = (txt, tag) => { const e = h('h3'); e.appendChild(document.createTextNode(txt)); if (tag) e.appendChild(h('span', 'tag', tag)); return e; };
-  body.appendChild(h3('7.1 ภาพรวมเทียบรอบก่อน', S.window.label + ' (' + S.window.days + ' วัน) vs ' + S.prevWindow.label + ' (' + S.prevWindow.days + ' วัน) · เทียบต่อวัน'));
-  const t1 = h('table', 'data'); body.appendChild(t1);
-  table(t1, ['ตัวชี้วัด', 'รอบนี้', 'ต่อวัน', 'รอบก่อน', 'ต่อวัน', 'เปลี่ยนแปลง/วัน'], [
-    ['การคลิก · Clicks', { v: f(t.clicks), cls: 'n' }, cpd.toFixed(1), f(p.clicks), cpdP.toFixed(1), { v: dtxt(pct(cpd, cpdP)), cls: dcls(pct(cpd, cpdP)) }],
-    ['การแสดงผล · Impressions', { v: f(t.impressions), cls: 'n' }, f(Math.round(ipd)), f(p.impressions), f(Math.round(ipdP)), { v: dtxt(pct(ipd, ipdP)), cls: dcls(pct(ipd, ipdP)) }],
-    ['CTR เฉลี่ย', { v: (t.ctr * 100).toFixed(2) + '%', cls: 'n' }, '—', (p.ctr * 100).toFixed(2) + '%', '—', { v: ((t.ctr - p.ctr) * 100 > 0 ? '+' : '−') + Math.abs((t.ctr - p.ctr) * 100).toFixed(2) + ' จุด', cls: 'flat' }],
-    ['อันดับเฉลี่ย · Position', { v: t.position.toFixed(1), cls: 'n' }, '—', p.position.toFixed(1), '—', { v: (p.position - t.position >= 0 ? 'ดีขึ้น ' : 'ลดลง ') + Math.abs(p.position - t.position).toFixed(1), cls: dcls(p.position - t.position) }],
-  ]);
-  const ins = h('div', 'callout'); ins.innerHTML = (T.insights || []).join(' · '); body.appendChild(ins);
-
-  body.appendChild(h3('7.2 คลิกจาก Google รายเดือน และแยกตามประเภทหน้า'));
-  const two = h('div', 'two'); body.appendChild(two);
-  const tm = h('table', 'data'); two.appendChild(tm);
-  table(tm, ['เดือน', 'คลิก', 'แสดงผล', 'คลิก/วัน'], S.monthly.map((m, i, a) => [m.m + (m.partial ? ' (' + m.days + ' วัน)' : ''), { v: f(m.clicks), cls: 'n' }, f(m.impressions), (m.clicks / m.days).toFixed(0)]));
-  const tg = h('table', 'data'); two.appendChild(tg); const gtot = S.groups.reduce((a, g) => a + g.value, 0);
-  table(tg, ['ประเภทหน้า', 'คลิก', 'สัดส่วน'], S.groups.map(g => [g.label, { v: f(g.value), cls: 'n' }, Math.round(100 * g.value / gtot) + '%']));
-
-  body.appendChild(h3('7.3 หลักสูตรที่ได้คลิกจาก Google มากที่สุด', 'จับคู่จากข้อมูล คีย์เวิร์ด × หน้า ของ Search Console · เทียบ ' + S.prevWindow.days + ' วันก่อนหน้า'));
-  const tc = h('table', 'data wide'); body.appendChild(tc);
-  table(tc, ['หลักสูตร · คีย์เวิร์ดเด่น', 'คลิก', 'ก่อนหน้า', 'เปลี่ยน', 'แสดงผล', 'อันดับเฉลี่ย', 'คำค้นที่ติดดีสุด'], S.byCourse.map(c => [
-    { html: '<b>' + esc(c.course) + '</b><span class="kw">' + esc(c.topKw.slice(0, 3).map(k => k.q + ' (' + k.clicks + ')').join(' · ')) + '</span>' }, { v: f(c.clicks), cls: 'n' }, f(c.prevClicks), { v: dtxt(pct(c.clicks, c.prevClicks)), cls: dcls(pct(c.clicks, c.prevClicks)) }, f(c.impressions), c.position.toFixed(1), c.bestQ ? { html: esc(short(c.bestQ.q, 34)) + ' <b>@' + c.bestQ.position.toFixed(1) + '</b>' } : '—']));
-
-  body.appendChild(h3('7.4 คำค้นที่อันดับดีขึ้น', 'อันดับเฉลี่ย ' + S.prevWindow.days + ' วันก่อน → รอบนี้'));
-  const tmv = h('table', 'data'); body.appendChild(tmv);
-  table(tmv, ['คำค้น', 'อันดับก่อน', 'อันดับรอบนี้', 'แสดงผล', 'คลิก'], (T.movers || []).map(k => [k.q, k.from.toFixed(1), { v: k.to.toFixed(1), cls: 'up' }, f(k.impr), { v: f(k.clicks), cls: 'n' }]));
-  const bn = h('div', 'callout'); bn.innerHTML = T.brandNote || ''; body.appendChild(bn);
-
-  body.appendChild(h3('7.5 คำทั่วไปที่ลูกค้าค้น แต่เรายังอยู่หน้า 2 ขึ้นไป', 'โอกาสที่ควรทำเนื้อหาก่อน'));
-  const tg2 = h('table', 'data'); body.appendChild(tg2);
-  table(tg2, ['คำค้น', 'อันดับ ' + S.window.days + ' วัน', 'ล่าสุด ' + S.recent.label, 'แสดงผล', 'หลักสูตรที่เกี่ยวข้อง'], (T.gaps || []).map(k => [k.q, { v: k.pos.toFixed(1), cls: k.pos > 30 ? 'down' : '' }, { v: k.recent.toFixed(1), cls: k.recent > 30 ? 'down' : '' }, f(k.impr), { v: k.course, cls: 'dim' }]));
-
-  body.appendChild(h3('7.6 หลักสูตรแยกตามสถานะการติดอันดับ', 'ได้คลิกดี ' + S.ranking.good + ' · หน้าแรก คลิกยังน้อย ' + S.ranking.page1 + ' · ขอบหน้าแรก ' + S.ranking.edge + ' · ยังไม่ขึ้นหน้าแรก ' + S.ranking.low + ' จาก ' + S.coursesVisible));
-  const tn = h('table', 'data wide'); body.appendChild(tn);
-  const label = { good: 'ได้คลิกดี', page1: 'หน้าแรก · คลิกยังน้อย', edge: 'ขอบหน้าแรก', low: 'ยังไม่ขึ้นหน้าแรก' };
-  table(tn, ['หลักสูตร', 'หมวด', 'แสดงผล', 'คลิก', 'อันดับ ' + S.window.days + ' วัน', 'ล่าสุด ' + S.recent.label, 'สถานะ'], S.tiers.filter(r => r.tier !== 'good').map(r => [r.course, { v: r.cat, cls: 'dim' }, f(r.impressions), f(r.clicks), r.position == null ? '—' : r.position.toFixed(1), r.recentPos == null ? '—' : r.recentPos.toFixed(1) + (r.recentImpr < 30 ? '*' : ''), { v: label[r.tier] + (r.quiet ? ' · คนค้นน้อย' : ''), cls: r.tier === 'low' ? 'down' : r.tier === 'edge' ? '' : 'up' }]));
-  const rule = h('div', 'note'); rule.innerHTML = '<b>เกณฑ์</b> ' + (T.tierRule || '') + ' · * = ช่วงล่าสุดมีการแสดงผลน้อยกว่า 30 ครั้ง · ตารางนี้แสดงเฉพาะหลักสูตรที่ยังไม่ถึงเกณฑ์ "ได้คลิกดี"'; body.appendChild(rule);
-  const nn = h('div', 'callout warn'); nn.innerHTML = (T.notRankingNotes || []).join('<br>'); body.appendChild(nn);
+  const R = window.REPORT, f = n => n.toLocaleString('en-US'), $ = id => document.getElementById(id);
+  const wk = [['14 ถึง 20 พ.ย.', 'เอกสารภาษาอังกฤษ เลข CP แยกตามศูนย์'], ['21 ถึง 27 พ.ย.', 'NET-ID Photo แนบประวัติอบรมใน Flow'], ['28 พ.ย. ถึง 4 ธ.ค.', 'งานซ่อมของ ELMER เว็บ elmer-int.com'], ['5 ถึง 11 ธ.ค.', 'รายงาน FTOC ย้ายบัญชีพนักงาน'], ['12 ถึง 17 ธ.ค.', 'NET IT Hub ลงทะเบียนหน้าห้อง']];
+  $('weeks').innerHTML = wk.map((w, i) => `<tr><td>${w[0]}</td><td style="text-align:right">${R.round.weeks[i]}</td><td style="text-align:right">${R.round.mon[i]}</td><td style="padding-left:8mm">${w[1]}</td></tr>`).join('');
+  const mc = Math.max(...R.seo.monthly.map(m => m.clicks)); $('clicks').innerHTML = R.seo.monthly.map(m => `<span>${m.m}</span><div><i style="width:${m.clicks / mc * 100}%;background:#2b8ea1${m.days < 28 ? ';opacity:.5' : ''}"></i></div><b>${f(m.clicks)}</b>`).join('');
+  const ms = R.systems[0].n; $('systems').innerHTML = R.systems.map(m => `<span>${m.name}</span><div>${m.mon ? `<i style="width:${m.mon / ms * 100}%;background:var(--oth)"></i>` : ''}<i style="width:${(m.n - (m.mon || 0)) / ms * 100}%;background:#2b8ea1"></i></div><b>${f(m.n)}</b>`).join('');
+  const cs = [...R.seo.courses].sort((a, b) => b.clicks - a.clicks), half = Math.ceil(cs.length / 2), tb = a => `<table><thead><tr><th>หลักสูตร</th><th>อันดับ</th><th>เดิม</th><th>คลิก</th><th>เดิม</th></tr></thead><tbody>${a.map(c => `<tr><td>${c.name === 'forklift' ? 'รถยก (forklift)' : c.name}</td><td>${c.pos.toFixed(1)}</td><td>${c.prevPos == null ? '' : c.prevPos.toFixed(1)}</td><td>${f(c.clicks)}</td><td>${f(c.prev)}</td></tr>`).join('')}</tbody></table>`;
+  $('courses').innerHTML = `<div>${tb(cs.slice(0, half))}</div><div>${tb(cs.slice(half))}</div>`;
+  const L = ['NET Safety Hero', '', 'ยังไม่มีระบบใหม่', 'ERP และเว็บใหม่', 'Online Inspector, ELMER งานน้ำเสีย', 'สรุปงานทาง LINE', 'CP PASSPORT ปรับตาม PDPA', 'ใบเสนอราคา ELMER, NET-ID Photo', 'นามบัตร NFC, จอประกาศ, SHE Audit', 'elmer-int.com, ภาพรวมบริษัท, สอบออนไลน์, ERP เชื่อม CP PASSPORT', 'ELMER รุ่นใหม่, โอบอ้อมบน LINE, NETMER STARS', 'NET IT Hub, เลข CP ทุกศูนย์, ลงทะเบียนหน้าห้อง'];
+  $('months').innerHTML = R.commits.map((m, i) => m.n ? `<tr><td>${m.m}</td><td style="text-align:right">${m.n}</td><td style="padding-left:8mm">${L[i]}</td></tr>` : '').join('');
+  const P = [['ม.ค. ถึง มี.ค.', [['มีชุดทดสอบแยกครบ 4 ระบบ', 1], ['อบรมพนักงานเรื่องดูแลข้อมูล', 1], ['ตรวจประเมินภายใน และผู้บริหารทบทวนผล', 1], ['ทำข้อสอบที่ค้างอีก 22 ชุด', 0], ['ปรับหน้าอบรมดับเพลิงขั้นต้นให้กลับขึ้นหน้าแรกของ Google', 0]]], ['เม.ย. ถึง มิ.ย.', [['ตรวจ ISO 27001 ขั้นที่ 1 และแก้ข้อที่พบ', 1], ['ซ้อมรับมือข้อมูลรั่ว', 1], ['ต่อข้อมูลใบแจ้งหนี้เข้า PEAK', 0]]], ['ก.ค. ถึง ก.ย.', [['ตรวจ ISO 27001 ขั้นที่ 2', 1], ['ทบทวนผู้ให้บริการภายนอก', 1], ['เปิดขาย E-Learning', 0]]], ['ต.ค. ถึง ธ.ค.', [['ประเมินความเสี่ยงประจำปี', 1], ['เริ่มใช้ฐานข้อมูลช่าง', 0], ['สรุปปี และวางแผนปี 2571', 0]]]];
+  $('plan').innerHTML = P.map(([q, a]) => a.map((x, i) => `<tr><td>${i ? '' : q}</td><td>${x[0]}</td><td${x[1] ? '' : ' class="tag"'}>${x[1] ? 'มีกำหนดแล้ว' : 'ข้อเสนอ'}</td></tr>`).join('')).join('');
 })();
 </script>
 </body>

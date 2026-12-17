@@ -1,598 +1,253 @@
 <!DOCTYPE html>
-<html lang="th" data-theme="dark">
+<html lang="th" data-tone="dusk">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>NET Energy · Progress Report · ต.ค.–พ.ย. 2569</title>
-<meta name="description" content="รายงานผลการปฏิบัติงาน ฝ่าย IT & Digital Development · 16 ต.ค. – 13 พ.ย. 2569">
-<script>
-  // set the theme before first paint (no flash): ?theme= wins, then the viewer's last choice, else dark
-  (function () { var t = (location.search.match(/[?&]theme=(light|dark)/) || [])[1]; if (!t) { try { t = localStorage.getItem('net-deck-theme'); } catch (e) { t = null; } } document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark'); })();
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</title>
+<link rel="icon" href="assets/icons/net-logo.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="css/deck.css">
 </head>
 <body>
+<div id="stage">
+  <div id="world" aria-hidden="true"></div>
+  <div id="day" aria-hidden="true"></div>
+  <div id="veil" aria-hidden="true"><i class="left"></i><i class="right"></i><i class="top"></i><i class="dleft"></i><i class="dtop"></i></div>
+  <canvas id="lights" aria-hidden="true"></canvas>
 
-<div class="viewport">
-<div class="stage" id="stage">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ringGrad" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#5fe0a0"/><stop offset="100%" stop-color="#5b9bff"/></linearGradient></defs></svg>
+  <main id="slides">
 
-  <div class="progress"><div class="fill" id="progress-fill"></div></div>
-  <div class="chrome-top">
-    <div class="brand"><img src="assets/icons/net-wordmark.png" alt="NET"><span class="sep"></span>Progress Report · ต.ค.–พ.ย. 2569</div>
-    <div class="right">
-      <span class="counter"><b id="cur-num">1</b> <span>/ <span id="total-num">16</span></span></span>
-      <button class="ibtn" id="theme-btn" title="สลับธีม (T)"><span data-icon="sun"></span></button>
-      <button class="ibtn" id="menu-btn" title="สารบัญ (M)"><span data-icon="list"></span></button>
-      <button class="ibtn" id="fs-btn" title="เต็มจอ (F)"><span data-icon="maximize"></span></button>
-    </div>
-  </div>
-
-  <!-- ============ 1 · COVER ============ -->
-  <section class="slide" data-title="ปกหน้า" data-nav-icon="presentation" data-aura="violet">
-    <div class="s-inner">
-      <div class="cover">
-        <div>
-          <div class="eyebrow" data-reveal>IT &amp; Digital Development · รายงานผลการปฏิบัติงาน</div>
-          <h1 data-reveal>Progress Report<span class="th">สรุปผลงานรอบ ต.ค. – พ.ย. 2569</span></h1>
-          <div class="date" data-reveal><span data-icon="calendar"></span> 16 ต.ค. – 13 พ.ย. 2569 · 4 สัปดาห์</div>
-          <p class="lede" data-reveal>รอบนี้เน้น<b>ลดงานซ้ำของทีมอบรม</b>และ<b>ให้ลูกค้าติดต่อเราได้ตลอดเวลา</b> — ERP ส่งรายชื่อเข้า CP PASSPORT เอง, ผู้อบรมสอบออนไลน์ด้วย QR, ผู้ช่วย "โอบอ้อม" ตอบลูกค้าบน LINE นอกเวลาทำการ และระบบงานซ่อมของ ELMER · ขณะที่ ต.ค. มีผู้ผ่านการอบรมสูงสุดตั้งแต่เปิดระบบ</p>
-          <div class="pills" data-reveal>
-            <span class="pill"><span data-icon="link"></span> ERP ↔ CP PASSPORT <b>ใช้จริง</b></span>
-            <span class="pill"><span data-icon="graduation-cap"></span> ผ่านอบรม <b>1,573</b> คนใน ต.ค. · สูงสุด</span>
-            <span class="pill"><span data-icon="file-check"></span> สอบออนไลน์ <b>2,366</b> ครั้ง</span>
-          </div>
-        </div>
-        <div class="card hero cover-card" data-reveal>
-          <div class="row" style="justify-content:space-between;position:relative;z-index:1">
-            <span class="badge" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.2)"><span data-icon="activity"></span> รอบ ต.ค.–พ.ย. 2569</span>
-            <span style="font-size:13px;color:rgba(255,255,255,.72)">13 โปรเจกต์ · 29 วัน</span>
-          </div>
-          <div style="position:relative;z-index:1">
-            <div class="hero-fig" data-count="427">427</div>
-            <div class="hero-lbl">งานพัฒนาที่ส่งขึ้นระบบ (commits) · เฉลี่ย 14.7 งาน/วัน</div>
-          </div>
-          <div class="mini">
-            <div><div class="v">231</div><div class="l">เว็บไซต์ NET + ERP</div></div>
-            <div><div class="v">78</div><div class="l">CP Safety Passport</div></div>
-            <div><div class="v">118</div><div class="l">อีก 11 ระบบ (ELMER 48)</div></div>
-          </div>
-          <div class="spark">
-            <figure data-chart="coverSpark"></figure>
-            <div class="cap">คลิกจาก Google รายวัน 16 ต.ค. – 11 พ.ย. · รวม 2,940 คลิก</div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <section class="slide" data-title="หน้าปก" data-ch="0" data-art="city" data-x="1030" data-y="520" data-w="1420" data-veil="left">
+    <h1 class="at" style="left:90px;top:262px;width:760px">ผลงานฝ่าย IT<small>พ.ย. ถึง ธ.ค. 2569</small></h1>
+    <p class="at lead" data-in="wipe" style="left:92px;top:528px;width:480px">มีสรุปทั้งปี 2569 กับร่างแผนปี 2570<br>อยู่ช่วงท้าย</p>
+    <p class="at note" data-in="rise" style="left:92px;top:780px">บริษัท เนเชอรัล เอ็นเนอร์ยี เทค จำกัด<br>ข้อมูลถึงวันที่ 17 ธันวาคม 2569</p>
   </section>
 
-  <!-- ============ 2 · AGENDA ============ -->
-  <section class="slide" data-title="หัวข้อวันนี้" data-nav-icon="list">
-    <div class="s-inner">
-      <div class="s-head">
-        <div class="eyebrow" data-reveal>Agenda</div>
-        <h2 class="h" data-reveal>หัวข้อ<em>วันนี้</em></h2>
-      </div>
-      <div class="s-body agenda" style="grid-template-columns:repeat(3,1fr)">
-        <div class="card ag" data-jump="3" data-reveal><div class="num">01</div><div class="itile"><span data-icon="chart-pie"></span></div><div class="t">สรุปสำหรับผู้บริหาร</div><div class="d">ตัวเลขหลักของรอบ และ 3 เรื่องที่ควรรู้</div><div class="ag-go"><span data-icon="arrow-right"></span> สไลด์ 3</div></div>
-        <div class="card ag glow orange" data-jump="4" data-reveal><div class="num">02</div><div class="itile orange"><span data-icon="clipboard-check"></span></div><div class="t">ติดตามแผนรอบก่อน</div><div class="d">ERP ↔ CP PASSPORT · ข้อสอบพร้อมใช้ · ฐานข้อมูลจัดหางาน</div><div class="ag-go"><span data-icon="arrow-right"></span> สไลด์ 4</div></div>
-        <div class="card ag" data-jump="5" data-reveal><div class="num">03</div><div class="itile violet"><span data-icon="rocket"></span></div><div class="t">งานเด่นรอบนี้</div><div class="d">CP ใน ERP · สอบออนไลน์ · โอบอ้อมบน LINE · ERP งานประจำวัน · ELMER · NETMER STARS · NET Play</div><div class="ag-go"><span data-icon="arrow-right"></span> สไลด์ 5–11</div></div>
-        <div class="card ag" data-jump="12" data-reveal><div class="num">04</div><div class="itile amber"><span data-icon="search"></span></div><div class="t">SEO · Google</div><div class="d">คลิก · อันดับ · หลักสูตรที่ติด-ไม่ติด · คำค้นที่ขยับ</div><div class="ag-go"><span data-icon="arrow-right"></span> สไลด์ 12–14</div></div>
-        <div class="card ag" data-jump="15" data-reveal><div class="num">05</div><div class="itile aqua"><span data-icon="calendar"></span></div><div class="t">ไทม์ไลน์ · รอบถัดไป</div><div class="d">ลำดับงาน 4 สัปดาห์ และแผนรอบหน้า</div><div class="ag-go"><span data-icon="arrow-right"></span> สไลด์ 15–16</div></div>
-        <div class="card soft ag" style="cursor:default;justify-content:center;gap:12px">
-          <div class="row" style="gap:10px;font-size:14px;color:var(--muted)"><span data-icon="mouse-pointer-click"></span> ใช้งานสไลด์</div>
-          <div class="kv"><span>เลื่อนสไลด์</span><b>← →</b></div>
-          <div class="kv"><span>สารบัญ · เต็มจอ</span><b>M · F</b></div>
-          <div class="kv"><span>ธีมสว่าง / มืด</span><b>T</b></div>
-          <div class="kv"><span>ดูตัวเลขเต็มของกราฟ</span><b>ปุ่ม "ตาราง"</b></div>
-        </div>
-      </div>
-    </div>
+  <section class="slide" data-title="วันนี้มี 4 เรื่อง" data-ch="0" data-art="city" data-x="770" data-y="530" data-w="1160">
+    <h2 class="at" style="left:90px;top:104px">วันนี้มี 4 เรื่อง</h2>
+    <div class="pin t" data-p="770,245" data-l="700,236"><div><button data-jump="3"><h3>ผลงานรอบนี้</h3><p>34 วัน 782 งาน</p></button></div></div>
+    <div class="pin r" data-p="1120,210" data-l="1200,190"><div><button data-jump="14"><h3>เว็บเราบน Google</h3><p>คนเห็นมากขึ้น แต่คลิกน้อยลง</p></button></div></div>
+    <div class="pin r" data-p="1300,420" data-l="1345,452" style="--mw:165px"><div><button data-jump="16"><h3>ทั้งปี 2569</h3><p>ส่งงานขึ้นระบบ 2,728 งาน</p></button></div></div>
+    <div class="pin l" data-p="262,600" data-l="300,770" style="--mw:260px"><div><button data-jump="20"><h3>ร่างแผนปี 2570</h3><p>มี 4 เรื่องขอให้ตัดสินใจ</p></button></div></div>
   </section>
 
-  <!-- ============ 3 · EXECUTIVE SUMMARY ============ -->
-  <section class="slide" data-title="สรุปสำหรับผู้บริหาร" data-nav-icon="chart-pie">
-    <div class="s-inner">
-      <div class="s-head">
-        <div class="eyebrow" data-reveal>01 · Executive summary</div>
-        <h2 class="h" data-reveal>สรุปสำหรับ<em>ผู้บริหาร</em></h2>
-      </div>
-      <div class="s-body stack">
-        <div class="grid g4">
-          <div class="card stat" data-reveal><div class="label"><span data-icon="chart-column"></span> งานพัฒนา (commits)</div><div class="value" data-count="427">427</div><div class="sub">13 โปรเจกต์ · 16 ต.ค. – 13 พ.ย.</div><div class="delta note"><span data-icon="activity"></span> 14.7 งาน/วัน · รอบก่อน 7.8</div></div>
-          <div class="card stat glow aqua" data-reveal><div class="label"><span data-icon="graduation-cap"></span> ผู้ผ่านการอบรม · ต.ค.</div><div class="value" data-count="1573">1,573</div><div class="sub">จาก 352 บริษัท · สูงสุดตั้งแต่เปิดระบบ</div><div class="delta up"><span data-icon="trending-up"></span> +14% จาก ก.ย. (1,375)</div></div>
-          <div class="card stat" data-reveal><div class="label"><span data-icon="calendar"></span> รอบอบรม · ต.ค.</div><div class="value" data-count="120">120</div><div class="sub">In-house 51 รอบ (ก.ย. 19) · สูงสุดตั้งแต่เปิดระบบ</div><div class="delta up"><span data-icon="trending-up"></span> +32% จาก ก.ย. (91)</div></div>
-          <div class="card stat glow orange" data-reveal><div class="label"><span data-icon="file-check"></span> สอบออนไลน์ผ่าน QR</div><div class="value" data-count="2366">2,366</div><div class="sub">ครั้ง · ต.ค. 905 · 1–13 พ.ย. 1,461</div><div class="delta note"><span data-icon="clipboard-check"></span> คลังข้อสอบใช้จริง 24 ชุด</div></div>
-        </div>
-        <div class="grid g3 fill">
-          <div class="card" data-reveal>
-            <div class="card-head"><div class="itile orange"><span data-icon="clipboard-check"></span></div><div><div class="t">1 · แผนรอบก่อน</div><div class="s">3 เรื่องที่ตั้งไว้เมื่อ 17 ต.ค.</div></div></div>
-            <ul class="blist tight">
-              <li><div class="itile sm orange"><span data-icon="link"></span></div><div><b>ERP ↔ CP PASSPORT</b> เสร็จ ใช้จริงตั้งแต่ 21 ต.ค.</div></li>
-              <li><div class="itile sm orange"><span data-icon="file-check"></span></div><div><b>ข้อสอบพร้อมใช้</b> ใช้จริง 24 ชุด · ร่างรอตรวจ 22 ชุด</div></li>
-              <li><div class="itile sm orange"><span data-icon="users"></span></div><div><b>ฐานข้อมูลจัดหางาน</b> ยังไม่เริ่ม</div></li>
-              <li><div class="itile sm orange"><span data-icon="compass"></span></div><div><b>แผนรอบหน้า</b> ยกระดับความปลอดภัยระบบ · เลข CP อัตโนมัติทุกศูนย์</div></li>
-            </ul>
-          </div>
-          <div class="card" data-reveal>
-            <div class="card-head"><div class="itile"><span data-icon="repeat"></span></div><div><div class="t">2 · ลดงานซ้ำ · ตอบลูกค้าได้ตลอด</div><div class="s">ERP · LINE OA</div></div></div>
-            <ul class="blist tight">
-              <li><div class="itile sm"><span data-icon="table"></span></div><div><b>กรอกข้อมูลผู้อบรมครั้งเดียว</b> ใช้ได้ทุกรอบของคนนั้น</div></li>
-              <li><div class="itile sm"><span data-icon="bot"></span></div><div><b>โอบอ้อมบน LINE</b> ตอบนอกเวลา · เรื่องค้างกลายเป็นงานติดตาม</div></li>
-              <li><div class="itile sm"><span data-icon="file-text"></span></div><div><b>ฟอร์มขอบัตร/ใบประกาศ</b> แทน Google Form 3 ชุด</div></li>
-              <li><div class="itile sm"><span data-icon="printer"></span></div><div><b>ใบประกาศ</b> พิมพ์ก่อนตรวจผล แจกได้ท้ายรอบ</div></li>
-            </ul>
-          </div>
-          <div class="card" data-reveal>
-            <div class="card-head"><div class="itile amber"><span data-icon="layers"></span></div><div><div class="t">3 · ระบบอื่น + SEO</div><div class="s">ELMER · NETMER-Flow · Search Console</div></div></div>
-            <ul class="blist tight">
-              <li><div class="itile sm amber"><span data-icon="wrench"></span></div><div><b>ELMER</b> ระบบงานซ่อม + พอร์ทัลผู้รับเหมา</div></li>
-              <li><div class="itile sm amber"><span data-icon="trophy"></span></div><div><b>NETMER STARS</b> โหวตพนักงานดีเด่น + กระดานชื่นชม</div></li>
-              <li><div class="itile sm amber"><span data-icon="gamepad-2"></span></div><div><b>NET Play</b> เกม + โพลสดในห้องอบรมและบูธ</div></li>
-              <li><div class="itile sm amber"><span data-icon="search"></span></div><div><b>Google</b> คลิกทรงตัว 109/วัน · หน้าหลักสูตร +9%</div></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="s-foot"><b>ที่มา</b> git history 13 repos · Firestore (registrations / trainingRecords / trainingSchedules / examSessions) ณ 13 พ.ย. · Google Search Console API</div>
-    </div>
+  <section class="slide" data-title="34 วันที่ผ่านมา" data-ch="0" data-art="city" data-x="1425" data-y="610" data-w="2050" data-veil="left">
+    <h2 class="at" style="left:90px;top:104px">34 วันที่ผ่านมา</h2>
+    <div class="at num" data-roll data-d=".8" style="left:84px;top:206px;font-size:196px">782</div>
+    <p class="at lead" data-in="wipe" data-d="1.3" style="left:92px;top:440px;color:var(--ink)">งานที่ส่งขึ้นระบบ รอบก่อน 427 งาน</p>
+    <div class="at ribbon" data-chart="ribbon" data-v="322,175,285" style="left:92px;top:508px;width:520px"></div>
+    <p class="at key" data-in="rise" data-d="1.6" style="left:92px;top:534px"><span><i style="background:var(--oth)"></i>ELMER 322</span><span><i style="background:var(--ais)"></i>NET IT Hub 175</span><span><i style="background:var(--cp)"></i>ระบบอื่น 285</span></p>
+    <div class="at" data-in="rise" data-d="1.8" style="left:92px;top:650px"><div class="num" data-roll style="font-size:56px">1,304</div><p class="cap">เลข CP ที่ระบบออกให้</p></div>
+    <div class="at" data-in="rise" data-d="2" style="left:320px;top:650px"><div class="num" data-roll style="font-size:56px">3,865</div><p class="cap">ครั้งที่สอบออนไลน์</p></div>
+    <div class="at" data-in="rise" data-d="2.2" style="left:522px;top:650px"><div class="num" data-roll style="font-size:56px">93</div><p class="cap">คำขอแก้ไขที่เสร็จ</p></div>
   </section>
 
-  <!-- ============ 4 · PLAN FOLLOW-UP ============ -->
-  <section class="slide" data-title="ติดตามแผนรอบก่อน" data-nav-icon="clipboard-check" data-aura="orange">
-    <div class="s-inner">
-      <div class="s-head">
-        <div class="eyebrow orange" data-reveal>02 · แผนรอบก่อน</div>
-        <h2 class="h" data-reveal>ติดตาม<em>แผนรอบก่อน</em></h2>
-      </div>
-      <div class="s-body grid g3">
-        <div class="card glow plan" data-reveal>
-          <div class="ph"><div class="itile lg"><span data-icon="link"></span></div><span class="badge live">เสร็จ · ใช้จริง</span></div>
-          <h4>พัฒนา ERP ให้เชื่อมกับ CP PASSPORT</h4>
-          <div class="big">21 ต.ค.<small>เปิดใช้จริง</small></div>
-          <ul class="blist bul">
-            <li><div>ทีมอบรมค้นคน · แจ้งจัดอบรม · ส่งรายชื่อพร้อมรูปเข้า CP จาก ERP</div></li>
-            <li><div>ค้นผู้อบรมใน CP จาก ERP <b>320 ครั้ง</b> ในสัปดาห์แรก</div></li>
-            <li><div>เลข CP ออกจากระบบ — ศูนย์ NET ใช้แล้ว · ทุกศูนย์ตามแผน 15 พ.ย.</div></li>
-          </ul>
-          <div class="miles" style="margin-top:auto">
-            <div><b>19 ต.ค.</b>ฟอร์ม CP ใน ERP</div>
-            <div class="on"><b>21 ต.ค.</b>เชื่อมจริง</div>
-            <div><b>26 ต.ค.</b>เลือก/แบ่งรุ่น</div>
-            <div><b>31 ต.ค.</b>แยกตามงาน</div>
-            <div><b>~5 พ.ย.</b>เลข CP จากระบบ</div>
-            <div class="next"><b>15 พ.ย.</b>ทุกศูนย์</div>
-          </div>
-        </div>
-        <div class="card plan" data-reveal>
-          <div class="ph"><div class="itile lg amber"><span data-icon="file-check"></span></div><span class="badge dev">คืบหน้า</span></div>
-          <h4>ตรวจข้อสอบให้พร้อมใช้งานจริงใน ERP</h4>
-          <div class="big">24<small>/ 48 ชุด ใช้จริง</small></div>
-          <div class="meter" aria-label="คลังข้อสอบ 48 ชุด"><i style="width:50%;background:var(--s3)"></i><i style="width:45.8%;background:var(--s4)"></i><i style="width:4.2%;background:var(--faint)"></i></div>
-          <div class="meter-legend"><span><i style="background:var(--s3)"></i>ใช้จริง 24</span><span><i style="background:var(--s4)"></i>ร่างรอตรวจ 22</span><span><i style="background:var(--faint)"></i>เลิกใช้ 2</span></div>
-          <ul class="blist bul">
-            <li><div>ข้อสอบพร้อมเฉลย A4 ให้ทีม/วิทยากรตรวจ · ชี้ข้อที่ยังไม่มีเฉลย</div></li>
-            <li><div>ผู้อบรมต้องตอบครบทุกข้อ · สอบจริงแล้ว <b>2,366 ครั้ง</b></div></li>
-          </ul>
-          <div class="grid g2" style="gap:10px;margin-top:auto">
-            <div class="fact"><div class="v">1,032</div><div class="l">สอบก่อนเรียน</div></div>
-            <div class="fact"><div class="v">1,334</div><div class="l">สอบหลังเรียน</div></div>
-          </div>
-        </div>
-        <div class="card dashed plan" data-reveal>
-          <div class="ph"><div class="itile lg aqua"><span data-icon="users"></span></div><span class="badge wait">ยังไม่เริ่ม</span></div>
-          <h4>ฐานข้อมูลจัดหางาน จากช่าง/ผู้รับเหมาที่มาอบรม</h4>
-          <div class="big">—<small>ยังไม่ได้พัฒนา</small></div>
-          <ul class="blist bul aqua">
-            <li><div>รอบนี้วางฐานไว้แล้ว: <b>1 คน = 1 ประวัติ</b> — ชื่อและเลขบัตรกรอกครั้งเดียว ตามคนข้ามรอบได้</div></li>
-            <li><div>ดึงประวัติการอบรมจาก CP PASSPORT และ ERP มารวมที่คนเดียวกัน</div></li>
-          </ul>
-          <div class="callout" style="margin-top:auto"><b>ก่อนเริ่มต้องกำหนด</b> ใครค้นข้อมูลได้ · ข้อมูลไหนเปิดให้ผู้ว่าจ้างเห็น · ความยินยอมของช่างตาม PDPA</div>
-        </div>
-      </div>
-      <div class="s-foot"><b>ที่มา</b> แผน 3 ข้อจากรายงานรอบก่อน (17 ต.ค.) · คลังข้อสอบนับจาก examTemplates ณ 13 พ.ย. · สอบออนไลน์ = examSessions ที่ส่งแล้ว ต.ค. – 13 พ.ย.</div>
-    </div>
+  <section class="slide" data-title="เรื่องที่บอกไว้รอบก่อน" data-ch="0" data-art="city" data-x="870" data-y="600" data-w="1420">
+    <h2 class="at" style="left:90px;top:104px">เรื่องที่บอกไว้รอบก่อน</h2>
+    <div class="pin t" data-p="170,385" data-l="318,300" style="--mw:340px"><div><h3>ออกเลข CP อัตโนมัติทุกศูนย์</h3><span class="state"><span data-icon="circle-check"></span>เสร็จแล้ว เปิดใช้ 1 ธ.ค.</span></div></div>
+    <div class="pin l" data-p="1080,205" data-l="1090,212" style="--mw:330px"><div><h3>เพิ่มความปลอดภัยให้ระบบ</h3><p>ตรวจแล้วทั้ง 4 ระบบ และ 34 คนย้ายมาใช้บัญชีบริษัท</p><span class="state"><span data-icon="clock"></span>ทำต่อปีหน้า</span></div></div>
   </section>
 
-  <!-- ============ 5 · ERP ↔ CP PASSPORT ============ -->
-  <section class="slide" data-title="CP PASSPORT ใน ERP" data-nav-icon="link" data-aura="orange">
-    <div class="s-inner">
-      <div class="s-head">
-        <div class="eyebrow violet" data-reveal>03 · งานเด่น 1/7</div>
-        <h2 class="h" data-reveal>CP PASSPORT <em>ใน ERP</em></h2>
-      </div>
-      <div class="s-body sys rev" style="grid-template-columns:1.15fr 1fr">
-        <div class="media" data-reveal>
-          <div class="browser" style="height:400px">
-            <div class="bar"><i></i><i></i><i></i><span class="url"><span data-icon="lock"></span> ERP · บันทึกผลการอบรม → ส่งเข้า CP</span></div>
-            <div class="view"><img src="assets/screenshots/cp-erp-drawer.png" alt="หน้าตรวจข้อมูลผู้อบรมก่อนส่งเข้า CP" style="object-position:right top"><span class="sample-tag">ข้อมูลทดสอบ</span></div>
-          </div>
-          <div class="card flush" style="flex:none;background:#fff"><img src="assets/screenshots/cp-erp-sent.png" alt="ส่งร่างเข้า CP แล้ว 3/3 คน" style="width:100%;display:block"></div>
-        </div>
-        <div class="copy">
-          <div class="pitch" data-reveal>ทีมอบรมทำงาน CP จบใน ERP — ไม่ต้องเปิดอีกระบบ ไม่ต้องพิมพ์ซ้ำ
-            <span>ค้นคนใน CP · แจ้งจัดอบรม · ส่งรายชื่อพร้อมรูปและเอกสาร · ดึงรูป/วันเกิดกลับมา · ใช้จริง 21 ต.ค. · 78 commits ฝั่ง CP</span></div>
-          <div class="facts" data-reveal>
-            <div class="fact"><div class="v">320</div><div class="l">ครั้งที่ค้นผู้อบรมใน CP จาก ERP (22–29 ต.ค.)</div></div>
-            <div class="fact"><div class="v">15<small>คน</small></div><div class="l">ส่งต่อครั้ง (เดิม 5) · CP ตอบใน 0.4–0.9 วิ</div></div>
-            <div class="fact"><div class="v">9,878</div><div class="l">เลข CP เดิมเข้าทะเบียนเลขกลางวันแรก</div></div>
-          </div>
-          <ul class="blist" data-reveal>
-            <li><div class="itile sm violet"><span data-icon="key-round"></span></div><div><span class="k">เลข CP ออกจากระบบ</span>1 คน 1 เลข ไม่ซ้ำ · หน้าค้นเลข/แผนที่เลข · เลขที่ยังไม่อนุมัติคืนกลับได้ (คืน 65 เลข 9 พ.ย.)</div></li>
-            <li><div class="itile sm violet"><span data-icon="package"></span></div><div><span class="k">ไฟล์ฐานบัตรไฟล์เดียว</span>Excel + รูปใน ZIP เดียว พิมพ์บัตรได้ก่อนอนุมัติ · ไม่มีเลขบัตรประชาชนในไฟล์</div></li>
-            <li><div class="itile sm violet"><span data-icon="id-card"></span></div><div><span class="k">ครอบคลุมแรงงานต่างชาติ</span>รับเลข Work Permit 13 หลัก (12 พ.ย.) · แบ่งรุ่นไม่เกิน 60 คนให้เอง</div></li>
-          </ul>
-        </div>
-      </div>
-      <div class="s-foot"><b>สถานะ</b> ใช้งานจริง 21 ต.ค. · หน้าแยกตามงาน 31 ต.ค. · ศูนย์ NET ใช้เลขจากระบบแล้ว ทุกศูนย์ตามแผน 15 พ.ย. · ภาพหน้าจอเป็นข้อมูลทดสอบ</div>
-    </div>
+  <section class="slide" data-title="ลงทะเบียนหน้าห้องด้วยมือถือ" data-ch="0" data-art="centre" data-x="715" data-y="560" data-w="950">
+    <h2 class="at" style="left:90px;top:104px">ลงทะเบียนหน้าห้องด้วยมือถือ</h2>
+    <p class="at cap" data-in="rise" style="left:92px;top:184px">อยู่ใน ERP เริ่มใช้ 16 ธ.ค.</p>
+    <div class="phone" data-in="right" data-d="1.1" style="left:1190px;top:118px"><div><img src="assets/screenshots/door-match.webp" alt="หน้าจอยืนยันชื่อจากบัตร ข้อมูลทดสอบ"><img src="assets/screenshots/door-done.webp" alt="หน้าจอเช็กชื่อแล้ว ข้อมูลทดสอบ"></div></div>
+    <p class="at cap" data-in="rise" data-d="2" style="left:1166px;top:784px;width:360px;text-align:center;font-size:19px">รูปบัตรเข้ารหัสไว้ในเครื่องจนกว่าจะส่งเสร็จ<br><span class="note">ภาพหน้าจอใช้ข้อมูลทดสอบ</span></p>
+    <div class="pin l" data-p="612,640" data-l="300,372" style="--mw:240px"><div><h3>ถ่ายบัตร<br>ระบบหาชื่อให้</h3></div></div>
+    <div class="pin l" data-p="345,740" data-l="272,590" style="--mw:210px"><div><h3>เน็ตหลุด<br>ก็เช็กชื่อต่อได้</h3><p>พอมีเน็ต ระบบส่งให้เอง</p></div></div>
+    <div class="pin r" data-p="668,620" data-l="1178,420"><div></div></div>
   </section>
 
-  <!-- ============ 6 · ONLINE EXAM ============ -->
-  <section class="slide" data-title="สอบออนไลน์ + บัตรประชาชน" data-nav-icon="file-check" data-aura="violet">
-    <div class="s-inner">
-      <div class="s-head">
-        <div class="eyebrow violet" data-reveal>03 · งานเด่น 2/7</div>
-        <h2 class="h" data-reveal>สอบ<em>ออนไลน์</em> + บัตรประชาชน</h2>
-      </div>
-      <div class="s-body sys rev" style="grid-template-columns:1.12fr 1fr">
-        <div class="media" data-reveal style="flex-direction:row;gap:22px;align-items:flex-start">
-          <div class="phone" style="width:226px"><div class="screen"><img src="assets/screenshots/exam-posttest-phone.png" alt="หน้าเลือกแบบทดสอบบนมือถือ"></div></div>
-          <div class="card flush" style="flex:1;align-self:stretch;background:#fff;position:relative"><img src="assets/screenshots/exam-qr-dialog.png" alt="หน้าต่าง QR แบบทดสอบ" style="width:100%;height:100%;object-fit:cover;object-position:left top;display:block"><span class="sample-tag">ข้อมูลทดสอบ</span></div>
-        </div>
-        <div class="copy">
-          <div class="pitch" data-reveal>ผู้อบรมสแกน QR แล้วสอบบนมือถือ — ทีมเห็นความคืบหน้าสด และระบบตรวจคะแนนให้ทันที
-            <span>ถ่ายบัตรประชาชนก่อนสอบ · เปิดสอบหลังเรียนตามเวลา · ต้องตอบครบ · ~23 commits (24 ต.ค. – 12 พ.ย.)</span></div>
-          <div class="facts" data-reveal>
-            <div class="fact"><div class="v">2,366</div><div class="l">ครั้งที่ส่งข้อสอบออนไลน์ (ต.ค. 905 · 1–13 พ.ย. 1,461)</div></div>
-            <div class="fact"><div class="v">90%</div><div class="l">อ่านเลขบัตรจากรูปถูก (ทดสอบ 40 ใบ · เดิม 82.5%)</div></div>
-            <div class="fact"><div class="v">88%</div><div class="l">อ่านวันเกิดถูก (เดิม 48%) · เร็วขึ้นเหลือ ~2 วิ</div></div>
-          </div>
-          <ul class="blist" data-reveal>
-            <li><div class="itile sm violet"><span data-icon="camera"></span></div><div><span class="k">ถ่ายบัตรประชาชนที่หน้าสอบ</span>AI อ่านเลขบัตรและวันเกิดให้ · ทีมตรวจกับบัตรจริงก่อนบันทึก · เลขใช้กับทุกรอบของคนนั้น</div></li>
-            <li><div class="itile sm violet"><span data-icon="clock"></span></div><div><span class="k">สอบหลังเรียนเปิดเมื่อทีมกดเปิด หรือถึงเวลา</span>สลับเครื่องแล้วทำต่อได้ · สอบซ่อมเองได้ 1 ครั้ง · ต้องตอบครบทุกข้อ</div></li>
-            <li><div class="itile sm violet"><span data-icon="printer"></span></div><div><span class="k">ข้อสอบพร้อมเฉลย A4</span>สำหรับทีมและวิทยากร · เปิดจากหน้าต่าง QR ได้ทันที (7 พ.ย.)</div></li>
-          </ul>
-        </div>
-      </div>
-      <div class="s-foot"><b>สถานะ</b> ใช้งานจริง 24 ต.ค. – 12 พ.ย. · ภาพหน้าจอเป็นข้อมูลทดสอบ ชื่อผู้อบรมเป็นชื่อสมมติ</div>
-    </div>
+  <section class="slide" data-title="หนึ่งวันของรอบอบรม" data-ch="0" data-art="centre" data-x="800" data-y="912" data-w="940" data-dim=".82" data-form="day">
+    <h2 class="at" style="left:90px;top:104px">หนึ่งวันของรอบอบรม</h2>
+    <svg id="arc" data-chart="arc" data-u=".1,.5,.735,.925"></svg>
+    <div class="at hour" data-in="wipe" data-d="1" style="left:236px;top:606px;width:290px"><time>เช้า</time><h3>เช็กชื่อหน้าห้อง</h3><p>แล้วติ๊กว่าเปิดวิดีโอ<br>วันแรกครบ 3 เรื่อง</p></div>
+    <div class="at hour" data-in="rise" data-d="1.4" style="left:600px;top:140px;width:400px;text-align:center"><time>12:00</time><h3>LINE ส่งสรุปเข้ากลุ่มเอง</h3></div>
+    <div class="line" data-in="pop" data-d="1.9" style="left:602px;top:290px"><header><span>สรุปรอบอบรมวันนี้</span><span>12:00</span></header><div class="h"><span></span><span>ทั้งหมด</span><span>มา</span><span>เลื่อน</span></div><div><span>G CP ห้อง 1</span><span>24</span><span>22</span><span>2</span></div><div><span>ที่สูง ห้อง 2</span><span>18</span><span>18</span><span>0</span></div><div><span>จป.หัวหน้างาน</span><span>30</span><span>29</span><span>1</span></div></div>
+    <p class="at note" data-in="rise" data-d="2.2" style="left:602px;top:506px;width:396px;text-align:center">ตัวเลขในบัตรนี้สมมติขึ้น</p>
+    <div class="at hour" data-in="wipe" data-d="1.8" style="left:1284px;top:306px;width:240px"><time>บ่าย</time><h3>สอบบนมือถือ</h3><p>ส่งคำตอบแล้ว<br>นับว่ามาเรียนให้ด้วย</p></div>
+    <div class="at hour" data-in="wipel" data-d="2.2" style="left:1076px;top:620px;width:300px;text-align:right"><time>เย็น</time><h3>ตรวจรายคน<br>แล้วออกใบรับรอง</h3><p>เลขรุ่นระบบใส่ให้</p></div>
   </section>
 
-  <!-- ============ 7 · LINE OA ASSISTANT ============ -->
-  <section class="slide" data-title="โอบอ้อมบน LINE" data-nav-icon="bot" data-aura="aqua">
-    <div class="s-inner">
-      <div class="s-head">
-        <div class="eyebrow violet" data-reveal>03 · งานเด่น 3/7</div>
-        <h2 class="h" data-reveal><em>โอบอ้อม</em>บน LINE</h2>
-      </div>
-      <div class="s-body sys" style="grid-template-columns:1fr 1.1fr">
-        <div class="media" data-reveal style="flex-direction:row;gap:20px;align-items:center">
-          <div class="phone" style="width:268px">
-            <div class="screen">
-              <div class="chat">
-                <div class="hd"><div class="av">N</div><div><b>ศูนย์ฝึกอบรม NET</b><small>ตอบโดยผู้ช่วยโอบอ้อม · นอกเวลาทำการ</small></div></div>
-                <div class="msg cus">สอบถามรอบอบรม จป.หัวหน้างาน เดือนหน้ามีไหมคะ</div>
-                <div class="t">21:42</div>
-                <div class="msg bot">มีรอบเปิดรับสมัครค่ะ 😊 ส่งลิงก์ตารางรอบและใบสมัครให้นะคะ</div>
-                <div class="t l">21:42</div>
-                <div class="msg cus">ขอใบเสนอราคาสำหรับ 15 คนได้ไหมคะ</div>
-                <div class="t">21:44</div>
-                <div class="msg bot">รับเรื่องแล้วค่ะ เจ้าหน้าที่จะส่งใบเสนอราคาให้ในเวลาทำการนะคะ</div>
-                <div class="chip-note">สร้างงานติดตาม · ใบเสนอราคา</div>
-              </div>
-            </div>
-          </div>
-          <div class="card" style="flex:1">
-            <div class="card-head"><div class="itile aqua"><span data-icon="list-checks"></span></div><div><div class="t">งานติดตาม</div><div class="s">ใน ERP · ส่งถึงคนที่รับเรื่อง</div></div></div>
-            <div class="task"><span data-icon="receipt"></span><div><b>ส่งใบเสนอราคา 15 คน</b><br><span class="small muted">จากแชตเมื่อคืน</span></div><span class="badge wait">รอทำ</span></div>
-            <div class="task"><span data-icon="calendar"></span><div><b>ยืนยันรอบ จป.หัวหน้างาน</b><br><span class="small muted">รอลูกค้าตอบ</span></div><span class="badge dev">ติดตาม</span></div>
-            <div class="task"><span data-icon="file-check"></span><div><b>ส่งไฟล์ใบประกาศ</b><br><span class="small muted">AI ปิดให้เมื่อทำเสร็จ</span></div><span class="badge live">ปิดแล้ว</span></div>
-            <div class="small muted" style="margin-top:10px">ภาพประกอบ · ข้อความสมมติ</div>
-          </div>
-        </div>
-        <div class="copy">
-          <div class="pitch" data-reveal>ลูกค้าทักมาเมื่อไหร่ก็มีคนตอบ — นอกเวลาทำการ "โอบอ้อม" ตอบแทน เรื่องที่ยังไม่จบกลายเป็นงานติดตามให้ทีม
-            <span>บัญชี LINE ของศูนย์ฯ · ทีมตอบลูกค้าจาก ERP ได้ทั้งรูป ไฟล์ และสติกเกอร์ · ~74 commits (4–9 พ.ย.)</span></div>
-          <div class="facts" data-reveal>
-            <div class="fact"><div class="v">98%</div><div class="l">ตอบถูกในชุดคำถามจริงของลูกค้า (จาก 77%)</div></div>
-            <div class="fact"><div class="v">0.1<small>วิ</small></div><div class="l">หน้าแชตอัปเดต (จาก 0.3–0.6 วิ)</div></div>
-            <div class="fact"><div class="v">3</div><div class="l">Google Form ที่ถูกแทนด้วยฟอร์มขอบัตร/ใบประกาศ</div></div>
-          </div>
-          <ul class="blist" data-reveal>
-            <li><div class="itile sm aqua"><span data-icon="message-circle"></span></div><div><span class="k">ห้องแชต LINE ใน ERP</span>เห็นว่าใครกำลังพิมพ์ · ค้นได้ทุกแชตย้อนหลัง · ผูกโปรไฟล์ลูกค้าแล้ว 222 จาก 289 แชต</div></li>
-            <li><div class="itile sm aqua"><span data-icon="list-checks"></span></div><div><span class="k">งานติดตาม</span>เรื่องค้างส่งถึงคนที่รับเรื่อง และปิดเองเมื่อทำเสร็จ</div></li>
-            <li><div class="itile sm aqua"><span data-icon="file-text"></span></div><div><span class="k">ฟอร์มขอบัตร / ใบประกาศ</span>ลูกค้ายื่นคำขอเองผ่านลิงก์ · ทีมเห็นในระบบทันที (7 พ.ย.)</div></li>
-          </ul>
-        </div>
-      </div>
-      <div class="s-foot"><b>สถานะ</b> ตอบนอกเวลาทำการตั้งแต่ 4 พ.ย. · งานติดตาม 4 พ.ย. · ฟอร์มคำขอ 7 พ.ย. · ค้นหาแชต 8 พ.ย.</div>
-    </div>
+  <section class="slide" data-title="CP PASSPORT" data-ch="0" data-art="cards" data-x="1050" data-y="500" data-w="980">
+    <h2 class="at" style="left:90px;top:104px;width:520px">เลข CP ออกเองครบทุกศูนย์แล้ว</h2>
+    <div class="at num" data-roll data-d=".9" style="left:86px;top:300px;font-size:150px">1,304</div>
+    <p class="at lead" data-in="wipe" data-d="1.4" style="left:92px;top:484px;width:380px">เลขใหม่ที่ระบบออกให้ตั้งแต่ 1 ธ.ค.</p>
+    <div class="pin l" data-p="300,720" data-l="470,680" style="--mw:350px"><div><h3>เพิ่มชื่อแล้วได้เลขเลย</h3><p>ศูนย์ไม่ต้องกรอกเอง</p></div></div>
+    <div class="pin t" data-p="1270,318" data-l="1400,296" style="--mw:240px"><div><h3>เลขขึ้นต้นตามศูนย์ที่ออกบัตร</h3></div></div>
+    <div class="pin b" data-p="700,810" data-l="1050,802" style="--mw:560px"><div><h3>บัตรวิทยากรหมดอายุ ระบบพักบัญชีไว้ก่อน</h3><p>ต่ออายุแล้วกลับมาใช้ได้ตามเดิม</p></div></div>
   </section>
 
-  <!-- ============ 8 · ERP DAILY WORK ============ -->
-  <section class="slide" data-title="ERP · งานประจำวัน" data-nav-icon="table">
-    <div class="s-inner">
-      <div class="s-head">
-        <div class="eyebrow violet" data-reveal>03 · งานเด่น 4/7</div>
-        <h2 class="h" data-reveal>ERP · <em>งานประจำวัน</em></h2>
-      </div>
-      <div class="s-body grid g-12">
-        <div class="span-7 stack" data-reveal>
-          <div class="browser fill"><div class="bar"><i></i><i></i><i></i><span class="url"><span data-icon="lock"></span> ERP · รายชื่อผู้อบรม + ช่องตรวจเอกสาร</span></div><div class="view"><img src="assets/screenshots/roster-review.png" alt="ตารางรายชื่อแบบ Excel พร้อมช่องตรวจ"><span class="sample-tag">ข้อมูลทดสอบ</span></div></div>
-        </div>
-        <div class="span-5 card" data-reveal>
-          <ul class="blist">
-            <li><div class="itile sm violet"><span data-icon="user-check"></span></div><div><span class="k">กรอกข้อมูลผู้อบรมครั้งเดียว</span>เลขบัตรหรือชื่อที่แก้ครั้งเดียวไปถึงทุกรอบของคนนั้น · คัดลอกเลขบัตรให้แล้ว 2,387 แถว</div></li>
-            <li><div class="itile sm violet"><span data-icon="table"></span></div><div><span class="k">ตารางแบบ Excel + ช่องตรวจ</span>วาง/แก้หลายช่อง · Ctrl+S · บอกว่าใครครบ ใครขาดอะไร · ดึงประวัติจาก CP/ERP</div></li>
-            <li><div class="itile sm violet"><span data-icon="layers"></span></div><div><span class="k">ลงทะเบียนหลายหลักสูตรในฟอร์มเดียว</span>40% ของการสมัครเป็นหลายรอบต่อกัน · ลิงก์ให้ลูกค้าส่งเอกสารที่ขาด · กันสแปม</div></li>
-            <li><div class="itile sm violet"><span data-icon="printer"></span></div><div><span class="k">ใบประกาศ</span>พิมพ์ก่อนตรวจผล แจกได้ท้ายรอบ · ออกเลขอัตโนมัติ 17:00 · PDF/ZIP/JPG · ลูกค้าดาวน์โหลดเอง</div></li>
-            <li><div class="itile sm violet"><span data-icon="presentation"></span></div><div><span class="k">สไลด์สรุปผลประเมินโฉมใหม่</span>กราฟ · แผนที่ 77 จังหวัด · สรุปความเห็นด้วย AI · บันทึกเป็น PDF (13 พ.ย.)</div></li>
-          </ul>
-        </div>
-      </div>
-      <div class="s-foot"><b>และ</b> รวมห้องในรอบเดียว (26 ต.ค.) · สถานะ "เลื่อน – รอวันที่" (2 พ.ย.) · ใบประกาศใช้จริงครั้งแรก 7 พ.ย. · ภาพหน้าจอเป็นข้อมูลทดสอบ</div>
-    </div>
+  <section class="slide" data-title="ม่อน ทีมพัฒนาระบบ ELMER" data-ch="0" data-art="studio" data-x="1020" data-y="530" data-w="1010">
+    <h2 class="at" style="left:90px;top:104px;width:560px">ม่อนเข้ามาช่วยดูแลระบบ ELMER</h2>
+    <p class="at cap" data-in="rise" style="left:92px;top:262px">ส่งงานชิ้นแรก 12 พ.ย.</p>
+    <div class="at num" data-roll data-d=".9" style="left:86px;top:336px;font-size:150px">224</div>
+    <p class="at lead" data-in="wipe" data-d="1.4" style="left:92px;top:520px;width:330px;color:var(--ink)">งานที่ม่อนเขียนในรอบนี้</p>
+    <p class="at cap" data-in="rise" data-d="1.6" style="left:92px;top:584px;width:330px">ERP-Elmer 186 งาน<br>เว็บ elmer-int.com 30 งาน<br>ระบบอื่นของ ELMER 8 งาน</p>
+    <div class="pin b" data-p="392,652" data-l="770,786" style="--mw:300px"><div><h3>ม่อนเขียนและทดสอบ</h3></div></div>
+    <div class="pin t" data-p="772,392" data-l="1023,300" style="--mw:420px"><div><h3>ผู้ดูแลทีมตรวจและอนุมัติ</h3></div></div>
+    <div class="pin b" data-p="1205,706" data-l="1310,786"><div><h3>ขึ้นระบบจริง</h3></div></div>
   </section>
 
-  <!-- ============ 9 · ELMER ============ -->
-  <section class="slide" data-title="ELMER · งานน้ำเสีย + งานซ่อม" data-nav-icon="droplets" data-aura="aqua">
-    <div class="s-inner">
-      <div class="s-head">
-        <div class="eyebrow violet" data-reveal>03 · งานเด่น 5/7</div>
-        <h2 class="h" data-reveal><em>ELMER</em> งานน้ำเสีย + งานซ่อม</h2>
-      </div>
-      <div class="s-body sys" style="grid-template-columns:1fr 1.08fr">
-        <div class="media" data-reveal style="justify-content:center;gap:22px">
-          <div class="flow">
-            <div class="src">
-              <div class="node"><span data-icon="file-spreadsheet"></span><div>ไฟล์งานประจำวันจากลูกค้า<small>วางวันละไฟล์ · ระบบตามงานให้</small></div></div>
-              <div class="node"><span data-icon="users"></span><div>ผู้ประสานงาน 3 คู่<small>ติดตามงานของแต่ละคู่</small></div></div>
-              <div class="node"><span data-icon="hard-hat"></span><div>ช่าง ELMER + ผู้รับเหมา<small>ผ่าน NETMER-Flow / พอร์ทัล</small></div></div>
-            </div>
-            <div class="arrow"><svg viewBox="0 0 46 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18 C24 18 24 60 40 60"/><path d="M4 60 H40"/><path d="M4 102 C24 102 24 60 40 60"/><path d="m34 54 6 6-6 6"/></svg></div>
-            <div class="dst"><b>ระบบงานน้ำเสีย ELMER</b><span>งาน PM · เคสซ่อม · ประวัติอุปกรณ์ · ใบเสนอราคา/PO จากเคส · เอกสารปิดงานส่งลูกค้า</span></div>
-          </div>
-          <div class="chips">
-            <span class="chip"><b>TV</b> จอทีม "ทะเลลึก" + หน้าต่อคู่</span><span class="chip"><b>PDF</b> เอกสารปิดงาน + รายงาน PPM รายเดือน</span><span class="chip"><b>Portal</b> ผู้รับเหมาเห็นงานของตัวเอง</span><span class="chip"><b>Lab</b> แผนเก็บตัวอย่างน้ำ</span>
-          </div>
-        </div>
-        <div class="copy">
-          <div class="pitch" data-reveal>งานน้ำเสียของ ELMER อยู่ในระบบเดียว — ตามงานจากไฟล์ลูกค้าทุกวัน เปิดเคสซ่อม และปิดงานด้วยเอกสารตามแบบของทีม
-            <span>สร้างใหม่ตามงานจริง 2 พ.ย. · งานซ่อม 3–4 พ.ย. · พอร์ทัลผู้รับเหมา 12 พ.ย. · 48 commits ใน 4 ระบบ ELMER (ทีม ELMER ร่วมพัฒนา 7)</span></div>
-          <div class="facts" data-reveal>
-            <div class="fact"><div class="v">32<span class="arrow">vs</span>640</div><div class="l">งานเกินกำหนดจริง เทียบที่จอเดิมแสดง</div></div>
-            <div class="fact"><div class="v">3,202</div><div class="l">งานน้ำเสียในระบบหลังจัดข้อมูล</div></div>
-            <div class="fact"><div class="v">46</div><div class="l">แจ้งเตือนเช้าวันแรก (เกินกำหนด 18 · ใกล้ครบ 28)</div></div>
-          </div>
-          <ul class="blist bul aqua" data-reveal>
-            <li><div><b>ระบบงานซ่อม</b> — เคสซ่อม ประวัติอุปกรณ์ PDF ปิดงาน · เปิดใบเสนอราคา/PO จากเคสได้ทันที</div></li>
-            <li><div><b>พอร์ทัลผู้รับเหมา</b> — เข้าด้วยชื่อผู้ใช้/รหัสผ่าน · เห็นงานซ่อมและงาน PM ของตัวเอง ลงวันที่และรูปเอง</div></li>
-            <li><div><b>Water Analysis</b> — แผนเก็บตัวอย่างจากไฟล์ลูกค้า แก้แล้วบันทึกได้จริง · ตัวเลขบนจอไม่นับซ้ำ</div></li>
-          </ul>
-        </div>
-      </div>
-      <div class="s-foot"><b>สถานะ</b> ใช้งานจริง 2–13 พ.ย. · ทีม ELMER ส่งงานผ่าน Pull Request ให้ตรวจก่อนรวม (ตกลงร่วมกัน 12 พ.ย.)</div>
-    </div>
+  <section class="slide" data-title="ผลงานของม่อนใน ELMER" data-ch="0" data-art="water" data-x="800" data-y="535" data-w="1020">
+    <h2 class="at" style="left:90px;top:104px">ม่อนทำอะไรให้ ELMER บ้าง</h2>
+    <div class="pin l" data-p="250,320" data-l="322,320" style="--mw:250px"><div><h3>จอทีวีเตือนงาน</h3><p>งานใกล้เกินกำหนด<br>กะพริบเป็นสีแดง</p></div></div>
+    <div class="pin l" data-p="215,545" data-l="300,520" style="--mw:250px"><div><h3>ส่งตัวอย่างน้ำ<br>ให้แล็บ</h3><p>แล็บเซ็นรับบนมือถือ</p></div></div>
+    <div class="pin l" data-p="205,735" data-l="322,724" style="--mw:250px"><div><h3>บทความ 5 เรื่อง</h3><p>บนเว็บ elmer-int.com</p></div></div>
+    <div class="pin r" data-p="1290,330" data-l="1278,320" style="--mw:270px"><div><h3>ย้ายระบบน้ำดีเข้ามา</h3><p>อยู่ใน ERP-Elmer ตั้งแต่ 16 ธ.ค.</p></div></div>
+    <div class="pin r" data-p="1370,545" data-l="1300,520" style="--mw:250px"><div><h3>รายงาน FTOC ประจำปี</h3><p>ออกเป็นไฟล์ Excel ได้เลย</p></div></div>
+    <div class="pin r" data-p="1300,745" data-l="1278,724" style="--mw:270px"><div><h3>อ่านค่าจากใบแล็บ</h3><p>ระบบกรอกให้ก่อน<br>แล้วคนตรวจซ้ำ</p></div></div>
   </section>
 
-  <!-- ============ 10 · NETMER-FLOW · NETMER STARS ============ -->
-  <section class="slide" data-title="NETMER STARS" data-nav-icon="trophy" data-aura="violet">
-    <div class="s-inner">
-      <div class="s-head">
-        <div class="eyebrow violet" data-reveal>03 · งานเด่น 6/7</div>
-        <h2 class="h" data-reveal>NETMER <em>STARS</em></h2>
-      </div>
-      <div class="s-body sys rev" style="grid-template-columns:1.2fr 1fr">
-        <div class="media" data-reveal>
-          <div class="browser" style="height:452px;margin-right:120px">
-            <div class="bar"><i></i><i></i><i></i><span class="url"><span data-icon="lock"></span> NETMER-Flow · กระดานชื่นชม</span></div>
-            <div class="view"><img src="assets/screenshots/stars-kudos.png" alt="กระดานชื่นชม"><span class="sample-tag">ระบบทดสอบ · ชื่อสมมติ</span></div>
-          </div>
-          <div class="phone" style="position:absolute;right:0;top:90px;width:216px"><div class="screen"><img src="assets/screenshots/stars-vote-phone.png" alt="โหวตพนักงานดีเด่นบนมือถือ"></div></div>
-          <div class="card flush" style="width:430px;flex:none;background:#fff"><img src="assets/screenshots/stars-winner.png" alt="การ์ดพนักงานดีเด่นประจำเดือน" style="width:100%;display:block"></div>
-        </div>
-        <div class="copy">
-          <div class="pitch" data-reveal>พนักงานโหวตเพื่อนที่ทำให้ประทับใจทุกสัปดาห์ และชมกันได้ทุกเมื่อบนกระดานชื่นชม
-            <span>พนักงานดีเด่นประจำเดือน + กระดานชื่นชม · NETMER-Flow · ใช้งานจริง 12 พ.ย.</span></div>
-          <div class="facts" data-reveal>
-            <div class="fact"><div class="v">1<small>/สัปดาห์</small></div><div class="l">โหวตต่อคน พร้อมเหตุผล</div></div>
-            <div class="fact"><div class="v">7</div><div class="l">หัวข้อคำชม · ทุกคนเห็นและร่วมยินดีได้</div></div>
-            <div class="fact"><div class="v">27</div><div class="l">commits NETMER-Flow ในรอบนี้</div></div>
-          </div>
-          <ul class="blist bul" data-reveal>
-            <li><div>คะแนนดูได้เฉพาะคณะกรรมการ · ลาที่อนุมัติแล้วไม่นับเป็นมาสาย</div></li>
-            <li><div><b>WFH ตามรอบเงินเดือน</b> — หัวหน้าอนุมัติได้เลย ไม่ต้องรอ HR (20 ต.ค.)</div></li>
-            <li><div><b>อนุมัติผลงานรายวัน</b> — พนักงานกดงานเสร็จ หัวหน้าอนุมัติ (พร้อมใช้ 19 ต.ค.)</div></li>
-            <li><div>รวมห้องอบรมเป็นงานเดียว (26 ต.ค.) · ช่าง ELMER เปิดระบบงานซ่อมได้โดยไม่ต้องล็อกอินซ้ำ (4 พ.ย.)</div></li>
-          </ul>
-        </div>
-      </div>
-      <div class="s-foot"><b>สถานะ</b> ใช้งานจริง 12 พ.ย. · ภาพหน้าจอจากระบบทดสอบ ชื่อเป็นชื่อสมมติ · คะแนนรายคนไม่แสดงในรายงาน</div>
-    </div>
+  <section class="slide" data-title="NETMER-Flow" data-ch="0" data-art="office" data-x="800" data-y="515" data-w="980">
+    <h2 class="at" style="left:90px;top:104px">NETMER-Flow คอยเตือนงานให้</h2>
+    <div class="pin l" data-p="440,430" data-l="378,372" style="--mw:280px"><div><h3>แนบประวัติอบรมเองได้</h3><p>HR กดอนุมัติในระบบ</p></div></div>
+    <div class="pin l" data-p="165,600" data-l="322,600" style="--mw:250px"><div><h3>งานเกินกำหนดเตือนใน LINE</h3><p>ทีมอบรมได้รับทุกวัน 09:00</p></div></div>
+    <div class="pin r" data-p="975,210" data-l="1190,262" style="--mw:340px"><div><h3>ภาพรวมบริษัทขึ้นจอทีวี</h3><p>เริ่ม 8 ธ.ค.</p></div></div>
+    <div class="pin r" data-p="1370,560" data-l="1282,540" style="--mw:250px"><div><h3>งาน PM ของ ELMER ลงแผนงานเอง</h3><p>เริ่ม 7 ธ.ค.</p></div></div>
+    <div class="pin b" data-p="738,850" data-l="781,786" style="--mw:420px"><div><h3>หนึ่งคนมีได้หลายตำแหน่ง</h3><p>เริ่ม 14 ธ.ค.</p></div></div>
   </section>
 
-  <!-- ============ 11 · NET PLAY + OTHERS ============ -->
-  <section class="slide" data-title="NET Play + งานอื่น" data-nav-icon="gamepad-2" data-aura="amber">
-    <div class="s-inner">
-      <div class="s-head">
-        <div class="eyebrow violet" data-reveal>03 · งานเด่น 7/7</div>
-        <h2 class="h" data-reveal><em>NET Play</em> + งานอื่น</h2>
-      </div>
-      <div class="s-body grid g-12">
-        <div class="span-7 stack" data-reveal>
-          <div class="browser fill"><div class="bar"><i></i><i></i><i></i><span class="url"><span data-icon="lock"></span> NET Play · เกมหาจุดเสี่ยง</span></div><div class="view"><img src="assets/screenshots/netplay-hazard.png" alt="ฉากตัวอย่างเกมหาจุดเสี่ยงในโกดัง" style="object-position:center"><span class="sample-tag">ฉากตัวอย่างในเกม</span></div></div>
-        </div>
-        <div class="span-5 stack" data-reveal>
-          <div class="card">
-            <div class="card-head"><div class="itile amber"><span data-icon="gamepad-2"></span></div><div><div class="t">NET Play · เกมในห้องอบรมและบูธ</div><div class="s">12 commits · 27–28 ต.ค.</div></div></div>
-            <ul class="blist bul">
-              <li><div><b>โพลสดรุ่นใหม่</b> — รอในล็อบบี้ นับถอยหลัง 3-2-1 · กราฟเคลื่อนไหว · เมฆคำ/กำแพงความเห็น</div></li>
-              <li><div><b>เกมจับผิดภาพบน iPad</b> 10 ภาพ × 5 จุด + กระดานคะแนนรายวันบนจอ</div></li>
-              <li><div><b>เกมหาจุดเสี่ยง</b> 3 ฉาก × 7 จุด · ทีมอัปโหลดรูปหน้างานจริงเพิ่มเองได้</div></li>
-              <li><div>ย้ายฐานข้อมูลมาไว้ในประเทศไทย (27 ต.ค.)</div></li>
-            </ul>
-          </div>
-          <div class="card soft fill">
-            <h4 style="margin-bottom:8px">งานอื่น ๆ</h4>
-            <div class="kv"><span>ช่างไฟ Lab · ปรับแผงฝึก 3 มิติ</span><b>21 ต.ค.</b></div>
-            <div class="kv"><span>NET-ID Photo · ตัวติดตั้งบอกสาเหตุเองได้</span><b>16–22 ต.ค.</b></div>
-            <div class="kv"><span>LINE CSAT ใช้บัญชี LINE ร่วมกับโอบอ้อม</span><b>4 พ.ย.</b></div>
-            <div class="kv"><span>NET × AXTRA · แก้หน้าเข้าสู่ระบบผู้ดูแล</span><b>16 ต.ค.</b></div>
-          </div>
-        </div>
-      </div>
-      <div class="s-foot"><b>สถานะ</b> NET Play ใช้งานได้ตั้งแต่ 27 ต.ค. · ภาพเกมเป็นฉากการ์ตูนตัวอย่าง ไม่มีบุคคลจริง</div>
-    </div>
+  <section class="slide" data-title="NET IT Hub" data-ch="0" data-art="hub" data-x="1030" data-y="490" data-w="1010">
+    <h2 class="at" style="left:90px;top:104px;width:470px">NET IT Hub ดูแล 4 ระบบจากที่เดียว</h2>
+    <p class="at cap" data-in="rise" style="left:92px;top:262px">เริ่มใช้ 11 ธ.ค.</p>
+    <div class="at" data-in="rise" data-d="1" style="left:92px;top:352px"><div class="num" style="font-size:72px"><span data-n>93</span><span class="unit">จาก 116</span></div><p class="cap">คำขอแก้ไขระบบที่ทำเสร็จแล้ว</p></div>
+    <div class="at" data-in="rise" data-d="1.3" style="left:92px;top:522px"><div class="num" style="font-size:72px"><span data-n>34</span><span class="unit">คน</span></div><p class="cap">ย้ายมาใช้บัญชีของบริษัท</p></div>
+    <div class="at" data-in="rise" data-d="1.6" style="left:92px;top:692px"><div class="num" style="font-size:72px"><span data-n>27</span><span class="unit">เครื่อง</span></div><p class="cap">คอมพิวเตอร์ที่อัปเดตจากส่วนกลาง</p></div>
+    <div class="pin b" data-p="376,780" data-l="700,790"><div><h3>ERP</h3></div></div>
+    <div class="pin b" data-p="632,818" data-l="900,790"><div><h3>NETMER-Flow</h3></div></div>
+    <div class="pin b" data-p="925,818" data-l="1130,790"><div><h3>CP PASSPORT</h3></div></div>
+    <div class="pin b" data-p="1158,770" data-l="1360,790"><div><h3>Document Flow</h3></div></div>
   </section>
 
-  <!-- ============ 12 · SEO OVERVIEW ============ -->
-  <section class="slide" data-title="SEO · ภาพรวม" data-nav-icon="search" data-aura="amber">
-    <div class="s-inner">
-      <div class="s-head">
-        <div class="eyebrow amber" data-reveal>04 · SEO 1/3</div>
-        <h2 class="h" data-reveal id="seo-h1"><em>SEO</em> ภาพรวม</h2>
-      </div>
-      <div class="s-body stack">
-        <div class="grid g4" id="seo-stats"></div>
-        <div class="grid g-12 fill">
-          <div class="card span-4" data-reveal><figure data-chart="seoMonthly" style="height:100%"></figure></div>
-          <div class="card span-8" data-reveal style="display:flex;flex-direction:column"><figure data-chart="seoDaily" style="height:100%"></figure></div>
-        </div>
-        <ul class="blist" id="seo-insights" data-reveal style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px"></ul>
-      </div>
-      <div class="s-foot" id="seo-foot"><b>ที่มา</b> Google Search Console API</div>
-    </div>
+  <section class="slide" data-title="งานอื่นในรอบนี้" data-ch="0" data-art="shops" data-x="800" data-y="535" data-w="980">
+    <h2 class="at" style="left:90px;top:104px">งานอื่นในรอบนี้</h2>
+    <div class="pin l" data-p="395,360" data-l="340,380" style="--mw:250px"><div><h3>NET-ID Photo</h3><p>จัดรูปติดบัตรให้เอง<br>มีรุ่นทดลองใช้แล้ว</p></div></div>
+    <div class="pin l" data-p="300,690" data-l="340,650" style="--mw:250px"><div><h3>Document Flow</h3><p>ออกเอกสารภาษาอังกฤษได้<br>มี QR ให้ตรวจ</p></div></div>
+    <div class="pin r" data-p="1180,370" data-l="1270,380" style="--mw:270px"><div><h3>ต่อข้อมูลเข้า PEAK</h3><p>ทดลองแล้วผ่าน 120 จาก 130 กรณี</p></div></div>
+    <div class="pin r" data-p="1245,690" data-l="1270,650" style="--mw:270px"><div><h3>Online Inspector</h3><p>หน้าสรุปแสดงผลตรวจครบ<br>นำเข้ารายชื่อช่างจาก Excel ได้</p></div></div>
   </section>
 
-  <!-- ============ 13 · SEO BY COURSE ============ -->
-  <section class="slide" data-title="SEO · แยกตามหลักสูตร" data-nav-icon="search" data-aura="amber">
-    <div class="s-inner">
-      <div class="s-head">
-        <div class="eyebrow amber" data-reveal>04 · SEO 2/3</div>
-        <h2 class="h" data-reveal id="seo-h2"><em>SEO</em> แยกตามหลักสูตร</h2>
-      </div>
-      <div class="s-body grid g-12">
-        <div class="card span-7" data-reveal><figure data-chart="seoByCourse" style="height:100%"></figure></div>
-        <div class="card span-5" data-reveal id="seo-movers"></div>
-      </div>
-      <div class="s-foot" id="seo-foot2"><b>วิธีจับคู่</b> คีย์เวิร์ด × หน้าที่ Google แสดง</div>
-    </div>
+  <section class="slide" data-title="782 งานใน 5 สัปดาห์" data-ch="0" data-art="city" data-x="800" data-y="520" data-w="1500" data-dim="0" data-form="weeks">
+    <h2 class="at" style="left:90px;top:104px">782 งานใน 5 สัปดาห์</h2>
+    <p class="at key" data-in="rise" data-d=".9" style="left:92px;top:188px"><span><i style="background:var(--oth)"></i>งานของม่อน 224</span><span><i style="background:var(--hot)"></i>งานอื่น 558</span></p>
+    <div class="at" data-in="rise" data-d="1.00" style="left:116px;top:572px;width:260px;text-align:center"><div class="num" data-roll style="font-size:56px">40</div><p class="cap" style="font-size:19px;color:var(--hot)">14 ถึง 20 พ.ย.</p><p class="cap" style="font-size:19px;margin-top:12px">เอกสารภาษาอังกฤษ<br>เลข CP แยกตามศูนย์</p></div>
+    <div class="at" data-in="rise" data-d="1.18" style="left:393px;top:572px;width:260px;text-align:center"><div class="num" data-roll style="font-size:56px">139</div><p class="cap" style="font-size:19px;color:var(--hot)">21 ถึง 27 พ.ย.</p><p class="cap" style="font-size:19px;margin-top:12px">NET-ID Photo<br>แนบประวัติอบรมใน Flow</p></div>
+    <div class="at" data-in="rise" data-d="1.36" style="left:670px;top:572px;width:260px;text-align:center"><div class="num" data-roll style="font-size:56px">167</div><p class="cap" style="font-size:19px;color:var(--hot)">28 พ.ย. ถึง 4 ธ.ค.</p><p class="cap" style="font-size:19px;margin-top:12px">งานซ่อมของ ELMER<br>เว็บ elmer-int.com</p></div>
+    <div class="at" data-in="rise" data-d="1.54" style="left:947px;top:572px;width:260px;text-align:center"><div class="num" data-roll style="font-size:56px">194</div><p class="cap" style="font-size:19px;color:var(--hot)">5 ถึง 11 ธ.ค.</p><p class="cap" style="font-size:19px;margin-top:12px">รายงาน FTOC<br>ย้ายบัญชีพนักงาน</p></div>
+    <div class="at" data-in="rise" data-d="1.72" style="left:1224px;top:572px;width:260px;text-align:center"><div class="num" data-roll style="font-size:56px">242</div><p class="cap" style="font-size:19px;color:var(--hot)">12 ถึง 17 ธ.ค.</p><p class="cap" style="font-size:19px;margin-top:12px">NET IT Hub<br>ลงทะเบียนหน้าห้อง</p></div>
+    <p class="at note" data-in="rise" data-d="2" style="left:92px;top:812px">แสง 1 จุด คือการส่งงานขึ้นระบบ 1 ครั้ง นับจากทุกโปรเจกต์ รอบก่อนมี 427 งานใน 29 วัน</p>
   </section>
 
-  <!-- ============ 14 · SEO GAPS + TIERS ============ -->
-  <section class="slide" data-title="SEO · ที่ยังไม่ติดอันดับ" data-nav-icon="triangle-alert" data-aura="amber">
-    <div class="s-inner">
-      <div class="s-head">
-        <div class="eyebrow amber" data-reveal>04 · SEO 3/3</div>
-        <h2 class="h" data-reveal id="seo-h3"><em>SEO</em> สถานะการติดอันดับ</h2>
-      </div>
-      <div class="s-body grid g-12">
-        <div class="card span-7" data-reveal id="seo-gaps"></div>
-        <div class="span-5 stack" data-reveal>
-          <div class="facts" id="seo-tiers" style="grid-template-columns:repeat(4,1fr)"></div>
-          <div class="card fill">
-            <h4>หลักสูตรที่ยังไม่อยู่หน้าแรก</h4>
-            <div id="seo-tierlist" style="margin-top:6px"></div>
-          </div>
-        </div>
-      </div>
-      <div class="s-foot" id="seo-foot3"><b>เกณฑ์</b></div>
-    </div>
+  <section class="slide" data-title="เว็บเราบน Google" data-ch="1" data-art="search" data-x="1120" data-y="500" data-w="930">
+    <h2 class="at" style="left:90px;top:104px">บน Google คนเห็นเรามากขึ้น แต่คลิกน้อยลง</h2>
+    <div class="at" data-in="rise" data-d=".9" style="left:92px;top:212px"><div class="num" data-roll style="font-size:72px">71,288</div><p class="cap">ครั้งที่แสดงบน Google เพิ่มขึ้น 21%</p></div>
+    <div class="at" data-in="rise" data-d="1.1" style="left:92px;top:356px"><div class="num" data-roll style="font-size:72px">3,270</div><p class="cap">คลิกเข้าเว็บ ลดลง 8%<br>ฝั่งคอมพิวเตอร์ลด ส่วนมือถือเพิ่ม</p></div>
+    <p class="at cap" data-in="rise" data-d="1.3" style="left:92px;top:546px;font-size:19px">คลิกรายเดือน</p>
+    <div class="cols" data-chart="clicks" style="left:92px;top:574px;width:520px;height:210px"></div>
+    <button class="at more" data-in="rise" data-d="2" data-sheet="clicks" style="left:92px;top:842px">ดูเป็นตาราง</button>
+    <p class="at note" data-in="rise" data-d="2" style="right:90px;top:842px;text-align:right">14 พ.ย. ถึง 15 ธ.ค. เทียบกับ 32 วันก่อนหน้า อันดับเฉลี่ย 6.9 เดิม 6.6</p>
   </section>
 
-  <!-- ============ 15 · TIMELINE ============ -->
-  <section class="slide" data-title="ไทม์ไลน์ 4 สัปดาห์" data-nav-icon="calendar">
-    <div class="s-inner">
-      <div class="s-head">
-        <div class="eyebrow" data-reveal>05 · Timeline</div>
-        <h2 class="h" data-reveal>ไทม์ไลน์ <em>4 สัปดาห์</em></h2>
-      </div>
-      <div class="s-body weeks w4" style="grid-template-columns:repeat(4,1fr)">
-        <div class="card wk star" data-reveal>
-          <div class="wk-h"><span class="t">16–22 ต.ค.</span><span class="n">124<small>งาน</small></span></div>
-          <div class="wk-bar"><i data-w="100%"></i></div>
-          <div class="wk-title">ERP ↔ CP PASSPORT ใช้จริง</div>
-          <ul><li><b>ERP เชื่อม CP</b> + เลข CP จากระบบ</li><li>ไฟล์ฐานบัตร ZIP เดียว</li><li>กรอกเลขบัตรครั้งเดียว ใช้ทุกรอบ</li><li>HR: WFH ตามรอบเงินเดือน · อนุมัติผลงาน</li><li>NET-ID Photo ตัวติดตั้ง · ช่างไฟ Lab</li></ul>
-          <div class="live"><div class="lh">ขึ้นระบบจริง</div><div>ERP ↔ CP PASSPORT (21 ต.ค.)</div><div>กรอกเลขบัตรครั้งเดียว (22 ต.ค.)</div></div>
-        </div>
-        <div class="card wk" data-reveal>
-          <div class="wk-h"><span class="t">23–29 ต.ค.</span><span class="n">82<small>งาน</small></span></div>
-          <div class="wk-bar"><i data-w="66%"></i></div>
-          <div class="wk-title">สอบออนไลน์ด้วยบัตร · NET Play</div>
-          <ul><li><b>ถ่ายบัตรประชาชนที่หน้าสอบ</b></li><li>ตารางรายชื่อแบบ Excel + ช่องตรวจ</li><li>สลับเครื่อง · สอบซ่อมเอง</li><li>รวมห้องในรอบเดียว</li><li><b>NET Play</b> เกม + โพลสดรุ่นใหม่</li></ul>
-          <div class="live"><div class="lh">ขึ้นระบบจริง</div><div>สอบด้วยบัตรประชาชน (24 ต.ค.)</div><div>NET Play (27 ต.ค.)</div></div>
-        </div>
-        <div class="card wk star" data-reveal>
-          <div class="wk-h"><span class="t">30 ต.ค.–5 พ.ย.</span><span class="n">111<small>งาน</small></span></div>
-          <div class="wk-bar"><i data-w="90%"></i></div>
-          <div class="wk-title">โอบอ้อมบน LINE · ELMER ระบบใหม่</div>
-          <ul><li><b>โอบอ้อมบน LINE</b> + งานติดตาม</li><li><b>ELMER</b> สร้างใหม่ + งานซ่อม + จอทีม</li><li>ลงทะเบียนหลายหลักสูตร · โต๊ะเอกสาร</li><li>ใบประกาศพิมพ์ก่อนตรวจ</li><li>CP แยกตามงาน · ศูนย์ NET ใช้เลข CP จากระบบ</li></ul>
-          <div class="live"><div class="lh">ขึ้นระบบจริง</div><div>ELMER ระบบใหม่ (2–4 พ.ย.)</div><div>โอบอ้อมบน LINE (4 พ.ย.)</div></div>
-        </div>
-        <div class="card wk star" data-reveal>
-          <div class="wk-h"><span class="t">6–13 พ.ย.</span><span class="n">110<small>งาน</small></span></div>
-          <div class="wk-bar"><i data-w="89%"></i></div>
-          <div class="wk-title">NETMER STARS · พอร์ทัลผู้รับเหมา</div>
-          <ul><li><b>NETMER STARS</b> โหวต + กระดานชื่นชม</li><li><b>ELMER</b> พอร์ทัลผู้รับเหมา · หน้าจอต่อคู่</li><li>ฟอร์มขอบัตร/ใบประกาศ · ข้อสอบพร้อมเฉลย</li><li>Work Permit 13 หลัก · สไลด์ผลประเมินใหม่</li><li>เตรียมยกระดับความปลอดภัย 5 ระบบ</li></ul>
-          <div class="live"><div class="lh">ขึ้นระบบจริง</div><div>ฟอร์มขอบัตร/ใบประกาศ (7 พ.ย.)</div><div>NETMER STARS (12 พ.ย.)</div></div>
-        </div>
-      </div>
-      <div class="s-foot"><b>ที่มา</b> git log ทุก repo · นับตามวันที่ commit · สัปดาห์สุดท้าย 8 วัน · สีส้ม = สัปดาห์ที่มีงานเด่นขึ้นใช้งานจริง</div>
-    </div>
+  <section class="slide" data-title="อันดับของแต่ละหลักสูตร" data-ch="1" data-art="search" data-x="1500" data-y="900" data-w="2300" data-dim="0">
+    <h2 class="at" style="left:90px;top:104px">47 จาก 55 หลักสูตรอยู่หน้าแรกของ Google</h2>
+    <p class="at cap" data-in="rise" style="left:92px;top:182px">1 วงคือ 1 หลักสูตร วงใหญ่คือคนคลิกมาก</p>
+    <svg id="ranks" data-chart="ranks"></svg>
+    <p class="at cap" data-in="rise" data-d="2.4" style="left:92px;top:826px;font-size:19px">รอบหน้าจะปรับหน้าอบรมดับเพลิงขั้นต้นก่อน</p>
+    <button class="at more" data-in="rise" data-d="2.4" data-sheet="ranks" style="right:90px;top:826px">ดูเป็นตาราง</button>
   </section>
 
-  <!-- ============ 16 · CLOSING ============ -->
-  <section class="slide" data-title="รอบถัดไป · Q&amp;A" data-nav-icon="sparkles" data-aura="violet">
-    <div class="s-inner">
-      <div class="closing">
-        <div>
-          <div class="eyebrow" data-reveal>ขอบคุณครับ</div>
-          <h1 data-reveal>Q&amp;A</h1>
-          <div class="pills" data-reveal>
-            <span class="pill"><span data-icon="chart-column"></span> <b>427</b> งานพัฒนา</span>
-            <span class="pill"><span data-icon="link"></span> ERP ↔ CP <b>ใช้จริง</b></span>
-            <span class="pill"><span data-icon="graduation-cap"></span> ผ่านอบรม <b>1,573</b> คน (ต.ค.)</span>
-          </div>
-        </div>
-        <div class="card glow" data-reveal>
-          <div class="card-head"><div class="itile"><span data-icon="compass"></span></div><div><div class="t">แผนรอบถัดไป</div></div></div>
-          <ul class="blist" style="gap:22px">
-            <li><div class="itile"><span data-icon="shield-check"></span></div><div><span class="k">ยกระดับความปลอดภัยของระบบ</span>นำชุดปรับปรุงที่เตรียมไว้ขึ้นใช้งานทุกระบบ และเตรียมความพร้อมตามแนวทางมาตรฐาน ISO/IEC 27001</div></li>
-            <li><div class="itile amber"><span data-icon="key-round"></span></div><div><span class="k">เลข CP อัตโนมัติทุกศูนย์</span>ขยายการออกเลข CP จากระบบ จากศูนย์ NET ไปทุกศูนย์ฝึกอบรมใน CP PASSPORT</div></li>
-          </ul>
-        </div>
-      </div>
-    </div>
+  <section class="slide" data-title="งานพัฒนาตลอดปี 2569" data-ch="2" data-art="city" data-x="800" data-y="520" data-w="1500" data-dim="0" data-form="year">
+    <h2 class="at" style="left:90px;top:104px">งานพัฒนาตลอดปี 2569</h2>
+    <p class="at cap" data-in="rise" data-d="2" style="left:0;width:1600px;top:690px;text-align:center;color:var(--ink);font-size:25px">แสง 1 จุด คือ 1 งาน</p>
+    <p class="at note" data-in="rise" data-d="2.3" style="left:92px;top:826px">1 งานคือการส่งงานขึ้นระบบ 1 ครั้ง นับตั้งแต่ ม.ค. ถึง 17 ธ.ค. จาก 20 โปรเจกต์</p>
   </section>
 
-  <div class="chrome-bottom">
-    <div class="dots" id="dots"></div>
-    <div class="navbtns">
-      <button class="navbtn" id="prev-btn"><span data-icon="chevron-left"></span> ก่อนหน้า</button>
-      <button class="navbtn" id="next-btn">ถัดไป <span data-icon="chevron-right"></span></button>
-    </div>
-  </div>
-  <div class="hint" id="hint">เลื่อนสไลด์ <kbd>←</kbd> <kbd>→</kbd> · สารบัญ <kbd>M</kbd> · เต็มจอ <kbd>F</kbd> · ธีม <kbd>T</kbd> · กด "ตาราง" บนกราฟเพื่อดูตัวเลขเต็ม</div>
+  <section class="slide" data-title="งานอยู่ที่ระบบไหนบ้าง" data-ch="2" data-art="city" data-x="800" data-y="520" data-w="1500" data-dim="0" data-form="systems">
+    <h2 class="at" style="left:90px;top:104px">งานทั้งปีอยู่ที่ระบบไหนบ้าง</h2>
+    <p class="at key" data-in="rise" data-d="1" style="left:92px;top:188px"><span><i style="background:var(--hot)"></i>1 จุดคือ 1 งาน</span><span><i style="background:var(--oth)"></i>งานของม่อน 231 งาน ตั้งแต่ 12 พ.ย.</span></p>
+    <div data-chart="systems"></div>
+  </section>
 
+  <section class="slide" data-title="ระบบที่เปิดใช้ในแต่ละเดือน" data-ch="2" data-art="city" data-x="800" data-y="520" data-w="1500" data-dim="0" data-form="towers">
+    <h2 class="at" style="left:90px;top:104px">ระบบที่เปิดใช้ในแต่ละเดือน</h2>
+    <p class="at cap" data-in="rise" style="left:92px;top:184px">1 หน้าต่างคืองานพัฒนา 1 งาน ทั้งปี 2,728 งาน</p>
+    <div data-chart="towers"></div>
+    <div class="at" data-in="rise" data-d="0.60" style="left:84px;width:130px;top:682px;text-align:center"><p class="cap">ม.ค.</p><p class="cap" style="font-size:15.5px;line-height:1.35;margin-top:6px;color:var(--ink)"><span class="it">NET Safety Hero</span></p></div>
+    <div class="at" data-in="rise" data-d="0.67" style="left:202px;width:130px;top:682px;text-align:center"><p class="cap">ก.พ.</p><p class="cap" style="font-size:15.5px;line-height:1.35;margin-top:6px;color:var(--ink)"></p></div>
+    <div class="at" data-in="rise" data-d="0.74" style="left:321px;width:130px;top:682px;text-align:center"><p class="cap">มี.ค.</p><p class="cap" style="font-size:15.5px;line-height:1.35;margin-top:6px;color:var(--ink)"></p></div>
+    <div class="at" data-in="rise" data-d="0.81" style="left:439px;width:130px;top:682px;text-align:center"><p class="cap">เม.ย.</p><p class="cap" style="font-size:15.5px;line-height:1.35;margin-top:6px;color:var(--ink)"><span class="it">ERP</span><span class="it">เว็บใหม่</span></p></div>
+    <div class="at" data-in="rise" data-d="0.88" style="left:557px;width:130px;top:682px;text-align:center"><p class="cap">พ.ค.</p><p class="cap" style="font-size:15.5px;line-height:1.35;margin-top:6px;color:var(--ink)"><span class="it">Online Inspector</span><span class="it">ELMER น้ำเสีย</span></p></div>
+    <div class="at" data-in="rise" data-d="0.95" style="left:676px;width:130px;top:682px;text-align:center"><p class="cap">มิ.ย.</p><p class="cap" style="font-size:15.5px;line-height:1.35;margin-top:6px;color:var(--ink)"><span class="it">สรุปงานทาง LINE</span></p></div>
+    <div class="at" data-in="rise" data-d="1.02" style="left:794px;width:130px;top:682px;text-align:center"><p class="cap">ก.ค.</p><p class="cap" style="font-size:15.5px;line-height:1.35;margin-top:6px;color:var(--ink)"><span class="it">CP PASSPORT</span><span class="it">ปรับตาม PDPA</span></p></div>
+    <div class="at" data-in="rise" data-d="1.09" style="left:912px;width:130px;top:682px;text-align:center"><p class="cap">ส.ค.</p><p class="cap" style="font-size:15.5px;line-height:1.35;margin-top:6px;color:var(--ink)"><span class="it"><span style="white-space:nowrap">ใบเสนอราคา</span> ELMER</span><span class="it">NET-ID Photo</span></p></div>
+    <div class="at" data-in="rise" data-d="1.16" style="left:1031px;width:130px;top:682px;text-align:center"><p class="cap">ก.ย.</p><p class="cap" style="font-size:15.5px;line-height:1.35;margin-top:6px;color:var(--ink)"><span class="it">นามบัตร NFC</span><span class="it">จอประกาศ</span><span class="it">SHE Audit</span></p></div>
+    <div class="at" data-in="rise" data-d="1.23" style="left:1149px;width:130px;top:682px;text-align:center"><p class="cap">ต.ค.</p><p class="cap" style="font-size:15.5px;line-height:1.35;margin-top:6px;color:var(--ink)"><span class="it">elmer-int.com</span><span class="it">ภาพรวมบริษัท</span><span class="it">สอบออนไลน์</span></p></div>
+    <div class="at" data-in="rise" data-d="1.30" style="left:1267px;width:130px;top:682px;text-align:center"><p class="cap">พ.ย.</p><p class="cap" style="font-size:15.5px;line-height:1.35;margin-top:6px;color:var(--ink)"><span class="it">ELMER ใหม่</span><span class="it">โอบอ้อมบน LINE</span><span class="it">NETMER STARS</span></p></div>
+    <div class="at" data-in="rise" data-d="1.37" style="left:1386px;width:130px;top:682px;text-align:center"><p class="cap">ธ.ค.</p><p class="cap" style="font-size:15.5px;line-height:1.35;margin-top:6px;color:var(--ink)"><span class="it">NET IT Hub</span><span class="it">เลข CP ทุกศูนย์</span><span class="it">เช็กชื่อหน้าห้อง</span></p></div>
+  </section>
+
+  <section class="slide" data-title="ทั้งปีของแต่ละระบบ" data-ch="2" data-art="city" data-x="790" data-y="510" data-w="1120">
+    <h2 class="at" style="left:90px;top:104px">ทั้งปีของแต่ละระบบ</h2>
+    <div class="pin t" data-p="770,245" data-l="800,268" style="--mw:210px"><div><div class="num" data-roll>6,232</div><p>ครั้งที่สอบออนไลน์ใน ERP ตั้งแต่ ต.ค.</p></div></div>
+    <div class="pin l" data-p="262,245" data-l="340,262" style="--mw:240px"><div><div class="num" data-roll>3,695</div><p>งานของ ELMER<br>เสร็จแล้ว 3,228</p></div></div>
+    <div class="pin l" data-p="110,400" data-l="252,496" style="--mw:165px"><div><div class="num" data-roll>62,554</div><p>บัตรที่ออกใน CP PASSPORT</p></div></div>
+    <div class="pin r" data-p="1120,210" data-l="1220,196" style="--mw:280px"><div><div class="num" data-roll>18,216</div><p>เอกสารจาก Document Flow</p></div></div>
+    <div class="pin r" data-p="1330,400" data-l="1345,440" style="--mw:180px"><div><div class="num" data-roll>13,857</div><p>งานบนบอร์ด NETMER-Flow</p></div></div>
+    <div class="pin l" data-p="742,880" data-l="330,790" style="--mw:270px"><div><div class="num" data-roll>21,317</div><p>คลิกเข้าเว็บจาก Google ตั้งแต่ปลาย เม.ย.</p></div></div>
+  </section>
+
+  <section class="slide" data-title="ร่างแผนปี 2570" data-ch="3" data-art="dawn" data-x="790" data-y="510" data-w="1120" data-tone="dawn">
+    <h2 class="at" style="left:90px;top:104px">ร่างแผนปี 2570</h2>
+    <p class="at cap" data-in="rise" data-d="1.6" style="left:92px;top:182px">ยังเป็นร่าง ปรับได้ทุกข้อ</p>
+    <div class="pin t" data-p="770,245" data-l="800,262"><div><h3>ข้อสอบครบทุกหลักสูตร</h3><p>เหลือที่ยังเป็นร่าง 22 ชุด</p></div></div>
+    <div class="pin l" data-p="262,245" data-l="340,300" style="--mw:245px"><div><h3>งาน ELMER ทั้งหมด<br>อยู่ใน ERP-Elmer</h3><p>ม่อนช่วยดูแล</p></div></div>
+    <div class="pin r" data-p="1120,210" data-l="1220,196" style="--mw:290px"><div><h3>พร้อมให้ตรวจ ISO 27001</h3><p>ภายในเดือน ก.ค.</p></div></div>
+    <div class="pin r" data-p="1330,400" data-l="1345,440" style="--mw:160px"><div><h3>ใบแจ้งหนี้เข้า PEAK เอง</h3></div></div>
+    <div class="pin r" data-p="1310,590" data-l="1320,724" style="--mw:200px"><div><h3>หาช่างให้ตรงกับงาน</h3><p>จากประวัติอบรมที่มีอยู่</p></div></div>
+    <div class="pin l" data-p="262,700" data-l="330,790" style="--mw:240px"><div><h3>ชุดทดสอบ<br>ครบทุกระบบ</h3></div></div>
+  </section>
+
+  <section class="slide" data-title="ปีหน้าทำอะไรช่วงไหน" data-ch="3" data-art="plan" data-x="790" data-y="416" data-w="1441" data-tone="dawn">
+    <h2 class="at" style="left:90px;top:104px">ปีหน้าทำอะไรช่วงไหน</h2>
+    <p class="at key" data-in="rise" data-d=".9" style="right:90px;top:128px"><span><b class="dot set"></b>มีในปฏิทินแล้ว</span><span><b class="dot"></b>ข้อเสนอ รออนุมัติ</span></p>
+    <div class="at q" style="left:110px;top:206px;width:330px"><h3 data-in="rise" data-d="1.00">ไตรมาส 1<small>ม.ค. ถึง มี.ค.</small></h3><ul style="margin-top:8px"><li data-in="wipe" data-d="1.20"><b class="dot set"></b>มีชุดทดสอบแยกครบ 4 ระบบ</li><li data-in="wipe" data-d="1.30"><b class="dot set"></b>อบรมพนักงานเรื่องดูแลข้อมูล</li><li data-in="wipe" data-d="1.40"><b class="dot set"></b>ตรวจประเมินภายใน</li><li data-in="wipe" data-d="1.50"><b class="dot"></b>ทำข้อสอบที่ค้างอีก 22 ชุด</li></ul></div>
+    <div class="at q" style="left:460px;top:206px;width:330px"><h3 data-in="rise" data-d="1.22">ไตรมาส 2<small>เม.ย. ถึง มิ.ย.</small></h3><ul style="margin-top:8px"><li data-in="wipe" data-d="1.42"><b class="dot set"></b>ตรวจ ISO 27001 ขั้นที่ 1</li><li data-in="wipe" data-d="1.52"><b class="dot set"></b>ซ้อมรับมือข้อมูลรั่ว</li><li data-in="wipe" data-d="1.62"><b class="dot"></b>ต่อข้อมูลใบแจ้งหนี้เข้า PEAK</li></ul></div>
+    <div class="at q" style="left:810px;top:206px;width:330px"><h3 data-in="rise" data-d="1.44">ไตรมาส 3<small>ก.ค. ถึง ก.ย.</small></h3><ul style="margin-top:8px"><li data-in="wipe" data-d="1.64"><b class="dot set"></b>ตรวจ ISO 27001 ขั้นที่ 2</li><li data-in="wipe" data-d="1.74"><b class="dot set"></b>ทบทวนผู้ให้บริการภายนอก</li><li data-in="wipe" data-d="1.84"><b class="dot"></b>เปิดขาย E-Learning</li></ul></div>
+    <div class="at q" style="left:1160px;top:206px;width:330px"><h3 data-in="rise" data-d="1.66">ไตรมาส 4<small>ต.ค. ถึง ธ.ค.</small></h3><ul style="margin-top:8px"><li data-in="wipe" data-d="1.86"><b class="dot set"></b>ประเมินความเสี่ยงประจำปี</li><li data-in="wipe" data-d="1.96"><b class="dot"></b>เริ่มใช้ฐานข้อมูลช่าง</li><li data-in="wipe" data-d="2.06"><b class="dot"></b>สรุปปี และวางแผนปี 2571</li></ul></div>
+  </section>
+
+  <section class="slide" data-title="4 เรื่องที่ขอให้ตัดสินใจ" data-ch="3" data-art="choice" data-x="800" data-y="530" data-w="1000" data-tone="dawn">
+    <h2 class="at" style="left:90px;top:104px">4 เรื่องที่ขอให้ตัดสินใจ</h2>
+    <div class="pin r" data-p="945,380" data-l="1262,330" style="--mw:280px"><div><h3>ใช้ PEAK ต่อหรือไม่</h3><p>ช่วงทดลองหมดวันที่ 27 ธ.ค.</p></div></div>
+    <div class="pin l" data-p="535,405" data-l="338,330" style="--mw:250px"><div><h3>อนุมัติเอกสารความปลอดภัยข้อมูล</h3><p>ต้องใช้ก่อนอบรมพนักงานเดือน ม.ค.</p></div></div>
+    <div class="pin r" data-p="1020,575" data-l="1262,610" style="--mw:280px"><div><h3>ฐานข้อมูลช่างเก็บอะไรได้บ้าง</h3><p>ใครดูได้ และขอความยินยอมอย่างไร</p></div></div>
+    <div class="pin l" data-p="488,560" data-l="338,610" style="--mw:250px"><div><h3>งบระบบปี 2570</h3><p>ค่าคลาวด์ ค่าบริการรายปี<br>และค่าตรวจประเมิน</p></div></div>
+  </section>
+
+  <section class="slide" data-title="ขอบคุณ" data-ch="3" data-art="dawn" data-x="1040" data-y="540" data-w="1420" data-tone="dawn" data-veil="dleft">
+    <h1 class="at" style="left:90px;top:300px;width:700px">ขอบคุณ<small>เชิญถามได้เลย</small></h1>
+    <p class="at lead" data-in="wipe" style="left:92px;top:556px"><a class="more" style="font-size:22px" href="report.html">เปิดรายงานฉบับพิมพ์ A4</a></p>
+    <p class="at note" data-in="rise" style="left:92px;top:780px">บริษัท เนเชอรัล เอ็นเนอร์ยี เทค จำกัด<br>ฝ่าย IT</p>
+  </section>
+  </main>
+
+  <nav id="chrome">
+    <img id="logo" src="assets/icons/net-wordmark.png" alt="NET">
+    <div id="chapters"><button data-go="3">รอบนี้</button><button data-go="14">Google</button><button data-go="16">ทั้งปี 2569</button><button data-go="20">แผนปี 2570</button></div>
+    <div id="tools"><span id="now"></span><button id="btn-prev" aria-label="หน้าก่อน"><span data-icon="chevron-left" style="margin:0"></span></button><button id="btn-next" aria-label="หน้าถัดไป"><span data-icon="chevron-right" style="margin:0"></span></button><button id="btn-menu" aria-label="สารบัญ"><span data-icon="menu" style="margin:0"></span></button><button id="btn-full" aria-label="เต็มจอ"><span data-icon="maximize" style="margin:0"></span></button></div>
+    <div id="road"><i></i></div>
+    <p id="hint">กด ← → เพื่อเลื่อน กด M ดูสารบัญ กด F เต็มจอ</p>
+  </nav>
+  <aside id="menu" aria-label="สารบัญ"><button class="close" aria-label="ปิด"><span data-icon="x"></span></button><h4>สารบัญ</h4></aside>
+  <aside id="sheet" aria-label="ตาราง"><button class="close" aria-label="ปิด"><span data-icon="x"></span></button><h4></h4><div class="body"></div></aside>
+  <div id="tip" role="status"></div>
 </div>
-</div>
-
-<div class="menu-overlay" id="menu-overlay"></div>
-<aside class="side-menu" id="side-menu">
-  <h3><span data-icon="list"></span> สารบัญ</h3>
-  <div class="sub">คลิกหัวข้อเพื่อข้ามไปสไลด์นั้น</div>
-  <div id="menu-list"></div>
-</aside>
-
 <script src="js/icons.js"></script>
 <script src="js/report-data.js"></script>
-<script src="js/charts.js"></script>
-<script src="js/renderers.js"></script>
-<script src="js/seo-slides.js"></script>
+<script src="js/city.js"></script>
+<script src="js/figures.js"></script>
 <script src="js/deck.js"></script>
 </body>
 </html>
