@@ -1,5 +1,5 @@
 // ============================================================
-// เมือง NET: กล้องที่บินเหนือภาพเมือง + จุดแสง 2,728 จุด (1 จุด = งานพัฒนา 1 งานในปี 2569)
+// เมือง NET: กล้องที่บินเหนือภาพเมือง เส้นแสงนีออนตามถนน และจุดแสง 2,728 จุดในหน้ายอดทั้งปี
 // พิกัดโลก = พิกเซลของภาพเมือง (1536 × 1024) ส่วนภาพย่านวางทับตึกเดียวกันในเมือง กล้องจึงซูมเข้าไปได้เลย
 // ============================================================
 window.City = (function () {
@@ -65,106 +65,105 @@ window.City = (function () {
     flight = { p, from: cur, to, t0: performance.now(), dur, start: { ...weights } }; cur = to; return dur;
   }
 
-  // ---------- จุดแสง
-  const N = 2728, px = new Float32Array(N), py = new Float32Array(N), ps = new Float32Array(N), pc = new Float32Array(N * 4);
-  const sx = new Float32Array(N), sy = new Float32Array(N), sz = new Float32Array(N), sc = new Float32Array(N * 4), buf = new Float32Array(N * 7);
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const h1 = new Float32Array(N), h2 = new Float32Array(N), h3 = new Float32Array(N); for (let i = 0; i < N; i++) { h1[i] = rnd(); h2[i] = rnd(); h3[i] = rnd() + rnd() - 1; }
-  let form = null, change = null, lamp = 1, lampTo = 1;
-  const AMBER = [1, .80, .50];
-
-  // เส้นทางที่จุดแสงเดิน (พิกัดพิกเซลของภาพนั้น)
+  // ---------- เส้นแสงนีออนที่วิ่งตามถนนและสายไฟ (พิกัดพิกเซลของภาพนั้น)
   const V = 816 / 1536, q = (...p) => p.map(([x, y]) => [x / V, y / V]);
-  const WALK = {
-    city: { n: 1500, jit: 8, size: 2.3, v: 26, paths: [
-      [[780, 905], [780, 770], [780, 652]], [[780, 652], [690, 640], [612, 602], [592, 560], [622, 522], [700, 497], [752, 470], [768, 438]],
-      [[780, 652], [870, 640], [948, 602], [968, 560], [938, 522], [862, 497], [800, 470], [776, 438]],
-      [[682, 214], [650, 262], [598, 302], [530, 332], [492, 392], [502, 442], [546, 505], [600, 546]], [[418, 556], [522, 526], [592, 552]],
-      [[868, 226], [884, 256], [932, 312], [1010, 366], [1050, 402], [1054, 452], [1018, 506], [962, 546]], [[1268, 296], [1200, 326], [1120, 352], [1056, 392]], [[1150, 562], [1080, 546], [1000, 542]]] },
-    cards: { n: 190, jit: 4, size: 3.2, v: 34, paths: [q([350, 328], [300, 324], [250, 306], [215, 280], [178, 262]), q([350, 350], [295, 362], [240, 388], [190, 396]), q([470, 330], [540, 312], [590, 285], [650, 262]), q([470, 350], [530, 362], [580, 388], [628, 397])] },
-    water: { n: 70, jit: 8, size: 3, v: 20, paths: [q([225, 300], [268, 332], [300, 376], [385, 405], [478, 385], [545, 330], [562, 270])] },
-    studio: { n: 190, jit: 3, size: 3.4, v: 44, paths: [q([240, 366], [330, 364], [376, 350], [390, 318]), q([434, 312], [442, 346], [482, 362], [560, 369], [640, 365])] },
-    hub: { n: 170, jit: 2.5, size: 3.2, v: 46, paths: [q([360, 312], [350, 326], [300, 335], [240, 350]), q([390, 312], [383, 330], [355, 345]), q([428, 312], [436, 330], [462, 345]), q([460, 312], [474, 328], [530, 340], [572, 352])] },
-    shops: { n: 110, jit: 6, size: 3, v: 22, paths: [q([404, 250], [455, 262], [468, 286], [450, 312], [404, 322], [358, 312], [340, 286], [353, 262], [404, 250]), q([404, 450], [404, 390], [404, 322])] },
-    search: { n: 260, jit: 5, size: 3.4, v: 36, paths: [q([245, 231], [330, 230], [385, 230], [428, 240], [446, 270], [455, 302]), q([430, 414], [500, 408], [562, 380], [594, 346], [588, 312], [604, 288])] },
-    centre: { n: 60, jit: 7, size: 3, v: 18, paths: [q([100, 455], [190, 425], [270, 400], [322, 394])] },
+  const ROAD = {
+    city: { gap: 420, tail: 150, v: 120, w: 3.4, paths: [
+      [[780, 905], [780, 770], [780, 652]], [[780, 652], [690, 640], [612, 602], [592, 560], [622, 522], [700, 497], [752, 480]],
+      [[780, 652], [870, 640], [948, 602], [968, 560], [938, 522], [862, 497], [800, 480]],
+      [[670, 232], [640, 268], [560, 320], [510, 352], [486, 400], [500, 442], [546, 505], [600, 546]], [[418, 556], [522, 536], [592, 552]],
+      [[868, 222], [884, 256], [932, 312], [1010, 366], [1050, 402], [1054, 452], [1018, 506], [962, 546]], [[1268, 330], [1180, 346], [1110, 362], [1056, 396]], [[1150, 562], [1080, 546], [1000, 542]]] },
+    cards: { gap: 360, tail: 130, v: 150, w: 5, paths: [q([350, 328], [300, 324], [250, 306], [215, 280], [178, 262]), q([350, 350], [295, 362], [240, 388], [190, 396]), q([470, 330], [540, 312], [590, 285], [650, 262]), q([470, 350], [530, 362], [580, 388], [628, 397])] },
+    water: { gap: 600, tail: 150, v: 110, w: 4.6, paths: [q([225, 300], [268, 332], [300, 376], [385, 405], [478, 385], [545, 330], [562, 270])] },
+    studio: { gap: 260, tail: 150, v: 170, w: 6, green: 1, paths: [[[420, 690], [640, 694], [720, 672], [736, 610]], [[818, 596], [842, 650], [920, 682], [1060, 696], [1210, 690]]] },
+    hub: { gap: 170, tail: 90, v: 130, w: 5, paths: [q([360, 312], [350, 326], [300, 335], [240, 350]), q([390, 312], [383, 330], [355, 345]), q([428, 312], [436, 330], [462, 345]), q([460, 312], [474, 328], [530, 340], [572, 352])] },
+    shops: { gap: 420, tail: 130, v: 110, w: 4.4, paths: [q([404, 250], [455, 262], [468, 286], [450, 312], [404, 322], [358, 312], [340, 286], [353, 262], [404, 250]), q([404, 450], [404, 390], [404, 322])] },
+    search: { gap: 300, tail: 170, v: 190, w: 6, paths: [q([430, 414], [500, 408], [562, 380], [594, 346], [588, 312], [604, 288])] },
+    centre: { gap: 520, tail: 130, v: 100, w: 4.4, paths: [q([100, 455], [190, 425], [270, 400], [322, 394])] },
   };
-  for (const k in WALK) { const w = WALK[k]; w.len = w.paths.map(p => { const L = [0]; for (let i = 1; i < p.length; i++) L.push(L[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); return L; }); w.cum = []; let s = 0; for (const L of w.len) { s += L[L.length - 1]; w.cum.push(s); } w.total = s; }
-  const out = [0, 0, 0, 0, 0, 0, 0];   // x y size r g b a
-  const GLINT = 420;
-  function walk(i, T) {
-    const art = cur.art, w = WALK[art];
-    if (w && i < w.n && w.total) {
-      let u = h1[i] * w.total, j = 0; while (u > w.cum[j]) j++; const L = w.len[j], P = w.paths[j], len = L[L.length - 1];
-      let d = (h2[i] * len + T * w.v * (.7 + h1[i] * .6)) % len, m = 1; while (L[m] < d) m++;
-      const f = (d - L[m - 1]) / (L[m] - L[m - 1]), a = P[m - 1], b = P[m], nx = -(b[1] - a[1]), ny = b[0] - a[0], nl = Math.hypot(nx, ny) || 1, o = h3[i] * w.jit;
-      const [wx, wy] = artPoint(art, a[0] + (b[0] - a[0]) * f + nx / nl * o, a[1] + (b[1] - a[1]) * f + ny / nl * o * .6), z = W / cam.w;
-      out[0] = (wx - cam.x) * z + W / 2; out[1] = (wy - cam.y) * z + H / 2; out[2] = Math.max(1.6, w.size * ART[art].k * z * (.7 + h2[i] * .6));
-      const e = Math.min(1, d / (len * .08), (len - d) / (len * .08)), tw = .72 + .28 * Math.sin(T * (2 + h1[i] * 3) + i);
-      out[3] = 1; out[4] = .78 + h2[i] * .12; out[5] = .45 + h1[i] * .25; out[6] = .85 * e * tw * (weights[art] || 0); return;
+  // ทำเส้นหักให้โค้ง แล้วเก็บจุดห่างเท่า ๆ กัน
+  function smooth(p, step = 7) {
+    const o = []; for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], d = p[i + 2] || c, n = Math.max(2, Math.ceil(Math.hypot(c[0] - b[0], c[1] - b[1]) / step)); for (let k = 0; k < n; k++) { const t = k / n, t2 = t * t, t3 = t2 * t, f = j => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t2 + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t3); o.push([f(0), f(1)]); } } o.push(p[p.length - 1]);
+    const L = [0]; for (let i = 1; i < o.length; i++) L.push(L[i - 1] + Math.hypot(o[i][0] - o[i - 1][0], o[i][1] - o[i - 1][1])); return { p: o, L, len: L[L.length - 1] };
+  }
+  for (const k in ROAD) ROAD[k].lines = ROAD[k].paths.map(p => smooth(p));
+  const NEON = ['133,236,240', '120,190,255', '178,150,255'], GREEN = '96,255,178';
+  let neon, nx, plat, gx, flow = null, flowAt = 0, flowA = 0;
+  function at(l, d) { if (d <= 0) return l.p[0]; if (d >= l.len) return l.p[l.p.length - 1]; let a = 0, b = l.L.length - 1; while (b - a > 1) { const m = a + b >> 1; l.L[m] <= d ? a = m : b = m; } const f = (d - l.L[a]) / (l.L[b] - l.L[a] || 1); return [l.p[a][0] + (l.p[b][0] - l.p[a][0]) * f, l.p[a][1] + (l.p[b][1] - l.p[a][1]) * f]; }
+  // หัวสว่าง หางค่อย ๆ จาง (ไล่สีตามแนวจากหัวไปหาง)
+  function comet(l, d, tail, w, rgb, alpha, map) {
+    const d1 = Math.min(d, l.len), d0 = Math.max(0, d - tail); if (d1 - d0 < 2) return; const n = Math.max(2, Math.ceil((d1 - d0) / 10)), p = []; for (let i = 0; i <= n; i++) p.push(map(at(l, d1 - (d1 - d0) * i / n)));
+    const a = p[0], b = p[n], k = 1 - (d - d1) / tail, g = (m, c0) => { const q = nx.createLinearGradient(a[0], a[1], b[0] + .01, b[1]); q.addColorStop(0, `rgba(${c0},${(m * k).toFixed(3)})`); q.addColorStop(.22, `rgba(${rgb},${(m * k * .72).toFixed(3)})`); q.addColorStop(1, `rgba(${rgb},0)`); return q; };
+    nx.beginPath(); nx.moveTo(a[0], a[1]); for (let i = 1; i <= n; i++) nx.lineTo(p[i][0], p[i][1]); nx.lineJoin = 'round';
+    for (const [m, s] of [[5.4, .10], [2.8, .20]]) { nx.lineWidth = w * m; nx.strokeStyle = g(alpha * s, rgb); nx.stroke(); } nx.lineWidth = Math.max(1.3, w * .8); nx.strokeStyle = g(alpha, '242,255,255'); nx.stroke();
+  }
+  function trails(T) {
+    const s = neon.width / W; nx.setTransform(s, 0, 0, s, 0, 0); nx.clearRect(0, 0, W, H); nx.globalCompositeOperation = 'lighter'; nx.lineCap = 'round'; const z = W / cam.w;
+    for (const art in ROAD) {
+      const wt = (weights[art] || 0) * lamp; if (wt < .03) continue; const R = ROAD[art], A = ART[art], k = A.k * z, map = p => [((A.cx + (p[0] - NW / 2) * A.k) - cam.x) * z + W / 2, ((A.cy + (p[1] - NH / 2) * A.k) - cam.y) * z + H / 2];
+      R.lines.forEach((l, j) => { const n = Math.max(1, Math.round(l.len / R.gap)), span = l.len + R.tail; for (let i = 0; i < n; i++) { const d = (T * R.v * (.85 + (j * 37 % 10) / 30) + (i + (j * .37) % 1) * span / n) % span; comet(l, d, R.tail, Math.max(1.4, R.w * k), R.green ? GREEN : NEON[(i + j) % 3 === 2 ? 2 : j % 2], wt * .95, map); } });
     }
-    if (i >= N - GLINT) { out[0] = h1[i] * W; out[1] = h2[i] * H; out[2] = 1.4 + h3[i] * .5; const s = Math.sin(T * (.5 + h1[i]) + i * 1.7); out[3] = .72; out[4] = .9; out[5] = 1; out[6] = Math.max(0, s - .55) * .42; return; }
-    out[0] = px[i] || h1[i] * W; out[1] = py[i] || h2[i] * H; out[2] = 1.4; out[3] = 1; out[4] = .8; out[5] = .5; out[6] = 0;
+    flowA += ((flow ? 1 : 0) - flowA) * (still ? 1 : .06);
+    if (flow && flowA > .02 && (still || T * 1000 > flowAt)) flow.lines.forEach((l, j) => { const span = l.len + flow.tail; for (let i = 0; i < (flow.n || 1); i++) comet(l, (T * flow.v + (i + j * .41) * span / (flow.n || 1)) % span, flow.tail, flow.w, flow.rgb || NEON[0], flowA * (flow.a || 1), p => p); });
   }
-  // form = { n, at(i, out) } ตำแหน่งบนเวที
-  function setForm(f, instant, dur = 1700) {
-    if (f === form) return; form = f;
-    if (instant) { change = null; return; }
-    sx.set(px); sy.set(py); sz.set(ps); sc.set(pc); change = { t0: performance.now(), dur };
+  // วงแหวนแสงใต้เกาะ ให้เมืองเหมือนลอยอยู่บนแท่นฉายภาพ ส่วนหน้ากราฟเป็นลายวงจรจาง ๆ
+  const PCB = [[[1600, 210], [1480, 210], [1420, 150], [1290, 150]], [[1600, 250], [1500, 250], [1380, 130], [1210, 130]], [[1600, 320], [1556, 320], [1540, 304], [1540, 236]], [[1600, 640], [1560, 640], [1544, 656], [1544, 790]], [[0, 700], [34, 700], [56, 722], [56, 830], [96, 870], [420, 870]], [[0, 760], [22, 760], [38, 776], [38, 842], [84, 888], [760, 888]], [[1600, 720], [1572, 720], [1564, 728], [1564, 852], [1528, 888], [1010, 888]]].map(p => { const L = [0]; for (let i = 1; i < p.length; i++) L.push(L[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); return { p, L, len: L[L.length - 1] }; });
+  function platform(T) {
+    const s = plat.width / W; gx.setTransform(s, 0, 0, s, 0, 0); gx.clearRect(0, 0, W, H); const z = W / cam.w; let shown = 0;
+    for (const k in ART) {
+      const v = weights[k] || 0; shown += v; if (v < .03 || k === 'plan') continue; const A = ART[k], x = (A.cx - cam.x) * z + W / 2, y = (A.cy + A.w * .022 - cam.y) * z + H / 2, w = A.w * z, rgb = DAY[k] ? '255,255,255' : '133,206,209', c = DAY[k] ? 1.5 : 1;
+      [[.515, .50, 1.6, [w * .16, w * .03], 9], [.553, .34, 1, [w * .012, w * .016], -5], [.60, .26, 1.4, [w * .42, w * .10], -7], [.66, .12, 1, [], 0]].forEach(([r, a, lw, dash, sp]) => { gx.beginPath(); gx.ellipse(x, y, w * r, w * r * .60, 0, 0, Math.PI * 2); gx.setLineDash(dash); gx.lineDashOffset = T * sp; gx.lineWidth = lw; gx.strokeStyle = `rgba(${rgb},${(a * v * c).toFixed(3)})`; gx.stroke(); });
+    }
+    const chip = Math.max(0, 1 - shown * 1.4) * lamp; gx.setLineDash([]);
+    if (chip > .02) PCB.forEach((l, j) => { gx.beginPath(); l.p.forEach((p, i) => i ? gx.lineTo(...p) : gx.moveTo(...p)); gx.lineWidth = 1.2; gx.strokeStyle = `rgba(133,206,209,${(.22 * chip).toFixed(3)})`; gx.stroke(); const e = l.p[l.p.length - 1]; gx.beginPath(); gx.arc(e[0], e[1], 4, 0, 7); gx.stroke(); const d = (T * 110 + j * 260) % (l.len + 900); if (d < l.len + 120) comet2(l, d, chip); });
   }
-  let gl, prog, vbo, loc, ctx2;
+  function comet2(l, d, a) { for (let i = 0; i < 8; i++) { const p = at(l, d - i * 14), r = at(l, d - i * 14 - 14); if (d - i * 14 <= 0 || d - i * 14 > l.len) continue; gx.beginPath(); gx.moveTo(p[0], p[1]); gx.lineTo(r[0], r[1]); gx.lineWidth = 2; gx.strokeStyle = `rgba(160,240,244,${((1 - i / 8) * .7 * a).toFixed(3)})`; gx.stroke(); } }
+
+  // ---------- จุดแสงนีออน ใช้หน้าเดียวคือยอดงานทั้งปี
+  const N = 2728, px = new Float32Array(N), py = new Float32Array(N), pa = new Float32Array(N), sx = new Float32Array(N), sy = new Float32Array(N), sa = new Float32Array(N), buf = new Float32Array(N * 7);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, h1 = new Float32Array(N), h2 = new Float32Array(N); for (let i = 0; i < N; i++) { h1[i] = rnd(); h2[i] = rnd(); }
+  let form = null, shape = null, change = null, lamp = 1, lampTo = 1, gl, prog, vbo, loc, ctx2, drawn = 0; const out = new Float32Array(7);
+  function setForm(f, instant, dur = 1500) {
+    if (f === form) return; const first = f && !form; form = f; if (f) shape = f; if (instant) { change = null; drawn = -1; return; }
+    if (first && !change) for (let i = 0; i < N; i++) { px[i] = h2[i] * W; py[i] = H + 20 + h1[i] * 120; pa[i] = 0; } sx.set(px); sy.set(py); sa.set(pa); change = { t0: performance.now(), dur };
+  }
+  function setFlow(f, delay) { flow = f; flowA = still ? 1 : 0; flowAt = performance.now() + (delay || 0); }
   function initGL() {
-    gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
-    if (!gl) { ctx2 = canvas.getContext('2d'); return; }
-    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
-    prog = gl.createProgram();
-    gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec3 p;attribute vec4 c;uniform mediump float s;uniform mediump float g;varying mediump vec4 v;varying mediump float k;void main(){gl_Position=vec4(p.x/800.-1.,1.-p.y/450.,0.,1.);k=p.z*s;gl_PointSize=max(k*mix(1.,3.4,g),1.5);v=c;}'));
-    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying mediump vec4 v;varying mediump float k;uniform mediump float g;void main(){float d=length(gl_PointCoord-.5)*2.;float core=1.-smoothstep(.78,1.,d);float r=d*3.4;float soft=(1.-smoothstep(.7,1.15,r))+.34*pow(max(0.,1.-d),2.2);float a=mix(core,min(1.,soft),g)*v.a;gl_FragColor=vec4(v.rgb*a,a*mix(1.,.55,g));}'));
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { const c = canvas.cloneNode(); canvas.replaceWith(c); canvas = c; gl = null; ctx2 = canvas.getContext('2d'); return; }
+    gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true }); if (!gl) { ctx2 = canvas.getContext('2d'); return; }
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }; prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec3 p;attribute vec4 c;uniform mediump float s;varying mediump vec4 v;void main(){gl_Position=vec4(p.x/800.-1.,1.-p.y/450.,0.,1.);gl_PointSize=p.z*s*3.2;v=c;}'));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying mediump vec4 v;void main(){float d=length(gl_PointCoord-.5)*2.;float r=d*3.2;float core=1.-smoothstep(.62,1.02,r);float halo=pow(max(0.,1.-d),2.4)*.5;vec3 c=mix(v.rgb,vec3(1.),.38*(1.-smoothstep(0.,.75,r)));gl_FragColor=vec4((c*core+v.rgb*halo)*v.a,(core+halo*.25)*v.a);}'));
+    gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { const c = canvas.cloneNode(); canvas.replaceWith(c); canvas = c; gl = null; ctx2 = canvas.getContext('2d'); return; }
     gl.useProgram(prog); vbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferData(gl.ARRAY_BUFFER, buf.byteLength, gl.DYNAMIC_DRAW);
     const p = gl.getAttribLocation(prog, 'p'), c = gl.getAttribLocation(prog, 'c'); gl.enableVertexAttribArray(p); gl.enableVertexAttribArray(c); gl.vertexAttribPointer(p, 3, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(c, 4, gl.FLOAT, false, 28, 12);
-    loc = { s: gl.getUniformLocation(prog, 's'), g: gl.getUniformLocation(prog, 'g') }; gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    loc = gl.getUniformLocation(prog, 's'); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   }
-  function resize() { const s = scaleOf() * Math.min(2, window.devicePixelRatio || 1), w = Math.max(2, Math.round(W * s)), h = Math.max(2, Math.round(H * s)); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } }
-  let glow = 1, n = 0;
-  function lights(now) {
-    const T = still ? 12 : now / 1000, ch = change; let done = true;
-    lamp += (lampTo - lamp) * (still ? 1 : .05); glow += ((form ? form.glow || 0 : 1) - glow) * (still ? 1 : .07); n = 0;
-    for (let i = 0; i < N; i++) {
-      let quiet = false;
-      if (form && i < form.n) form.at(i, out, T); else if (form) { out[0] = px[i]; out[1] = py[i]; out[2] = ps[i]; out[3] = pc[i * 4]; out[4] = pc[i * 4 + 1]; out[5] = pc[i * 4 + 2]; out[6] = 0; quiet = true; } else walk(i, T);
-      let e = 1;
+  function resize() { const s = scaleOf() * Math.min(2, window.devicePixelRatio || 1), w = Math.max(2, Math.round(W * s)), h = Math.max(2, Math.round(H * s)); for (const c of [canvas, neon, plat]) if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } drawn = -1; }
+  function dots(now, T) {
+    if (!form && !change && !drawn) return; let n = 0, done = true; const ch = change;
+    if (shape && (form || ch)) for (let i = 0; i < N; i++) {
+      shape.at(i, out, T); let a = form ? out[6] : 0, x = out[0], y = out[1];
       if (ch) {
-        const t = (now - ch.t0 - h1[i] * 700) / ch.dur; if (t < 1) done = false;
-        e = t <= 0 ? 0 : t >= 1 ? 1 : ease(t);
-        if (e < 1) {
-          const a0 = sc[i * 4 + 3], from0 = a0 < .02;    // จุดที่มองไม่เห็นให้ค่อยสว่างจากบริเวณปลายทาง
-          const x0 = from0 ? out[0] + (h2[i] - .5) * 260 : sx[i], y0 = from0 ? out[1] + 180 + h3[i] * 120 : sy[i], bend = Math.sin(Math.PI * e) * h3[i] * 90;
-          out[0] = x0 + (out[0] - x0) * e + bend * .6; out[1] = y0 + (out[1] - y0) * e - Math.abs(bend);
-          out[2] = (from0 ? 1 : sz[i]) + (out[2] - (from0 ? 1 : sz[i])) * e;
-          for (let k = 0; k < 4; k++) out[3 + k] = (k < 3 && from0 ? AMBER[k] : sc[i * 4 + k]) + (out[3 + k] - (k < 3 && from0 ? AMBER[k] : sc[i * 4 + k])) * e;
-        }
+        const t = (now - ch.t0 - (form ? (out[0] / W * 800 + h1[i] * 260) : h1[i] * 240)) / (form ? ch.dur : 420); if (t < 1) done = false; const e = t <= 0 ? 0 : t >= 1 ? 1 : form ? 1 - Math.pow(1 - t, 3) : t;
+        if (form) { const b = Math.sin(Math.PI * e) * (h2[i] - .5) * 220; x = sx[i] + (x - sx[i]) * e + b; y = sy[i] + (y - sy[i]) * e; a = sa[i] + (a - sa[i]) * Math.min(1, e * 2.2); } else { x = sx[i]; y = sy[i] - e * 30 * h1[i]; a = sa[i] * (1 - e); }
       }
-      px[i] = out[0]; py[i] = out[1]; ps[i] = out[2]; pc[i * 4] = out[3]; pc[i * 4 + 1] = out[4]; pc[i * 4 + 2] = out[5]; pc[i * 4 + 3] = out[6];
-      const a = out[6] * lamp; if (a < .01 || quiet && a < .02) continue;
-      const b = n++ * 7; buf[b] = out[0]; buf[b + 1] = out[1]; buf[b + 2] = out[2]; buf[b + 3] = out[3]; buf[b + 4] = out[4]; buf[b + 5] = out[5]; buf[b + 6] = a;
+      px[i] = x; py[i] = y; pa[i] = a; if (a < .01) continue; const b = n++ * 7; buf[b] = x; buf[b + 1] = y; buf[b + 2] = out[2]; buf[b + 3] = out[3]; buf[b + 4] = out[4]; buf[b + 5] = out[5]; buf[b + 6] = a;
     }
-    if (ch && done) change = null;
-    const s = canvas.width / W;
-    if (gl) { gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(loc.s, s); gl.uniform1f(loc.g, glow); gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf.subarray(0, n * 7)); gl.drawArrays(gl.POINTS, 0, n); }
+    if (ch && done) change = null; drawn = n; const s = canvas.width / W;
+    if (gl) { gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(loc, s); gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf.subarray(0, n * 7)); gl.drawArrays(gl.POINTS, 0, n); }
     else if (ctx2) { ctx2.setTransform(s, 0, 0, s, 0, 0); ctx2.clearRect(0, 0, W, H); for (let i = 0; i < n; i++) { const b = i * 7, r = buf[b + 2] / 2; ctx2.fillStyle = `rgba(${buf[b + 3] * 255 | 0},${buf[b + 4] * 255 | 0},${buf[b + 5] * 255 | 0},${buf[b + 6].toFixed(2)})`; ctx2.fillRect(buf[b] - r, buf[b + 1] - r, r * 2, r * 2); } }
   }
 
+  const draw = now => { const T = still ? 12.4 : now / 1000; lamp += (lampTo - lamp) * (still ? 1 : .05); platform(T); trails(T); dots(now, T); };
   function frame(now) {
     if (flight) { const t = Math.min(1, (now - flight.t0) / flight.dur), e = ease(t); Object.assign(cam, flight.p.at(e)); weights = weightsAt(flight, t); place(); if (t >= 1) { weights = { [flight.to.art]: flight.to.dim }; flight = null; place(); } }
-    lights(now); if (!still) requestAnimationFrame(frame);
+    draw(now); if (!still) requestAnimationFrame(frame);
   }
   function init(o) {
-    world = o.world; canvas = o.canvas; scaleOf = o.scale; still = !!o.still;
+    world = o.world; canvas = o.canvas; neon = o.neon; nx = neon.getContext('2d'); plat = o.plat; gx = plat.getContext('2d'); scaleOf = o.scale; still = !!o.still;
     for (const k in ART) { const im = new Image(); im.src = `assets/city/${ART[k].file}.webp`; im.alt = ''; im.decoding = 'async'; im.className = 'art'; im.style.visibility = 'hidden'; (DAY[k] ? o.day : world).appendChild(im); el[k] = im; }
     initGL(); resize(); place(); if (!still) requestAnimationFrame(frame);
   }
-  const paint = () => { resize(); place(); lights(performance.now()); lights(performance.now()); };
-  return { init, fly, setForm, resize, paint, pointOnStage, lamp: v => { lampTo = v; if (still) lamp = v; }, N, get still() { return still; }, first: () => el.city.decode ? el.city.decode().catch(() => 0) : Promise.resolve(), ready: () => Promise.all(Object.values(el).map(i => i.decode ? i.decode().catch(() => 0) : 0)) };
+  const paint = () => { resize(); place(); draw(performance.now()); };
+  return { init, fly, setForm, setFlow, smooth, resize, paint, pointOnStage, lamp: v => { lampTo = v; if (still) lamp = v; }, N, get still() { return still; }, first: () => el.city.decode ? el.city.decode().catch(() => 0) : Promise.resolve(), ready: () => Promise.all(Object.values(el).map(i => i.decode ? i.decode().catch(() => 0) : 0)) };
 })();

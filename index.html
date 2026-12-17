@@ -11,9 +11,12 @@
 </head>
 <body>
 <div id="stage">
+  <div id="sky" aria-hidden="true"></div>
+  <canvas id="plat" aria-hidden="true"></canvas>
   <div id="world" aria-hidden="true"></div>
   <div id="day" aria-hidden="true"></div>
   <div id="veil" aria-hidden="true"><i class="left"></i><i class="right"></i><i class="top"></i><i class="dleft"></i><i class="dtop"></i></div>
+  <canvas id="neon" aria-hidden="true"></canvas>
   <canvas id="lights" aria-hidden="true"></canvas>
 
   <main id="slides">
@@ -59,7 +62,7 @@
     <div class="pin r" data-p="668,620" data-l="1178,420"><div></div></div>
   </section>
 
-  <section class="slide" data-title="หนึ่งวันของรอบอบรม" data-ch="0" data-art="centre" data-x="800" data-y="912" data-w="940" data-dim=".82" data-form="day">
+  <section class="slide" data-title="หนึ่งวันของรอบอบรม" data-ch="0" data-art="centre" data-x="800" data-y="912" data-w="940" data-dim=".9" data-flow="day">
     <h2 class="at" style="left:90px;top:104px">หนึ่งวันของรอบอบรม</h2>
     <svg id="arc" data-chart="arc" data-u=".1,.5,.735,.925"></svg>
     <div class="at hour" data-in="wipe" data-d="1" style="left:236px;top:606px;width:290px"><time>เช้า</time><h3>เช็กชื่อหน้าห้อง</h3><p>แล้วติ๊กว่าเปิดวิดีโอ<br>วันแรกครบ 3 เรื่อง</p></div>
@@ -79,19 +82,22 @@
     <div class="pin b" data-p="700,810" data-l="1050,802" style="--mw:560px"><div><h3>บัตรวิทยากรหมดอายุ ระบบพักบัญชีไว้ก่อน</h3><p>ต่ออายุแล้วกลับมาใช้ได้ตามเดิม</p></div></div>
   </section>
 
-  <section class="slide" data-title="ม่อน ทีมพัฒนาระบบ ELMER" data-ch="0" data-art="studio" data-x="1020" data-y="530" data-w="1010">
+  <section class="slide" data-title="ม่อน ทีมพัฒนาระบบ ELMER" data-ch="0" data-art="studio" data-x="1222" data-y="500" data-w="740">
     <h2 class="at" style="left:90px;top:104px;width:560px">ม่อนเข้ามาช่วยดูแลระบบ ELMER</h2>
     <p class="at cap" data-in="rise" style="left:92px;top:262px">ส่งงานชิ้นแรก 12 พ.ย.</p>
+    <svg class="at halo" data-in="pop" data-d=".5" viewBox="0 0 520 520" aria-hidden="true" style="left:416px;top:272px;width:520px;height:520px"><circle class="disc" cx="260" cy="260" r="222"/><circle class="soft" cx="260" cy="260" r="222"/><circle class="line" cx="260" cy="260" r="222"/><circle class="dash" cx="260" cy="260" r="248"/></svg>
+    <img class="at portrait" data-in="rise" data-d=".7" src="assets/team/mon.webp" alt="ม่อน ทีมพัฒนาระบบ ELMER">
     <div class="at num" data-roll data-d=".9" style="left:86px;top:336px;font-size:150px">224</div>
     <p class="at lead" data-in="wipe" data-d="1.4" style="left:92px;top:520px;width:330px;color:var(--ink)">งานที่ม่อนเขียนในรอบนี้</p>
     <p class="at cap" data-in="rise" data-d="1.6" style="left:92px;top:584px;width:330px">ERP-Elmer 186 งาน<br>เว็บ elmer-int.com 30 งาน<br>ระบบอื่นของ ELMER 8 งาน</p>
-    <div class="pin b" data-p="392,652" data-l="770,786" style="--mw:300px"><div><h3>ม่อนเขียนและทดสอบ</h3></div></div>
-    <div class="pin t" data-p="772,392" data-l="1023,300" style="--mw:420px"><div><h3>ผู้ดูแลทีมตรวจและอนุมัติ</h3></div></div>
-    <div class="pin b" data-p="1205,706" data-l="1310,786"><div><h3>ขึ้นระบบจริง</h3></div></div>
+    <div class="pin b" data-p="392,652" data-l="1084,716" style="--mw:300px"><div><h3>ม่อนเขียนและทดสอบ</h3></div></div>
+    <div class="pin t" data-p="772,392" data-l="1224,290" style="--mw:420px"><div><h3>ผู้ดูแลทีมตรวจและอนุมัติ</h3></div></div>
+    <div class="pin b" data-p="1205,706" data-l="1432,716"><div><h3>ขึ้นระบบจริง</h3></div></div>
   </section>
 
   <section class="slide" data-title="ผลงานของม่อนใน ELMER" data-ch="0" data-art="water" data-x="800" data-y="535" data-w="1020">
-    <h2 class="at" style="left:90px;top:104px">ม่อนทำอะไรให้ ELMER บ้าง</h2>
+    <h2 class="at" style="left:176px;top:104px">ม่อนทำอะไรให้ ELMER บ้าง</h2>
+    <span class="at face" data-in="pop" data-d=".3" style="left:90px;top:102px"><img src="assets/team/mon.webp" alt=""></span>
     <div class="pin l" data-p="250,320" data-l="322,320" style="--mw:250px"><div><h3>จอทีวีเตือนงาน</h3><p>งานใกล้เกินกำหนด<br>กะพริบเป็นสีแดง</p></div></div>
     <div class="pin l" data-p="215,545" data-l="300,520" style="--mw:250px"><div><h3>ส่งตัวอย่างน้ำ<br>ให้แล็บ</h3><p>แล็บเซ็นรับบนมือถือ</p></div></div>
     <div class="pin l" data-p="205,735" data-l="322,724" style="--mw:250px"><div><h3>บทความ 5 เรื่อง</h3><p>บนเว็บ elmer-int.com</p></div></div>
@@ -129,15 +135,11 @@
     <div class="pin r" data-p="1245,690" data-l="1270,650" style="--mw:270px"><div><h3>Online Inspector</h3><p>หน้าสรุปแสดงผลตรวจครบ<br>นำเข้ารายชื่อช่างจาก Excel ได้</p></div></div>
   </section>
 
-  <section class="slide" data-title="782 งานใน 5 สัปดาห์" data-ch="0" data-art="city" data-x="800" data-y="520" data-w="1500" data-dim="0" data-form="weeks">
+  <section class="slide" data-title="782 งานใน 5 สัปดาห์" data-ch="0" data-art="city" data-x="800" data-y="520" data-w="1500" data-dim="0">
     <h2 class="at" style="left:90px;top:104px">782 งานใน 5 สัปดาห์</h2>
-    <p class="at key" data-in="rise" data-d=".9" style="left:92px;top:188px"><span><i style="background:var(--oth)"></i>งานของม่อน 224</span><span><i style="background:var(--hot)"></i>งานอื่น 558</span></p>
-    <div class="at" data-in="rise" data-d="1.00" style="left:116px;top:572px;width:260px;text-align:center"><div class="num" data-roll style="font-size:56px">40</div><p class="cap" style="font-size:19px;color:var(--hot)">14 ถึง 20 พ.ย.</p><p class="cap" style="font-size:19px;margin-top:12px">เอกสารภาษาอังกฤษ<br>เลข CP แยกตามศูนย์</p></div>
-    <div class="at" data-in="rise" data-d="1.18" style="left:393px;top:572px;width:260px;text-align:center"><div class="num" data-roll style="font-size:56px">139</div><p class="cap" style="font-size:19px;color:var(--hot)">21 ถึง 27 พ.ย.</p><p class="cap" style="font-size:19px;margin-top:12px">NET-ID Photo<br>แนบประวัติอบรมใน Flow</p></div>
-    <div class="at" data-in="rise" data-d="1.36" style="left:670px;top:572px;width:260px;text-align:center"><div class="num" data-roll style="font-size:56px">167</div><p class="cap" style="font-size:19px;color:var(--hot)">28 พ.ย. ถึง 4 ธ.ค.</p><p class="cap" style="font-size:19px;margin-top:12px">งานซ่อมของ ELMER<br>เว็บ elmer-int.com</p></div>
-    <div class="at" data-in="rise" data-d="1.54" style="left:947px;top:572px;width:260px;text-align:center"><div class="num" data-roll style="font-size:56px">194</div><p class="cap" style="font-size:19px;color:var(--hot)">5 ถึง 11 ธ.ค.</p><p class="cap" style="font-size:19px;margin-top:12px">รายงาน FTOC<br>ย้ายบัญชีพนักงาน</p></div>
-    <div class="at" data-in="rise" data-d="1.72" style="left:1224px;top:572px;width:260px;text-align:center"><div class="num" data-roll style="font-size:56px">242</div><p class="cap" style="font-size:19px;color:var(--hot)">12 ถึง 17 ธ.ค.</p><p class="cap" style="font-size:19px;margin-top:12px">NET IT Hub<br>ลงทะเบียนหน้าห้อง</p></div>
-    <p class="at note" data-in="rise" data-d="2" style="left:92px;top:812px">แสง 1 จุด คือการส่งงานขึ้นระบบ 1 ครั้ง นับจากทุกโปรเจกต์ รอบก่อนมี 427 งานใน 29 วัน</p>
+    <p class="at key" data-in="rise" data-d=".9" style="left:92px;top:188px"><span><i style="background:var(--oth)"></i>งานของม่อน 224</span><span><i style="background:#5fb6d8"></i>งานอื่น 558</span></p>
+    <div data-chart="beams"></div>
+    <p class="at note" data-in="rise" data-d="2" style="left:92px;top:820px">1 งานคือการส่งงานขึ้นระบบ 1 ครั้ง นับจากทุกโปรเจกต์ รอบก่อนมี 427 งานใน 29 วัน</p>
   </section>
 
   <section class="slide" data-title="เว็บเราบน Google" data-ch="1" data-art="search" data-x="1120" data-y="500" data-w="930">
@@ -152,7 +154,7 @@
 
   <section class="slide" data-title="อันดับของแต่ละหลักสูตร" data-ch="1" data-art="search" data-x="1500" data-y="900" data-w="2300" data-dim="0">
     <h2 class="at" style="left:90px;top:104px">47 จาก 55 หลักสูตรอยู่หน้าแรกของ Google</h2>
-    <p class="at cap" data-in="rise" style="left:92px;top:182px">1 วงคือ 1 หลักสูตร วงใหญ่คือคนคลิกมาก</p>
+    <p class="at cap" data-in="rise" style="left:92px;top:182px">1 เส้นคือ 1 หลักสูตร เส้นหนาคือคนคลิกมาก</p>
     <svg id="ranks" data-chart="ranks"></svg>
     <p class="at cap" data-in="rise" data-d="2.4" style="left:92px;top:826px;font-size:19px">รอบหน้าจะปรับหน้าอบรมดับเพลิงขั้นต้นก่อน</p>
     <button class="at more" data-in="rise" data-d="2.4" data-sheet="ranks" style="right:90px;top:826px">ดูเป็นตาราง</button>
@@ -160,20 +162,21 @@
 
   <section class="slide" data-title="งานพัฒนาตลอดปี 2569" data-ch="2" data-art="city" data-x="800" data-y="520" data-w="1500" data-dim="0" data-form="year">
     <h2 class="at" style="left:90px;top:104px">งานพัฒนาตลอดปี 2569</h2>
-    <p class="at cap" data-in="rise" data-d="2" style="left:0;width:1600px;top:690px;text-align:center;color:var(--ink);font-size:25px">แสง 1 จุด คือ 1 งาน</p>
+    <svg id="tube" data-chart="tube" aria-hidden="true"></svg>
+    <p class="at cap" data-in="rise" data-d="2" style="left:0;width:1600px;top:712px;text-align:center;color:var(--ink);font-size:25px">แสง 1 จุด คือ 1 งาน</p>
     <p class="at note" data-in="rise" data-d="2.3" style="left:92px;top:826px">1 งานคือการส่งงานขึ้นระบบ 1 ครั้ง นับตั้งแต่ ม.ค. ถึง 17 ธ.ค. จาก 20 โปรเจกต์</p>
   </section>
 
-  <section class="slide" data-title="งานอยู่ที่ระบบไหนบ้าง" data-ch="2" data-art="city" data-x="800" data-y="520" data-w="1500" data-dim="0" data-form="systems">
+  <section class="slide" data-title="งานอยู่ที่ระบบไหนบ้าง" data-ch="2" data-art="city" data-x="800" data-y="520" data-w="1500" data-dim="0">
     <h2 class="at" style="left:90px;top:104px">งานทั้งปีอยู่ที่ระบบไหนบ้าง</h2>
-    <p class="at key" data-in="rise" data-d="1" style="left:92px;top:188px"><span><i style="background:var(--hot)"></i>1 จุดคือ 1 งาน</span><span><i style="background:var(--oth)"></i>งานของม่อน 231 งาน ตั้งแต่ 12 พ.ย.</span></p>
-    <div data-chart="systems"></div>
+    <p class="at key" data-in="rise" data-d="1" style="left:92px;top:188px"><span>ช่องใหญ่คืองานมาก</span><span><i style="background:var(--oth)"></i>งานของม่อน ตั้งแต่ 12 พ.ย.</span></p>
+    <div data-chart="chip"></div>
   </section>
 
-  <section class="slide" data-title="ระบบที่เปิดใช้ในแต่ละเดือน" data-ch="2" data-art="city" data-x="800" data-y="520" data-w="1500" data-dim="0" data-form="towers">
+  <section class="slide" data-title="ระบบที่เปิดใช้ในแต่ละเดือน" data-ch="2" data-art="city" data-x="800" data-y="520" data-w="1500" data-dim="0" data-flow="months">
     <h2 class="at" style="left:90px;top:104px">ระบบที่เปิดใช้ในแต่ละเดือน</h2>
-    <p class="at cap" data-in="rise" style="left:92px;top:184px">1 หน้าต่างคืองานพัฒนา 1 งาน ทั้งปี 2,728 งาน</p>
-    <div data-chart="towers"></div>
+    <p class="at cap" data-in="rise" style="left:92px;top:184px">เส้นคือจำนวนงานพัฒนา ทั้งปี 2,728 งาน เดือน ธ.ค. นับถึงวันที่ 17</p>
+    <svg id="months" data-chart="months"></svg>
     <div class="at" data-in="rise" data-d="0.60" style="left:84px;width:130px;top:682px;text-align:center"><p class="cap">ม.ค.</p><p class="cap" style="font-size:15.5px;line-height:1.35;margin-top:6px;color:var(--ink)"><span class="it">NET Safety Hero</span></p></div>
     <div class="at" data-in="rise" data-d="0.67" style="left:202px;width:130px;top:682px;text-align:center"><p class="cap">ก.พ.</p><p class="cap" style="font-size:15.5px;line-height:1.35;margin-top:6px;color:var(--ink)"></p></div>
     <div class="at" data-in="rise" data-d="0.74" style="left:321px;width:130px;top:682px;text-align:center"><p class="cap">มี.ค.</p><p class="cap" style="font-size:15.5px;line-height:1.35;margin-top:6px;color:var(--ink)"></p></div>

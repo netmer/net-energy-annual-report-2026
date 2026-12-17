@@ -1,48 +1,40 @@
 // ============================================================
-// รูปทรงที่จุดแสงไปเรียงตัว (Forms) และกราฟที่วาดด้วย DOM/SVG (Charts)
-// จุดแสง 1 ดวง = งานพัฒนา 1 งาน สีเขียว = งานของม่อน
+// กราฟของเด็ค แต่ละหน้าใช้วิธีวาดต่างกัน: ลำแสง เส้นแสงตกลงมา ผังชิป เส้นกราฟเรืองแสง ตัวเลขนีออน
+// สีเขียว = งานของม่อน
 // ============================================================
 (function () {
-  const R = window.REPORT, N = City.N, TAU = Math.PI * 2, GOLD = 2.399963;
-  const C = { hot: [1, .773, .431], mon: [.24, .80, .61] }, HEX = ['#35b58a', '#4f9df0', '#f0744a'];
+  const R = window.REPORT, N = City.N, NS = 'http://www.w3.org/2000/svg', HEX = ['#2bbd84', '#3a86ff', '#e0679c'];
   let seed = 99; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const perm = new Uint16Array(N).map((_, i) => i); for (let i = N - 1; i > 0; i--) { const j = rnd() * (i + 1) | 0, t = perm[i]; perm[i] = perm[j]; perm[j] = t; }
-
-  function make(n, size, glow = 0, sway = .7) {
-    const F = { n, glow, x: new Float32Array(n), y: new Float32Array(n), c: new Array(n), a: new Float32Array(n).fill(1), size };
-    F.at = (i, o, T) => { const c = F.c[i]; o[0] = F.x[i] + Math.sin(T * 1.3 + i * 1.91) * sway; o[1] = F.y[i] + Math.cos(T * 1.1 + i * 2.37) * sway; o[2] = size; o[3] = c[0]; o[4] = c[1]; o[5] = c[2]; o[6] = F.a[i] * (.88 + .12 * Math.sin(T * 2 + i)); };
-    return F;
-  }
+  const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), AQUA = [.45, .95, .95], BLUE = [.30, .60, 1], VIO = [.68, .50, 1];
   const build = {
-    // ยอดทั้งปี เรียงเป็นตัวเลข
+    // ยอดทั้งปี: จุดแสงนีออน 2,728 จุด อยู่ในหลอดนีออนรูปตัวเลข (1 จุด = 1 งาน)
     year() {
       const c = document.createElement('canvas'); c.width = 1600; c.height = 900; const g = c.getContext('2d', { willReadFrequently: true });
-      g.font = "700 520px 'Bai Jamjuree'"; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = '#fff'; g.letterSpacing = '-4px'; g.fillText(N.toLocaleString('en-US'), 800, 600);
+      g.font = "700 500px 'Bai Jamjuree'"; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = '#fff'; g.letterSpacing = '6px'; g.fillText(N.toLocaleString('en-US'), 800, 590); g.globalCompositeOperation = 'destination-out'; g.lineWidth = 22; g.lineJoin = 'round'; g.strokeText(N.toLocaleString('en-US'), 800, 590);
       const d = g.getImageData(0, 0, 1600, 900).data, hit = (x, y) => d[((y | 0) * 1600 + (x | 0)) * 4 + 3] > 128;
       const grid = p => { const o = [], q = p * .866; for (let r = 0, y = 150; y < 760; y += q, r++) for (let x = 40 + (r % 2) * p / 2; x < 1560; x += p) if (hit(x, y)) o.push([x, y]); return o; };
       let lo = 4, hi = 18; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; grid(m).length >= N ? lo = m : hi = m; }
       const pts = grid(lo); while (pts.length > N) pts.splice(rnd() * pts.length | 0, 1);
-      const F = make(N, lo * .74, .12, .5); for (let i = 0; i < N; i++) { const p = pts[perm[i]]; F.x[i] = p[0]; F.y[i] = p[1]; const t = .86 + rnd() * .14; F.c[i] = [1, .78 * t, .36 + rnd() * .12]; } return F;
+      const col = pts.map(p => { const t = (p[0] - 120) / 1360; return t < .5 ? mix(AQUA, BLUE, t * 2) : mix(BLUE, VIO, t * 2 - 1); });
+      return { n: N, at: (i, o, T) => { const p = pts[i], k = col[i]; o[0] = p[0]; o[1] = p[1]; o[2] = lo * .56; o[3] = k[0]; o[4] = k[1]; o[5] = k[2]; o[6] = .80 + .20 * Math.sin(T * 1.6 - p[0] * .006 + p[1] * .002); } };
     },
-    // แยกตามระบบ: วงใหญ่คืองานมาก งานของม่อนอยู่กลางวง ELMER
-    systems() { const F = make(N, 6.8, .06, .5); let i = 0; R.systems.forEach((m, k) => { const p = S.at[k]; for (let j = 0; j < m.n; j++, i++) { const r = S.c * Math.sqrt(j + .5), a = j * GOLD; F.x[i] = p[0] + r * Math.cos(a); F.y[i] = p[1] + r * Math.sin(a); F.c[i] = j < (m.mon || 0) ? C.mon : C.hot; } }); return F; },
-    // งานพัฒนา 5 สัปดาห์ งานของม่อนอยู่กลางวง
-    weeks() { const tot = R.round.commits, F = make(tot, 9, .1, .8); let i = 0; R.round.weeks.forEach((n, k) => { for (let j = 0; j < n; j++, i++) { const r = W.c * Math.sqrt(j + .5), a = j * GOLD; F.x[i] = W.x(k) + r * Math.cos(a); F.y[i] = W.y + r * Math.sin(a); F.c[i] = j < R.round.mon[k] ? C.mon : C.hot; } }); return F; },
-    // ตึก 12 เดือน 1 หน้าต่าง = 1 งาน
-    towers() { const tot = R.year.commits, F = make(tot, 6.6, .06, 0); let i = 0; R.commits.forEach((m, k) => { for (let j = 0; j < m.n; j++, i++) { F.x[i] = T.left(k) + 9 + (j % T.per) * T.p; F.y[i] = T.base - 10 - (j / T.per | 0) * T.p; const t = rnd(); F.c[i] = [1, .70 + t * .14, .30 + t * .22]; F.a[i] = .7 + t * .3; } }); return F; },
-    // แสงวิ่งตามเส้นเวลาของวัน
-    day() { const n = 460, F = { n, glow: 1 }; const h = new Float32Array(n).map(rnd), s = new Float32Array(n).map(() => (rnd() + rnd() - 1) * 13); F.at = (i, o, T2) => { const u = (h[i] + T2 * .022) % 1, [x, y] = arcAt(u); o[0] = x + s[i] * .8; o[1] = y + s[i]; o[2] = 2.2 + (i % 5) * .5; o[3] = 1; o[4] = .8; o[5] = .52; o[6] = .95 * Math.min(1, u * 12, (1 - u) * 12) * (.7 + .3 * Math.sin(T2 * 3 + i)); }; return F; },
   };
-  const S = { c: 5.3, at: [[254, 500], [576, 500], [882, 322], [1077, 322], [1260, 322], [1432, 322], [882, 600], [1077, 600], [1260, 600], [1432, 600]] };
-  const W = { c: 7.4, y: 430, x: k => 246 + k * 277 };
-  const T = { base: 672, per: 10, p: 7.6, w: 88, step: 1420 / 12, left: k => 90 + k * 1420 / 12 + (1420 / 12 - 88) / 2 };
+  const cache = {}; window.Forms = { get: k => k ? (cache[k] ??= build[k]()) : null };
   const arcAt = u => { const a = Math.PI * (1.03 - 1.06 * u); return [800 + 640 * Math.cos(a), 812 - 560 * Math.sin(a)]; };
-  const cache = {}; window.Forms = { get: k => k ? (cache[k] ??= build[k]()) : null, S, W, T, arcAt };
+  const M = { base: 652, top: 300, x: k => 90 + (k + .5) * 1420 / 12, max: Math.max(...R.commits.map(m => m.n)) }; M.y = n => M.base - n / M.max * (M.base - M.top);
+  const monthPts = R.commits.map((m, k) => [M.x(k), M.y(m.n)]);
+  // เส้นโค้งที่ผ่านทุกจุดโดยไม่เหวี่ยงเกินค่าจริง
+  function curve(p) { const n = p.length, s = [], m = []; for (let i = 0; i < n - 1; i++) s.push((p[i + 1][1] - p[i][1]) / (p[i + 1][0] - p[i][0])); for (let i = 0; i < n; i++) m.push(i === 0 ? s[0] : i === n - 1 ? s[n - 2] : s[i - 1] * s[i] <= 0 ? 0 : 2 / (1 / s[i - 1] + 1 / s[i])); const o = []; for (let i = 0; i < n - 1; i++) { const h = p[i + 1][0] - p[i][0]; for (let k = 0; k < 24; k++) { const t = k / 24, a = t * t * t, b = t * t; o.push([p[i][0] + h * t, (2 * a - 3 * b + 1) * p[i][1] + (a - 2 * b + t) * h * m[i] + (3 * b - 2 * a) * p[i + 1][1] + (a - b) * h * m[i + 1]]); } } o.push(p[n - 1]); return o; }
+  const line = p => { const L = [0]; for (let i = 1; i < p.length; i++) L.push(L[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); return { p, L, len: L[L.length - 1] }; };
+  const flows = { day: () => ({ lines: [line(Array.from({ length: 121 }, (_, i) => arcAt(i / 120)))], tail: 330, v: 230, w: 4.5, n: 2 }), months: () => ({ lines: [line(curve(monthPts))], tail: 240, v: 300, w: 5 }) }, fc = {};
+  window.Flows = { get: k => k ? (fc[k] ??= flows[k]()) : null };
 
   const el = (p, tag, cls, html, css) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (css) e.style.cssText = css; p.appendChild(e); return e; };
-  const fmt = n => n.toLocaleString('en-US'), NS = 'http://www.w3.org/2000/svg';
+  const fmt = n => n.toLocaleString('en-US');
   const svg = (p, tag, a, txt) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; };
   const tipOf = (e, t, s) => { e.dataset.tip = t; e.dataset.tips = s; };
+  const grad = (s, id, stops, o = {}) => { const g = svg(s, 'linearGradient', { id, ...o }); stops.forEach(([f, c, a = 1]) => svg(g, 'stop', { offset: f, 'stop-color': c, 'stop-opacity': a })); return g; };
+  const path = p => p.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('');
 
   const Charts = {
     // คลิกจาก Google รายเดือน
@@ -50,28 +42,61 @@
       const d = R.seo.monthly, max = Math.max(...d.map(m => m.clicks)), H = f.clientHeight || 250;
       d.forEach((m, i) => { const h = m.clicks / max * (H - 34), hit = el(f, 'div', 'hit'), peak = m.clicks === max, part = m.days < 28; el(hit, 'div', 'bar' + (peak ? ' peak' : '') + (part ? ' part' : ''), '', `height:${h}px;--d:${1.2 + i * .07}s`); if (peak || i >= d.length - 2 || !i) { const v = el(hit, 'em', '', fmt(m.clicks), `bottom:${h + 6}px;--d:${1.8 + i * .07}s`); v.dataset.in = 'rise'; } el(hit, 'small', '', m.m + (part ? '<br>16 วัน' : '')); tipOf(hit, m.m + (part ? ' (16 วัน)' : ''), `${fmt(m.clicks)} คลิก จากการแสดงผล ${fmt(m.impr)} ครั้ง`); });
     },
-    // อันดับของหลักสูตร: ฟอง 1 ฟอง = 1 หลักสูตร ขนาดตามจำนวนคลิก วิ่งจากอันดับรอบก่อนมาอันดับรอบนี้
-    ranks(s) {
-      const L = 110, Rr = 1490, P0 = 2.7, mx = Math.log(34 / P0), X = p => L + Math.log(Math.max(P0, p) / P0) / mx * (Rr - L), top = 268, bot = 750, mid = (top + bot) / 2;
-      svg(s, 'rect', { class: 'zone', x: L - 20, y: top - 10, width: X(10) - L + 20, height: bot - top + 20, rx: 6 });
-      [3, 5, 10, 20, 30].forEach(p => { svg(s, 'line', { class: 'tick', x1: X(p), x2: X(p), y1: top - 10, y2: bot + 10 }); svg(s, 'text', { class: 'axis', x: X(p), y: bot + 38, 'text-anchor': 'middle' }, `อันดับ ${p}`); });
-      svg(s, 'text', { class: 'axis', x: L - 6, y: top + 18 }, 'หน้าแรก'); svg(s, 'text', { class: 'axis', x: X(10) + 14, y: top + 18 }, 'หน้า 2 เป็นต้นไป');
-      const list = R.seo.courses.filter(c => c.pos != null).sort((a, b) => b.clicks - a.clicks), r = c => Math.max(9, Math.sqrt(c.clicks) * 3.15), put = [];
-      const upC = list.find(c => c.name === 'forklift'), dnC = list.find(c => c.name === 'ดับเพลิงขั้นต้น');
-      // สองหลักสูตรที่ขยับมากที่สุดมีแถวของตัวเอง เว้นที่ให้เส้นทางกับชื่อ
-      const lane = [[upC, top + 66], [dnC, bot - 62]], block = lane.flatMap(([c, y]) => { const a = X(c.prevPos), b = X(c.pos), o = []; for (let x = Math.min(a, b); x <= Math.max(a, b) + (c === dnC ? 190 : 0); x += 14) o.push({ x, y, q: c === upC ? 30 : 24 }); return o; });
-      lane.forEach(([c, y]) => put.push({ x: X(c.pos), y, q: r(c), c }));
-      list.filter(c => c !== upC && c !== dnC).forEach(c => { const x = X(c.pos), q = r(c); let y = mid; for (let k = 0; k < 600; k++) { y = mid + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 2; if (y - q < top - 4 || y + q > bot + 4) continue; if (put.concat(block).every(p => Math.hypot(p.x - x, p.y - y) > p.q + q + 4)) break; } put.push({ x, y, q, c }); });
-      put.forEach((p, i) => { const c = p.c, mv = c === upC ? ' up' : c === dnC ? ' down' : '', x0 = X(c.prevPos ?? c.pos), d = (1 + (i % 12) * .05).toFixed(2); if (mv) svg(s, 'path', { class: 'trail', pathLength: 1, d: `M${x0} ${p.y}L${p.x} ${p.y}`, style: `--d:${d}s` }); const g = svg(s, 'g', { class: 'bub hit' + (c.pos > 10 ? ' out' : '') + mv, style: `--x0:${x0.toFixed(1)}px;--x1:${p.x.toFixed(1)}px;--y:${p.y.toFixed(1)}px;--d:${d}s` }); svg(g, 'circle', { r: p.q.toFixed(1) }); tipOf(g, c.name === 'forklift' ? 'รถยก (forklift)' : c.name, `อันดับ ${c.pos}${c.prevPos ? ` (รอบก่อน ${c.prevPos})` : ''} คลิก ${fmt(c.clicks)} ครั้ง`); });
-      const text = (x, y, t, sub, anchor, cls = '') => { const e = svg(s, 'text', { class: 'lab ' + cls, x, y, 'text-anchor': anchor, style: '--d:1.4s;pointer-events:none' }); svg(e, 'tspan', {}, t); if (sub) svg(e, 'tspan', { class: 's', x, dy: 22 }, sub); };
-      const inside = { 'ช่างไฟฟ้า ระดับ 1': ['ช่างไฟฟ้า', 1], 'สถานที่ใช้ LPG': ['LPG', 1], 'สถานที่เก็บรักษาน้ำมัน': ['เก็บน้ำมัน'], 'สถานีบริการน้ำมัน': ['ปั๊ม'], 'สถานที่ใช้ NG': ['NG'], 'G CP': ['G CP'] };
-      put.forEach(p => { const n = inside[p.c.name]; if (n) text(p.x, p.y + (n[1] ? -3 : 6), n[0], n[1] ? `${fmt(p.c.clicks)} คลิก` : '', 'middle', 'in'); });
-      const U = put[0], V = put[1]; text(X(upC.prevPos) + 14, U.y - 2, 'รถยก', `จาก ${upC.prevPos} ขึ้นมา ${upC.pos}`, 'start'); text(V.x + V.q + 14, V.y - 2, 'ดับเพลิงขั้นต้น', `จาก ${dnC.prevPos} ลงไป ${dnC.pos}`, 'start');
+    // 5 สัปดาห์: ลำแสงยาวตามจำนวนงาน ส่วนสีเขียวคืองานของม่อน
+    beams(f) {
+      const W = R.round, K = 2.62, X = 356, lab = [['14 ถึง 20 พ.ย.', 'เอกสารภาษาอังกฤษ', 'เลข CP แยกตามศูนย์'], ['21 ถึง 27 พ.ย.', 'NET-ID Photo', 'แนบประวัติอบรมใน Flow'], ['28 พ.ย. ถึง 4 ธ.ค.', 'งานซ่อมของ ELMER', 'เว็บ elmer-int.com'], ['5 ถึง 11 ธ.ค.', 'รายงาน FTOC', 'ย้ายบัญชีพนักงาน'], ['12 ถึง 17 ธ.ค.', 'NET IT Hub', 'ลงทะเบียนหน้าห้อง']];
+      W.weeks.forEach((n, k) => {
+        const y = 292 + k * 108, m = W.mon[k], d = .7 + k * .16, hit = el(f, 'div', 'at hit', '', `left:${X - 10}px;top:${y - 34}px;width:${n * K + 20}px;height:68px`); tipOf(hit, lab[k][0], `${n} งาน ของม่อน ${m} งาน`);
+        el(f, 'p', 'at cap', lab[k][0], `left:92px;top:${y - 17}px;--d:${d}s`).dataset.in = 'rise';
+        el(f, 'i', 'beam mon', '', `left:${X}px;top:${y - 10}px;width:${m * K}px;--d:${d + .1}s`); el(f, 'i', 'beam', '', `left:${X + m * K + 5}px;top:${y - 10}px;width:${(n - m) * K - 5}px;--d:${d + .34}s`);
+        if (m > 20) el(f, 'p', 'at note', `ม่อน ${m}`, `left:${X + 2}px;top:${y + 16}px;color:var(--ink2);--d:${d + .9}s`).dataset.in = 'rise';
+        const v = el(f, 'div', 'at num', String(n), `left:${X + n * K + 26}px;top:${y - 34}px;font-size:56px;--d:${d + .5}s`); v.dataset.roll = ''; v.dataset.in = 'rise';
+        el(f, 'p', 'at cap', lab[k].slice(1).join('<br>'), `left:1204px;top:${y - 29}px;width:310px;font-size:19px;margin:0;--d:${d + .7}s`).dataset.in = 'left';
+      });
     },
-    systems(f) { R.systems.forEach((m, k) => { const [x, y] = S.at[k], top = k < 2 ? 684 : y < 400 ? 420 : 684; const e = el(f, 'div', 'at', `<div class="num" style="font-size:${k < 2 ? 46 : 32}px">${fmt(m.n)}</div><p class="cap" style="font-size:${k < 2 ? 21 : 18}px">${m.name}</p>`, `left:${x - 150}px;width:300px;top:${top}px;text-align:center;--d:${(1 + k * .08).toFixed(2)}s`); e.dataset.in = 'rise'; }); },
-    towers(f) { R.commits.forEach((m, k) => { const x = T.left(k), h = m.n ? Math.ceil(m.n / T.per) * T.p + 12 : 6; el(f, 'div', 'tower', '', `left:${x}px;width:${T.w}px;top:${T.base - h}px;height:${h}px;--d:${(.4 + k * .06).toFixed(2)}s`); el(f, 'div', 'at num', m.n || '', `left:${x - 14}px;width:${T.w + 28}px;text-align:center;top:${T.base - h - 34}px;font-size:24px;--d:${(1.5 + k * .06).toFixed(2)}s`).dataset.in = 'rise'; }); },
-    ribbon(f) { const p = f.dataset.v.split(',').map(Number), t = p.reduce((a, b) => a + b); HEX.forEach((c, i) => el(f, 'i', '', '', `flex:${p[i] / t};background:${c};--d:${1 + i * .14}s`)); },
-    arc(s) { let d = ''; for (let i = 0; i <= 80; i++) { const [x, y] = arcAt(i / 80); d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } svg(s, 'path', { d, pathLength: 1 }); s.dataset.u.split(',').forEach((u, i) => { const [x, y] = arcAt(+u); svg(s, 'circle', { cx: x, cy: y, r: 9, style: `--d:${(.6 + i * .35).toFixed(2)}s` }); }); },
+    // อันดับบน Google: 1 เส้นคือ 1 หลักสูตร หยดลงมาหยุดตรงอันดับของตัวเอง
+    ranks(s) {
+      const top = 268, bot = 752, L = 214, Rr = 1494, mx = Math.log(34), Y = p => top + Math.log(Math.max(1, p)) / mx * (bot - top), list = R.seo.courses.filter(c => c.pos != null).sort((a, b) => a.pos - b.pos), step = (Rr - L) / list.length, X = i => L + (i + .5) * step, cut = Y(10);
+      grad(s, 'dropA', [[0, '#3a86ff', 0], [.55, '#3a86ff', .55], [1, '#85CED1']], { x1: 0, x2: 0, y1: 0, y2: 1 }); grad(s, 'dropB', [[0, '#8a6bff', 0], [.6, '#b06bd8', .5], [1, '#ff7fb0']], { x1: 0, x2: 0, y1: 0, y2: 1 });
+      svg(s, 'rect', { class: 'deep', x: L - 14, y: cut, width: Rr - L + 28, height: bot - cut + 8 });
+      [1, 3, 5, 10, 20, 30].forEach(p => { svg(s, 'line', { class: p === 10 ? 'cut' : 'tick', x1: L - 14, x2: Rr + 14, y1: Y(p), y2: Y(p) }); svg(s, 'text', { class: 'axis', x: L - 30, y: Y(p) + 6, 'text-anchor': 'end' }, `อันดับ ${p}`); });
+      svg(s, 'text', { class: 'axis', x: L, y: cut - 12 }, 'หน้าแรก'); svg(s, 'text', { class: 'axis', x: L, y: cut + 28 }, 'หน้า 2 เป็นต้นไป');
+      const at = {}; list.forEach((c, i) => {
+        const w = 3 + 14 * Math.sqrt(c.clicks / 565), x = X(i), y = Y(c.pos), off = c.pos > 10, g = svg(s, 'g', { class: 'drop hit', style: `--d:${(.6 + i * .022).toFixed(2)}s;--len:${(y - top).toFixed(0)}px` }); at[c.name] = { x, y, w };
+        svg(g, 'rect', { x: x - step / 2, y: top, width: step, height: y - top + 8, fill: 'transparent' }); const b = svg(g, 'g', { class: 'fall' }); svg(b, 'rect', { x: x - w / 2 - 4, y: top, width: w + 8, height: y - top, rx: w / 2 + 4, fill: `url(#drop${off ? 'B' : 'A'})`, opacity: .22 }); svg(b, 'rect', { x: x - w / 2, y: top, width: w, height: y - top, rx: w / 2, fill: `url(#drop${off ? 'B' : 'A'})` }); svg(b, 'rect', { x: x - w / 2, y: y - Math.min(16, 6 + w), width: w, height: Math.min(16, 6 + w), rx: w / 2, fill: off ? '#ffe3ee' : '#eaffff' });
+        tipOf(g, c.name === 'forklift' ? 'รถยก (forklift)' : c.name, `อันดับ ${c.pos}${c.prevPos ? ` (รอบก่อน ${c.prevPos})` : ''} คลิก ${fmt(c.clicks)} ครั้ง`);
+      });
+      const lab = (name, t, sub, x, y, anchor, from) => { const a = at[name]; const p = svg(s, 'path', { class: 'lead', pathLength: 1, d: `M${a.x} ${from ?? a.y + 8}L${a.x} ${y - 24}${x !== a.x && anchor !== 'middle' ? `L${x + (anchor === 'end' ? 8 : -8)} ${y - 10}` : ''}` }); const e = svg(s, 'text', { class: 'lab', x, y, 'text-anchor': anchor }); svg(e, 'tspan', {}, t); svg(e, 'tspan', { class: 's', x, dy: 23 }, sub); return p; };
+      const c = n => list.find(k => k.name === n), u = c('forklift'), d = c('ดับเพลิงขั้นต้น'), el1 = 'ช่างไฟฟ้า ระดับ 1', lp = 'สถานที่ใช้ LPG';
+      lab(el1, 'ช่างไฟฟ้า ระดับ 1', `${fmt(c(el1).clicks)} คลิก มากที่สุด`, at[el1].x, 664, 'middle'); lab(lp, 'สถานที่ใช้ LPG', `${fmt(c(lp).clicks)} คลิก`, at[lp].x, 664, 'middle');
+      // สองหลักสูตรที่ขยับมากที่สุด
+      const U = at.forklift, D = at['ดับเพลิงขั้นต้น']; svg(s, 'path', { class: 'move up', pathLength: 1, d: `M${U.x} ${Y(u.prevPos)}L${U.x} ${U.y + 14}` }); svg(s, 'path', { class: 'move up', pathLength: 1, d: `M${U.x - 7} ${U.y + 22}L${U.x} ${U.y + 12}L${U.x + 7} ${U.y + 22}` });
+      const t1 = svg(s, 'text', { class: 'lab', x: U.x - 18, y: Y(u.prevPos) - 14, 'text-anchor': 'end' }); svg(t1, 'tspan', {}, 'รถยก'); svg(t1, 'tspan', { class: 's', x: U.x - 18, dy: 23 }, `จาก ${u.prevPos} ขึ้นมา ${u.pos}`);
+      lab('ดับเพลิงขั้นต้น', 'ดับเพลิงขั้นต้น', `จาก ${d.prevPos} ลงไป ${d.pos}`, D.x, 784, 'middle');
+    },
+    // ยอดทั้งปีเป็นหลอดนีออน
+    tube(s) { grad(s, 'tubeG', [[0, '#85f0ef'], [.5, '#5aa6ff'], [1, '#b08bff']], { gradientUnits: 'userSpaceOnUse', x1: 120, x2: 1480, y1: 0, y2: 0 }); ['halo', 'glow', 'core'].forEach(c => svg(s, 'text', { class: c, x: 800, y: 590, 'text-anchor': 'middle', stroke: 'url(#tubeG)' }, fmt(N))); },
+    // งานแยกตามระบบ: ผังชิป พื้นที่ช่องเท่ากับสัดส่วนงาน
+    chip(f) {
+      const X0 = 90, Y0 = 240, TW = 1420, TH = 560, g = 12, u = TW * TH / R.year.commits, by = Object.fromEntries(R.systems.map(m => [m.name, m])), put = [];
+      const w1 = by.ERP.n * u / TH, w2 = by.ELMER.n * u / TH; put.push(['ERP', 0, 0, w1, TH], ['ELMER', w1, 0, w2, TH]); const x = w1 + w2, w = TW - x, r1 = ['NETMER-Flow', 'CP PASSPORT', 'NET-ID Photo'], s1 = r1.reduce((a, n) => a + by[n].n, 0), h1 = s1 * u / w; let cx = x; r1.forEach(n => { const a = by[n].n * u / h1; put.push([n, cx, 0, a, h1]); cx += a; });
+      const h2 = TH - h1; cx = x;['NET Safety Hero', 'NET IT Hub'].forEach(n => { const a = by[n].n * u / h2; put.push([n, cx, h1, a, h2]); cx += a; }); const a = by['ระบบอื่น'].n * u / h2; put.push(['ระบบอื่น', cx, h1, a, h2]); cx += a; const b = TW - cx, hd = by['Document Flow'].n * u / b; put.push(['Document Flow', cx, h1, b, hd], ['Online Inspector', cx, h1 + hd, b, h2 - hd]);
+      put.forEach(([n, l, t, ww, hh], i) => {
+        const m = by[n], big = i < 2, e = el(f, 'div', 'die hit' + (big ? ' big' : '') + (hh < 170 ? ' low' : ''), '', `left:${(X0 + l + g / 2).toFixed(1)}px;top:${(Y0 + t + g / 2).toFixed(1)}px;width:${(ww - g).toFixed(1)}px;height:${(hh - g).toFixed(1)}px;--d:${(.5 + i * .1).toFixed(2)}s`);
+        if (m.mon) { el(e, 'div', 'part', '', `height:${(m.mon / m.n * 100).toFixed(1)}%`); el(e, 'p', 'who', `ม่อน ${fmt(m.mon)}`, `bottom:22px`); }
+        el(e, 'div', 'pins'); const box = el(e, 'div', 'tx'); el(box, 'div', 'num', fmt(m.n)).dataset.roll = ''; el(box, 'p', 'cap', n); tipOf(e, n, `${fmt(m.n)} งาน${m.mon ? ` ของม่อน ${fmt(m.mon)} งาน` : ''}`);
+      });
+    },
+    // งานรายเดือน: เส้นกราฟเรืองแสง
+    months(s) {
+      const c = curve(monthPts), d = path(c); grad(s, 'mFill', [[0, '#85CED1', .38], [1, '#3a86ff', 0]], { x1: 0, x2: 0, y1: 0, y2: 1 }); grad(s, 'mLine', [[0, '#5aa6ff'], [.6, '#85CED1'], [1, '#d9ffff']], { gradientUnits: 'userSpaceOnUse', x1: M.x(0), x2: M.x(11), y1: 0, y2: 0 });
+      svg(s, 'line', { class: 'tick', x1: 90, x2: 1510, y1: M.base, y2: M.base }); svg(s, 'path', { class: 'area', d: `${d}L${M.x(11)} ${M.base}L${M.x(0)} ${M.base}Z`, fill: 'url(#mFill)' });
+      monthPts.forEach(([x, y], k) => svg(s, 'line', { class: 'stem', x1: x, x2: x, y1: M.base, y2: y, pathLength: 1, style: `--d:${(.7 + k * .09).toFixed(2)}s` }));
+      ['halo', 'glow', 'core'].forEach(k => svg(s, 'path', { class: k, d, pathLength: 1, stroke: 'url(#mLine)' }));
+      R.commits.forEach((m, k) => { const [x, y] = monthPts[k], g = svg(s, 'g', { class: 'node hit', style: `--d:${(.8 + k * .12).toFixed(2)}s` }); svg(g, 'rect', { x: x - 58, y: 280, width: 116, height: M.base - 280, fill: 'transparent' }); svg(g, 'circle', { cx: x, cy: y, r: 6.5 }); svg(g, 'text', { x, y: y - 20, 'text-anchor': 'middle' }, fmt(m.n)); tipOf(g, m.m, `${fmt(m.n)} งาน`); });
+    },
+    ribbon(f) { const p = f.dataset.v.split(',').map(Number), t = p.reduce((a, b) => a + b); HEX.forEach((c, i) => el(f, 'i', '', '', `flex:${p[i] / t};background:${c};--c:${c};--d:${1 + i * .14}s`)); },
+    arc(s) { const d = path(Array.from({ length: 81 }, (_, i) => arcAt(i / 80))); ['halo', 'core'].forEach(c => svg(s, 'path', { class: c, d, pathLength: 1 })); s.dataset.u.split(',').forEach((u, i) => { const [x, y] = arcAt(+u); svg(s, 'circle', { cx: x, cy: y, r: 10, style: `--d:${(.6 + i * .35).toFixed(2)}s` }); }); },
   };
   window.Charts = Charts;
 
@@ -80,6 +105,5 @@
   window.Sheets = {
     clicks: () => ['คลิกจาก Google รายเดือน', table(['เดือน', 'คลิก', 'แสดงผล', 'วัน'], R.seo.monthly.map(m => [m.m, fmt(m.clicks), fmt(m.impr), m.days]))],
     ranks: () => ['อันดับของแต่ละหลักสูตร', table(['หลักสูตร', 'อันดับ', 'เดิม', 'คลิก', 'เดิม'], [...R.seo.courses].sort((a, b) => b.clicks - a.clicks).map(c => [c.name === 'forklift' ? 'รถยก (forklift)' : c.name, c.pos.toFixed(1), c.prevPos == null ? '' : c.prevPos.toFixed(1), fmt(c.clicks), fmt(c.prev)]))],
-    towers: () => ['งานพัฒนารายเดือน', table(['เดือน', 'งาน'], R.commits.map(m => [m.m, fmt(m.n)]))],
   };
 })();

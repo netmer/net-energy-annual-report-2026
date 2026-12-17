@@ -8,10 +8,10 @@
 <link rel="icon" href="assets/icons/net-logo.png">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
-  :root { --ink: #06303d; --ink2: #3b6672; --line: #cfe0e3; --sea: #93d7d5; --hot: #8a3b16; --cp: #d95a30; --ais: #2f7fd0; --oth: #1f9a73; }
+  :root { --ink: #0b1a44; --ink2: #43557f; --line: #d3ddf0; --sea: linear-gradient(160deg, #a8e0e0 0, #85CED1 55%, #62b7c2 100%); --hot: #124a9e; --cp: #c9507f; --ais: #2a6fdb; --oth: #1f9a73; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Bai Jamjuree', 'Leelawadee UI', 'Noto Sans Thai', sans-serif; color: var(--ink); background: #dfecec; font-size: 10.6pt; line-height: 1.62; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .page { width: 210mm; min-height: 297mm; margin: 8mm auto; background: #fff; padding: 17mm 18mm 18mm; position: relative; box-shadow: 0 6px 30px rgba(6, 48, 61, .14); }
+  body { font-family: 'Bai Jamjuree', 'Leelawadee UI', 'Noto Sans Thai', sans-serif; color: var(--ink); background: #e3eaf6; font-size: 10.6pt; line-height: 1.62; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; min-height: 297mm; margin: 8mm auto; background: #fff; padding: 17mm 18mm 18mm; position: relative; box-shadow: 0 6px 30px rgba(11, 26, 68, .14); }
   .page > footer { position: absolute; left: 18mm; right: 18mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 8.4pt; color: var(--ink2); }
   h1 { font-size: 30pt; line-height: 1.3; font-weight: 600; }
   h1 small { display: block; font-weight: 300; font-size: 22pt; }
@@ -34,7 +34,7 @@
   .cover .city { position: absolute; left: -12mm; width: 234mm; top: 92mm; }
   .cover .facts { position: absolute; left: 20mm; right: 20mm; bottom: 20mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; }
   .facts b { display: block; font-size: 21pt; font-weight: 600; line-height: 1.2; }
-  .facts span { font-size: 9.6pt; color: #1f5563; line-height: 1.45; display: block; }
+  .facts span { font-size: 9.6pt; color: #1f3560; line-height: 1.45; display: block; }
   .inline { position: static; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; margin: 2mm 0 5mm; }
   .inline span { color: var(--ink2); }
   .bars { display: grid; grid-template-columns: 12mm 1fr 14mm; gap: 1.3mm 3mm; align-items: center; font-size: 9.4pt; margin: 2mm 0 3mm; }
@@ -209,8 +209,8 @@
   const R = window.REPORT, f = n => n.toLocaleString('en-US'), $ = id => document.getElementById(id);
   const wk = [['14 ถึง 20 พ.ย.', 'เอกสารภาษาอังกฤษ เลข CP แยกตามศูนย์'], ['21 ถึง 27 พ.ย.', 'NET-ID Photo แนบประวัติอบรมใน Flow'], ['28 พ.ย. ถึง 4 ธ.ค.', 'งานซ่อมของ ELMER เว็บ elmer-int.com'], ['5 ถึง 11 ธ.ค.', 'รายงาน FTOC ย้ายบัญชีพนักงาน'], ['12 ถึง 17 ธ.ค.', 'NET IT Hub ลงทะเบียนหน้าห้อง']];
   $('weeks').innerHTML = wk.map((w, i) => `<tr><td>${w[0]}</td><td style="text-align:right">${R.round.weeks[i]}</td><td style="text-align:right">${R.round.mon[i]}</td><td style="padding-left:8mm">${w[1]}</td></tr>`).join('');
-  const mc = Math.max(...R.seo.monthly.map(m => m.clicks)); $('clicks').innerHTML = R.seo.monthly.map(m => `<span>${m.m}</span><div><i style="width:${m.clicks / mc * 100}%;background:#2b8ea1${m.days < 28 ? ';opacity:.5' : ''}"></i></div><b>${f(m.clicks)}</b>`).join('');
-  const ms = R.systems[0].n; $('systems').innerHTML = R.systems.map(m => `<span>${m.name}</span><div>${m.mon ? `<i style="width:${m.mon / ms * 100}%;background:var(--oth)"></i>` : ''}<i style="width:${(m.n - (m.mon || 0)) / ms * 100}%;background:#2b8ea1"></i></div><b>${f(m.n)}</b>`).join('');
+  const mc = Math.max(...R.seo.monthly.map(m => m.clicks)); $('clicks').innerHTML = R.seo.monthly.map(m => `<span>${m.m}</span><div><i style="width:${m.clicks / mc * 100}%;background:#2a6fdb${m.days < 28 ? ';opacity:.5' : ''}"></i></div><b>${f(m.clicks)}</b>`).join('');
+  const ms = R.systems[0].n; $('systems').innerHTML = R.systems.map(m => `<span>${m.name}</span><div>${m.mon ? `<i style="width:${m.mon / ms * 100}%;background:var(--oth)"></i>` : ''}<i style="width:${(m.n - (m.mon || 0)) / ms * 100}%;background:#2a6fdb"></i></div><b>${f(m.n)}</b>`).join('');
   const cs = [...R.seo.courses].sort((a, b) => b.clicks - a.clicks), half = Math.ceil(cs.length / 2), tb = a => `<table><thead><tr><th>หลักสูตร</th><th>อันดับ</th><th>เดิม</th><th>คลิก</th><th>เดิม</th></tr></thead><tbody>${a.map(c => `<tr><td>${c.name === 'forklift' ? 'รถยก (forklift)' : c.name}</td><td>${c.pos.toFixed(1)}</td><td>${c.prevPos == null ? '' : c.prevPos.toFixed(1)}</td><td>${f(c.clicks)}</td><td>${f(c.prev)}</td></tr>`).join('')}</tbody></table>`;
   $('courses').innerHTML = `<div>${tb(cs.slice(0, half))}</div><div>${tb(cs.slice(half))}</div>`;
   const L = ['NET Safety Hero', '', 'ยังไม่มีระบบใหม่', 'ERP และเว็บใหม่', 'Online Inspector, ELMER งานน้ำเสีย', 'สรุปงานทาง LINE', 'CP PASSPORT ปรับตาม PDPA', 'ใบเสนอราคา ELMER, NET-ID Photo', 'นามบัตร NFC, จอประกาศ, SHE Audit', 'elmer-int.com, ภาพรวมบริษัท, สอบออนไลน์, ERP เชื่อม CP PASSPORT', 'ELMER รุ่นใหม่, โอบอ้อมบน LINE, NETMER STARS', 'NET IT Hub, เลข CP ทุกศูนย์, ลงทะเบียนหน้าห้อง'];

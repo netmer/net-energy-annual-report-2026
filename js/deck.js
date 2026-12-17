@@ -54,10 +54,10 @@
   function go(i, instant) {
     i = Math.max(0, Math.min(slides.length - 1, i)); if (i === cur) return; const old = slides[cur], s = slides[i], quick = still || instant; cur = i;
     slides.forEach(x => { if (x !== old) x.classList.remove('off'); }); if (old) { old.classList.remove('on', 'go'); if (!quick) { old.classList.add('off'); setTimeout(() => old.classList.remove('off'), 560); } }
-    const dur = City.fly(specOf(s), quick), tone = s.dataset.tone || 'dusk', turned = html.dataset.tone !== tone; html.dataset.tone = tone; if (turned && tone === 'dusk' && !quick) { $('#day').classList.add('out'); setTimeout(() => $('#day').classList.remove('out'), 2200); } s.style.setProperty('--hold', turned && !quick ? '1.25s' : '0s'); stage.dataset.veil = s.dataset.veil || ''; City.lamp(tone === 'dawn' ? 0 : 1);
+    const dur = City.fly(specOf(s), quick), tone = s.dataset.tone || 'dusk', turned = html.dataset.tone !== tone; html.dataset.tone = tone; if (turned && tone === 'dusk' && !quick) { $$('#day,#sky').forEach(e => e.classList.add('out')); setTimeout(() => $$('#day,#sky').forEach(e => e.classList.remove('out')), 2200); } s.style.setProperty('--hold', turned && !quick ? '1.25s' : '0s'); stage.dataset.veil = s.dataset.veil || ''; City.lamp(tone === 'dawn' ? 0 : 1);
     s.style.setProperty('--land', quick ? '0s' : `${Math.max(.5, dur / 1000 * .78).toFixed(2)}s`);
     clearTimeout(timer); s.classList.add('on'); const show = () => { if (slides[cur] === s) s.classList.add('go'); };
-    if (quick) { City.setForm(Forms.get(s.dataset.form), true); show(); City.paint(); } else { void s.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(show)); const f = Forms.get(s.dataset.form); timer = setTimeout(() => City.setForm(f, false), f ? 260 : 0); }
+    if (quick) { City.setForm(Forms.get(s.dataset.form), true); City.setFlow(Flows.get(s.dataset.flow), 0); show(); City.paint(); } else { void s.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(show)); City.setFlow(Flows.get(s.dataset.flow), 2600); const f = Forms.get(s.dataset.form); timer = setTimeout(() => City.setForm(f, false), f ? 260 : 0); }
     const ch = +s.dataset.ch || 0; chapters.forEach((b, k) => b.classList.toggle('on', k === ch && i > 0)); road.style.transform = `scaleX(${i / (slides.length - 1)})`; num.textContent = `${i + 1} / ${slides.length}`; document.title = `${s.dataset.title} | รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569`;
     $$('#menu button.go').forEach((b, k) => b.classList.toggle('on', k === i)); hideTip(); closeSheet(); if (i) $('#hint').classList.remove('show'); if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', location.pathname + location.search + '#' + (i + 1));
   }
@@ -81,7 +81,7 @@
   addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1)); if (n) go(n - 1); });
 
   // ---------- เริ่ม: รอฟอนต์กับภาพเมืองก่อน แล้วบินเข้าหน้าแรก
-  City.init({ world: $('#world'), day: $('#day'), canvas: $('#lights'), scale: () => scale, still }); fit.ok = true;
+  City.init({ world: $('#world'), day: $('#day'), canvas: $('#lights'), neon: $('#neon'), plat: $('#plat'), scale: () => scale, still }); fit.ok = true;
   const fonts = document.fonts ? Promise.all(['300', '400', '500', '600', '700'].flatMap(w => [document.fonts.load(`${w} 40px 'Bai Jamjuree'`, 'กขฟ'), document.fonts.load(`${w} 40px 'Bai Jamjuree'`, '0123')])) : Promise.resolve();
   Promise.race([Promise.all([fonts, still ? City.ready() : City.first()]), new Promise(r => setTimeout(r, 6000))]).then(() => {
     prepare(); const n = parseInt(location.hash.slice(1)) || 1; if (!still && n === 1) City.fly({ art: 'city', x: 800, y: 520, w: 520, dim: .0 }, true);
