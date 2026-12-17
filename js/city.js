@@ -9,9 +9,9 @@ window.City = (function () {
     city: A('city', 768, 512, 1536), dawn: A('dawn', 768, 512, 1536),
     centre: A('centre', 751, 402, 584), cards: A('cards', 280, 450, 620), water: A('water', 450, 235, 500), studio: A('studio', 450, 250, 520),
     hub: A('tower', 1105, 280, 480), office: A('office', 1255, 450, 480), shops: A('shops', 1180, 690, 560),
-    search: A('light', 1900, 830, 820), plan: A('plan', 372, 690, 600), choice: A('choice', 780, 480, 620),
+    search: A('light', 1900, 830, 820), fleet: A('fleet', 751, 402, 620), scan: A('scan', 751, 402, 620), plan: A('plan', 372, 690, 600), choice: A('choice', 780, 480, 620), split: A('split', 1255, 450, 560),
   };
-  const DAY = { dawn: 1, plan: 1, choice: 1 };
+  const DAY = { dawn: 1, plan: 1, choice: 1, split: 1 };
   const isCity = a => a === 'city' || a === 'dawn';
 
   let world, canvas, scaleOf = () => 1;
@@ -42,6 +42,7 @@ window.City = (function () {
     const a = f.from, b = f.to, o = {}, dim = a.dim + (b.dim - a.dim) * ss(0, 1, t), add = (k, v) => { o[k] = Math.max(o[k] || 0, v); };
     if (a.art === b.art) { add(a.art, dim); return o; }
     if (isCity(a.art) && isCity(b.art)) { add(a.art, dim); add(b.art, dim); return o; }   // ค่ำกับเช้าอยู่คนละชั้น ชั้นเช้าถูกเปิดด้วยแสงกวาด (css #day)
+    if (ART[a.art].cx === ART[b.art].cx && ART[a.art].w === ART[b.art].w) { add(a.art, dim * (1 - ss(.25, .9, t))); add(b.art, dim * ss(.05, .5, t)); return o; }   // ฉากเดียวกันที่ส่องไฟคนละจุด
     const tone = DAY[a.art] || DAY[b.art] ? 'dawn' : 'city';
     if (isCity(a.art)) { add(a.art, dim * (1 - ss(.62, .97, t))); add(b.art, dim * ss(.42, .86, t)); return o; }
     if (isCity(b.art)) { add(a.art, dim * (1 - ss(.14, .58, t))); add(b.art, dim * ss(.03, .4, t)); return o; }
@@ -79,6 +80,7 @@ window.City = (function () {
     hub: { gap: 170, tail: 90, v: 130, w: 5, paths: [q([360, 312], [350, 326], [300, 335], [240, 350]), q([390, 312], [383, 330], [355, 345]), q([428, 312], [436, 330], [462, 345]), q([460, 312], [474, 328], [530, 340], [572, 352])] },
     shops: { gap: 420, tail: 130, v: 110, w: 4.4, paths: [q([404, 250], [455, 262], [468, 286], [450, 312], [404, 322], [358, 312], [340, 286], [353, 262], [404, 250]), q([404, 450], [404, 390], [404, 322])] },
     search: { gap: 300, tail: 170, v: 190, w: 6, paths: [q([430, 414], [500, 408], [562, 380], [594, 346], [588, 312], [604, 288])] },
+    fleet: { gap: 420, tail: 130, v: 150, w: 4.4, paths: [[[822, 378], [852, 440], [858, 492]], [[858, 492], [800, 514], [690, 519], [642, 532], [628, 556]], [[858, 492], [930, 514], [1080, 519], [1134, 532], [1150, 556]], [[858, 492], [874, 560], [874, 626]], [[874, 626], [800, 646], [668, 652], [618, 668], [604, 700]], [[874, 626], [950, 646], [1110, 652], [1170, 666], [1186, 700]], [[803, 378], [780, 400], [680, 403], [638, 414], [628, 436]], [[842, 378], [880, 402], [1030, 403], [1080, 414], [1092, 434]]] },
     centre: { gap: 520, tail: 130, v: 100, w: 4.4, paths: [q([100, 455], [190, 425], [270, 400], [322, 394])] },
   };
   // ทำเส้นหักให้โค้ง แล้วเก็บจุดห่างเท่า ๆ กัน
@@ -88,7 +90,7 @@ window.City = (function () {
   }
   for (const k in ROAD) ROAD[k].lines = ROAD[k].paths.map(p => smooth(p));
   const NEON = ['133,236,240', '120,190,255', '178,150,255'], GREEN = '96,255,178';
-  let neon, nx, plat, gx, flow = null, flowAt = 0, flowA = 0;
+  let neon, nx, plat, gx, flow = null, flowAt = 0, flowA = 0, hush = 0, hushTo = 0;
   function at(l, d) { if (d <= 0) return l.p[0]; if (d >= l.len) return l.p[l.p.length - 1]; let a = 0, b = l.L.length - 1; while (b - a > 1) { const m = a + b >> 1; l.L[m] <= d ? a = m : b = m; } const f = (d - l.L[a]) / (l.L[b] - l.L[a] || 1); return [l.p[a][0] + (l.p[b][0] - l.p[a][0]) * f, l.p[a][1] + (l.p[b][1] - l.p[a][1]) * f]; }
   // หัวสว่าง หางค่อย ๆ จาง (ไล่สีตามแนวจากหัวไปหาง)
   function comet(l, d, tail, w, rgb, alpha, map) {
@@ -100,7 +102,7 @@ window.City = (function () {
   function trails(T) {
     const s = neon.width / W; nx.setTransform(s, 0, 0, s, 0, 0); nx.clearRect(0, 0, W, H); nx.globalCompositeOperation = 'lighter'; nx.lineCap = 'round'; const z = W / cam.w;
     for (const art in ROAD) {
-      const wt = (weights[art] || 0) * lamp; if (wt < .03) continue; const R = ROAD[art], A = ART[art], k = A.k * z, map = p => [((A.cx + (p[0] - NW / 2) * A.k) - cam.x) * z + W / 2, ((A.cy + (p[1] - NH / 2) * A.k) - cam.y) * z + H / 2];
+      const wt = (weights[art] || 0) * lamp * (1 - hush); if (wt < .03) continue; const R = ROAD[art], A = ART[art], k = A.k * z, map = p => [((A.cx + (p[0] - NW / 2) * A.k) - cam.x) * z + W / 2, ((A.cy + (p[1] - NH / 2) * A.k) - cam.y) * z + H / 2];
       R.lines.forEach((l, j) => { const n = Math.max(1, Math.round(l.len / R.gap)), span = l.len + R.tail; for (let i = 0; i < n; i++) { const d = (T * R.v * (.85 + (j * 37 % 10) / 30) + (i + (j * .37) % 1) * span / n) % span; comet(l, d, R.tail, Math.max(1.4, R.w * k), R.green ? GREEN : NEON[(i + j) % 3 === 2 ? 2 : j % 2], wt * .95, map); } });
     }
     flowA += ((flow ? 1 : 0) - flowA) * (still ? 1 : .06);
@@ -111,7 +113,7 @@ window.City = (function () {
   function platform(T) {
     const s = plat.width / W; gx.setTransform(s, 0, 0, s, 0, 0); gx.clearRect(0, 0, W, H); const z = W / cam.w; let shown = 0;
     for (const k in ART) {
-      const v = weights[k] || 0; shown += v; if (v < .03 || k === 'plan') continue; const A = ART[k], x = (A.cx - cam.x) * z + W / 2, y = (A.cy + A.w * .022 - cam.y) * z + H / 2, w = A.w * z, rgb = DAY[k] ? '255,255,255' : '133,206,209', c = DAY[k] ? 1.5 : 1;
+      const v = weights[k] || 0; shown += v; if (v < .03 || k === 'plan' || k === 'scan' || k === 'split') continue; const A = ART[k], x = (A.cx - cam.x) * z + W / 2, y = (A.cy + A.w * .022 - cam.y) * z + H / 2, w = A.w * z, rgb = DAY[k] ? '255,255,255' : '133,206,209', c = DAY[k] ? 1.5 : 1;
       [[.515, .50, 1.6, [w * .16, w * .03], 9], [.553, .34, 1, [w * .012, w * .016], -5], [.60, .26, 1.4, [w * .42, w * .10], -7], [.66, .12, 1, [], 0]].forEach(([r, a, lw, dash, sp]) => { gx.beginPath(); gx.ellipse(x, y, w * r, w * r * .60, 0, 0, Math.PI * 2); gx.setLineDash(dash); gx.lineDashOffset = T * sp; gx.lineWidth = lw; gx.strokeStyle = `rgba(${rgb},${(a * v * c).toFixed(3)})`; gx.stroke(); });
     }
     const chip = Math.max(0, 1 - shown * 1.4) * lamp; gx.setLineDash([]);
@@ -154,7 +156,7 @@ window.City = (function () {
     else if (ctx2) { ctx2.setTransform(s, 0, 0, s, 0, 0); ctx2.clearRect(0, 0, W, H); for (let i = 0; i < n; i++) { const b = i * 7, r = buf[b + 2] / 2; ctx2.fillStyle = `rgba(${buf[b + 3] * 255 | 0},${buf[b + 4] * 255 | 0},${buf[b + 5] * 255 | 0},${buf[b + 6].toFixed(2)})`; ctx2.fillRect(buf[b] - r, buf[b + 1] - r, r * 2, r * 2); } }
   }
 
-  const draw = now => { const T = still ? 12.4 : now / 1000; lamp += (lampTo - lamp) * (still ? 1 : .05); platform(T); trails(T); dots(now, T); };
+  const draw = now => { const T = still ? 12.4 : now / 1000; lamp += (lampTo - lamp) * (still ? 1 : .05); hush += (hushTo - hush) * (still ? 1 : .06); platform(T); trails(T); dots(now, T); };
   function frame(now) {
     if (flight) { const t = Math.min(1, (now - flight.t0) / flight.dur), e = ease(t); Object.assign(cam, flight.p.at(e)); weights = weightsAt(flight, t); place(); if (t >= 1) { weights = { [flight.to.art]: flight.to.dim }; flight = null; place(); } }
     draw(now); if (!still) requestAnimationFrame(frame);
@@ -165,5 +167,5 @@ window.City = (function () {
     initGL(); resize(); place(); if (!still) requestAnimationFrame(frame);
   }
   const paint = () => { resize(); place(); draw(performance.now()); };
-  return { init, fly, setForm, setFlow, smooth, resize, paint, pointOnStage, lamp: v => { lampTo = v; if (still) lamp = v; }, N, get still() { return still; }, first: () => el.city.decode ? el.city.decode().catch(() => 0) : Promise.resolve(), ready: () => Promise.all(Object.values(el).map(i => i.decode ? i.decode().catch(() => 0) : 0)) };
+  return { init, fly, setForm, setFlow, smooth, resize, paint, pointOnStage, lamp: v => { lampTo = v; if (still) lamp = v; }, hush: v => { hushTo = v; if (still) hush = v; }, N, get still() { return still; }, first: () => el.city.decode ? el.city.decode().catch(() => 0) : Promise.resolve(), ready: () => Promise.all(Object.values(el).map(i => i.decode ? i.decode().catch(() => 0) : 0)) };
 })();

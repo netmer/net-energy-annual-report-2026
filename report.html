@@ -50,6 +50,9 @@
   .tools { position: fixed; right: 16px; top: 16px; display: flex; gap: 8px; z-index: 5; }
   .tools a, .tools button { font: 500 14px 'Bai Jamjuree', sans-serif; color: #fff; background: var(--ink); border: 0; border-radius: 8px; padding: 9px 16px; text-decoration: none; cursor: pointer; }
   .small td, .small th { font-size: 8.3pt; padding: .62mm 1.2mm; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm 5mm; margin-bottom: 2mm; }
+  .shots img { display: block; width: 100%; height: 29mm; object-fit: cover; object-position: 0 0; border: .5pt solid #a9b9dd; border-radius: 1.2mm; }
+  .shots figcaption { font-size: 8.8pt; line-height: 1.5; margin-top: 1mm; }
   @page { size: A4; margin: 0; }
   @media print { body { background: #fff; } .page { margin: 0; box-shadow: none; break-after: page; min-height: 296.5mm; } .page:last-of-type { break-after: auto; } .tools { display: none; } }
   @media screen and (max-width: 800px) { .page { width: 100%; min-height: 0; margin: 0 0 8px; padding: 28px 18px 60px; } .page > footer { left: 18px; right: 18px; } .cover { min-height: 640px; padding: 0; } .cover .city { width: 130%; left: -15%; top: 330px; } .cover .facts, .inline { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; } .scroll { overflow-x: auto; } .tools { top: auto; bottom: 12px; } }
@@ -133,6 +136,32 @@
 </section>
 
 <section class="page">
+  <h2>Action1 และทรัพย์สิน IT</h2>
+  <h3 style="margin-top:2mm">นำ Action1 เข้ามาใช้</h3>
+  <p>ทีม IT ใช้โปรแกรม Action1 อัปเดตคอมพิวเตอร์ของบริษัทจากส่วนกลาง ตอนนี้ดูแลอยู่ 27 เครื่อง เริ่มรอบแรกเมื่อ 8 ธ.ค.</p>
+  <ul>
+    <li>เครื่องของ IT และผู้บริหาร 5 เครื่องอัปเดตทุกวันอังคาร เครื่องพนักงาน 22 เครื่องอัปเดตทุกวันพฤหัส</li>
+    <li>อัปเดตช่วงพักเที่ยง Windows เริ่ม 12:15 โปรแกรมอื่นเริ่ม 12:45</li>
+    <li>เครื่องที่ไม่ออนไลน์เกิน 7 วัน ระบบแจ้งทีม IT</li>
+    <li>พนักงานขอให้ IT ช่วยผ่านหน้าจอได้ โดยเจ้าของเครื่องต้องกดยอมรับก่อน</li>
+  </ul>
+  <h3>ตรวจเช็คทรัพย์สิน IT</h3>
+  <p>ไล่ตรวจทีละชิ้นแล้วจดรุ่น หมายเลขเครื่อง คนที่ใช้ และสถานะ ตอนนี้อยู่ในทะเบียน 121 รายการ จดหมายเลขเครื่อง (S/N) แล้ว 94 รายการ คอมพิวเตอร์มีเลขทะเบียนแล้ว 27 จาก 39 เครื่อง จะทำให้เสร็จภายใน 31&nbsp;ธ.ค.&nbsp;2569</p>
+  <div class="two small" id="assets"></div>
+  <h3>หน้าจอของระบบ</h3>
+  <div class="shots">
+    <figure><img src="assets/screenshots/scr-action1.webp" alt=""><figcaption>ตารางอัปเดตใน Action1</figcaption></figure>
+    <figure><img src="assets/screenshots/scr-cp-numbers.webp" alt=""><figcaption>เลข CP ที่ระบบออกให้</figcaption></figure>
+    <figure><img src="assets/screenshots/scr-elmer-tv.webp" alt=""><figcaption>จอทีวีของทีม ELMER</figcaption></figure>
+    <figure><img src="assets/screenshots/scr-flow-board.webp" alt=""><figcaption>ภาพรวมบริษัทใน NETMER-Flow</figcaption></figure>
+    <figure><img src="assets/screenshots/scr-erp-review.webp" alt=""><figcaption>ตรวจรายคนใน ERP</figcaption></figure>
+    <figure><img src="assets/screenshots/scr-hub-systems.webp" alt=""><figcaption>สถานะ 4 ระบบใน NET IT Hub</figcaption></figure>
+  </div>
+  <p class="soft">ภาพหน้าจอใช้ข้อมูลทดสอบ ยกเว้นตารางของ Action1 ที่เป็นตารางจริง</p>
+  <footer><span>รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</span><span>4</span></footer>
+</section>
+
+<section class="page">
   <h2>เว็บเราบน Google</h2>
   <p>เทียบ 14 พ.ย. ถึง 15 ธ.ค. กับ 32 วันก่อนหน้า เว็บขึ้นในผลค้นหามากขึ้น 21% แต่คนคลิกเข้ามาลดลง 8% คลิกจากคอมพิวเตอร์ลดจาก 2,343 เหลือ 1,951 ส่วนมือถือเพิ่มจาก 1,180 เป็น 1,301</p>
   <div class="scroll"><table><thead><tr><th></th><th>รอบนี้</th><th>รอบก่อน</th><th>ต่างกัน</th></tr></thead><tbody>
@@ -151,7 +180,7 @@
     <li>ช่างไฟฟ้า ระดับ 1 ยังเป็นหลักสูตรที่คนคลิกมากที่สุด 565 ครั้ง รอบก่อน 346 ครั้ง</li>
   </ul>
   <p>มี 47 จาก 55 หลักสูตรที่อันดับเฉลี่ยอยู่ใน 10 อันดับแรก รอบก่อนมี 48 หลักสูตร รายชื่อทั้งหมดอยู่หน้าถัดไป</p>
-  <footer><span>รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</span><span>4</span></footer>
+  <footer><span>รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</span><span>5</span></footer>
 </section>
 
 <section class="page">
@@ -160,7 +189,7 @@
   <p class="soft">เรียงตามจำนวนคลิกรอบนี้ อันดับคืออันดับเฉลี่ยของคำค้นที่พาคนมาหน้าหลักสูตรนั้น เลขน้อยคืออยู่บนกว่า</p>
   <h3>ที่มาของตัวเลข</h3>
   <p class="soft">งานพัฒนานับจากประวัติการส่งโค้ดของทุกโปรเจกต์ จำนวนการใช้งานนับจากฐานข้อมูลของแต่ละระบบ ตัวเลข Google มาจาก Search Console ข้อมูลทั้งหมด ณ วันที่ 17 ธันวาคม 2569</p>
-  <footer><span>รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</span><span>5</span></footer>
+  <footer><span>รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</span><span>6</span></footer>
 </section>
 
 <section class="page tight">
@@ -178,17 +207,18 @@
   </tbody></table>
   <h3>ระบบที่เปิดใช้ในแต่ละเดือน</h3>
   <table class="text"><thead><tr><th style="width:16mm">เดือน</th><th style="width:20mm;text-align:right">งานพัฒนา</th><th style="padding-left:8mm">เปิดใช้หรือปรับใหญ่</th></tr></thead><tbody id="months"></tbody></table>
-  <footer><span>รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</span><span>6</span></footer>
+  <footer><span>รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569</span><span>7</span></footer>
 </section>
 
 <section class="page">
   <h2>ร่างแผนปี 2570</h2>
-  <p>แผนนี้ยังเป็นร่าง รายการที่เขียนว่า "มีกำหนดแล้ว" อยู่ในปฏิทินงานอยู่แล้ว ส่วน "ข้อเสนอ" รออนุมัติก่อนจึงเริ่ม</p>
+  <p>แผนนี้ยังเป็นร่าง รายการที่เขียนว่า "มีกำหนดแล้ว" คือรู้ช่วงเวลาแล้ว ส่วน "ข้อเสนอ" รออนุมัติก่อนจึงเริ่ม</p>
+  <p>NETMER-Flow จะแยกเป็น 2 ระบบ คือ NET-Flow สำหรับทีม NET และ Elmer-Flow สำหรับทีม ELMER พัฒนาให้เสร็จก่อนสิ้นปี 2569 แล้วเริ่มใช้ปี 2570</p>
   <table class="text"><thead><tr><th style="width:27mm">ช่วง</th><th>งาน</th><th style="width:30mm">สถานะ</th></tr></thead><tbody id="plan"></tbody></table>
   <h3>อยากเห็นผลแบบไหนเมื่อจบปี</h3>
   <ul>
     <li>มีข้อสอบออนไลน์ครบทุกหลักสูตร ตอนนี้ยังเป็นร่างอยู่ 22 ชุด</li>
-    <li>งาน ELMER ทั้งหมดอยู่ใน ERP-Elmer มีม่อนช่วยดูแล</li>
+    <li>งานบริการ ELMER ทั้งหมดอยู่ใน ERP-Elmer มีม่อนช่วยดูแล</li>
     <li>ใบแจ้งหนี้เข้า PEAK เอง ถ้าตกลงใช้ต่อ</li>
     <li>พร้อมให้ตรวจ ISO 27001 ภายในเดือน ก.ค.</li>
     <li>หาช่างให้ตรงกับงานได้จากประวัติอบรมที่มีอยู่</li>
@@ -200,7 +230,7 @@
     <tr><td>ฐานข้อมูลช่างเก็บอะไรได้บ้าง</td><td>ใครดูได้ และขอความยินยอมจากช่างอย่างไร</td></tr>
     <tr><td>งบระบบปี 2570</td><td>ค่าคลาวด์ ค่าบริการรายปี และค่าตรวจประเมิน</td></tr>
   </tbody></table>
-  <footer><span>บริษัท เนเชอรัล เอ็นเนอร์ยี เทค จำกัด</span><span>7</span></footer>
+  <footer><span>บริษัท เนเชอรัล เอ็นเนอร์ยี เทค จำกัด</span><span>8</span></footer>
 </section>
 
 <script src="js/report-data.js"></script>
@@ -213,9 +243,10 @@
   const ms = R.systems[0].n; $('systems').innerHTML = R.systems.map(m => `<span>${m.name}</span><div>${m.mon ? `<i style="width:${m.mon / ms * 100}%;background:var(--oth)"></i>` : ''}<i style="width:${(m.n - (m.mon || 0)) / ms * 100}%;background:#2a6fdb"></i></div><b>${f(m.n)}</b>`).join('');
   const cs = [...R.seo.courses].sort((a, b) => b.clicks - a.clicks), half = Math.ceil(cs.length / 2), tb = a => `<table><thead><tr><th>หลักสูตร</th><th>อันดับ</th><th>เดิม</th><th>คลิก</th><th>เดิม</th></tr></thead><tbody>${a.map(c => `<tr><td>${c.name === 'forklift' ? 'รถยก (forklift)' : c.name}</td><td>${c.pos.toFixed(1)}</td><td>${c.prevPos == null ? '' : c.prevPos.toFixed(1)}</td><td>${f(c.clicks)}</td><td>${f(c.prev)}</td></tr>`).join('')}</tbody></table>`;
   $('courses').innerHTML = `<div>${tb(cs.slice(0, half))}</div><div>${tb(cs.slice(half))}</div>`;
-  const L = ['NET Safety Hero', '', 'ยังไม่มีระบบใหม่', 'ERP และเว็บใหม่', 'Online Inspector, ELMER งานน้ำเสีย', 'สรุปงานทาง LINE', 'CP PASSPORT ปรับตาม PDPA', 'ใบเสนอราคา ELMER, NET-ID Photo', 'นามบัตร NFC, จอประกาศ, SHE Audit', 'elmer-int.com, ภาพรวมบริษัท, สอบออนไลน์, ERP เชื่อม CP PASSPORT', 'ELMER รุ่นใหม่, โอบอ้อมบน LINE, NETMER STARS', 'NET IT Hub, เลข CP ทุกศูนย์, ลงทะเบียนหน้าห้อง'];
+  const L = ['NET Safety Hero', '', 'ยังไม่มีระบบใหม่', 'ERP และเว็บใหม่', 'Online Inspector, ELMER งานน้ำเสีย', 'สรุปงานทาง LINE', 'CP PASSPORT ปรับตาม PDPA', 'ใบเสนอราคา ELMER, NET-ID Photo', 'นามบัตร NFC, จอประกาศ, SHE Audit', 'elmer-int.com, ภาพรวมบริษัท, สอบออนไลน์, ERP เชื่อม CP PASSPORT', 'ELMER รุ่นใหม่, โอบอ้อมบน LINE, NETMER STARS', 'NET IT Hub, เลข CP ทุกศูนย์, ลงทะเบียนหน้าห้อง, Action1'];
   $('months').innerHTML = R.commits.map((m, i) => m.n ? `<tr><td>${m.m}</td><td style="text-align:right">${m.n}</td><td style="padding-left:8mm">${L[i]}</td></tr>` : '').join('');
-  const P = [['ม.ค. ถึง มี.ค.', [['มีชุดทดสอบแยกครบ 4 ระบบ', 1], ['อบรมพนักงานเรื่องดูแลข้อมูล', 1], ['ตรวจประเมินภายใน และผู้บริหารทบทวนผล', 1], ['ทำข้อสอบที่ค้างอีก 22 ชุด', 0], ['ปรับหน้าอบรมดับเพลิงขั้นต้นให้กลับขึ้นหน้าแรกของ Google', 0]]], ['เม.ย. ถึง มิ.ย.', [['ตรวจ ISO 27001 ขั้นที่ 1 และแก้ข้อที่พบ', 1], ['ซ้อมรับมือข้อมูลรั่ว', 1], ['ต่อข้อมูลใบแจ้งหนี้เข้า PEAK', 0]]], ['ก.ค. ถึง ก.ย.', [['ตรวจ ISO 27001 ขั้นที่ 2', 1], ['ทบทวนผู้ให้บริการภายนอก', 1], ['เปิดขาย E-Learning', 0]]], ['ต.ค. ถึง ธ.ค.', [['ประเมินความเสี่ยงประจำปี', 1], ['เริ่มใช้ฐานข้อมูลช่าง', 0], ['สรุปปี และวางแผนปี 2571', 0]]]];
+  const ga = R.assets.groups, ta = a => `<table><thead><tr><th>หมวด</th><th>รายการ</th><th>จด S/N แล้ว</th></tr></thead><tbody>${a.map(g => `<tr><td>${g[0]}</td><td>${g[1]}</td><td>${g[2]}</td></tr>`).join('')}</tbody></table>`; $('assets').innerHTML = `<div>${ta(ga.slice(0, 5))}</div><div>${ta(ga.slice(5))}</div>`;
+  const P = [['ม.ค. ถึง มี.ค.', [['เริ่มใช้ NET-Flow และ Elmer-Flow แทน NETMER-Flow', 1], ['มีชุดทดสอบแยกครบ 4 ระบบ', 1], ['อบรมพนักงานเรื่องดูแลข้อมูล', 1], ['ตรวจประเมินภายใน และผู้บริหารทบทวนผล', 1], ['ทำข้อสอบที่ค้างอีก 22 ชุด', 0], ['ปรับหน้าอบรมดับเพลิงขั้นต้นให้กลับขึ้นหน้าแรกของ Google', 0]]], ['เม.ย. ถึง มิ.ย.', [['ตรวจ ISO 27001 ขั้นที่ 1 และแก้ข้อที่พบ', 1], ['ซ้อมรับมือข้อมูลรั่ว', 1], ['ต่อข้อมูลใบแจ้งหนี้เข้า PEAK', 0]]], ['ก.ค. ถึง ก.ย.', [['ตรวจ ISO 27001 ขั้นที่ 2', 1], ['ทบทวนผู้ให้บริการภายนอก', 1], ['เปิดขาย E-Learning', 0]]], ['ต.ค. ถึง ธ.ค.', [['ประเมินความเสี่ยงประจำปี', 1], ['เริ่มใช้ฐานข้อมูลช่าง', 0], ['สรุปปี และวางแผนปี 2571', 0]]]];
   $('plan').innerHTML = P.map(([q, a]) => a.map((x, i) => `<tr><td>${i ? '' : q}</td><td>${x[0]}</td><td${x[1] ? '' : ' class="tag"'}>${x[1] ? 'มีกำหนดแล้ว' : 'ข้อเสนอ'}</td></tr>`).join('')).join('');
 })();
 </script>

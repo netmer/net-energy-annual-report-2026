@@ -95,6 +95,18 @@
       ['halo', 'glow', 'core'].forEach(k => svg(s, 'path', { class: k, d, pathLength: 1, stroke: 'url(#mLine)' }));
       R.commits.forEach((m, k) => { const [x, y] = monthPts[k], g = svg(s, 'g', { class: 'node hit', style: `--d:${(.8 + k * .12).toFixed(2)}s` }); svg(g, 'rect', { x: x - 58, y: 280, width: 116, height: M.base - 280, fill: 'transparent' }); svg(g, 'circle', { cx: x, cy: y, r: 6.5 }); svg(g, 'text', { x, y: y - 20, 'text-anchor': 'middle' }, fmt(m.n)); tipOf(g, m.m, `${fmt(m.n)} งาน`); });
     },
+    // ทรัพย์สิน IT: บาร์โค้ดทีละหมวด
+    assets(s) {
+      const X = 1004, P = 10.6, Y = 282, RH = 56, B = 36, wide = [6.6, 3.6, 5, 3, 7, 4.2, 3.2, 5.8], run = 39 * P; grad(s, 'barG', [[0, '#f1ffff'], [.35, '#85CED1'], [1, '#3a86ff']], { x1: 0, x2: 0, y1: 0, y2: 1 });
+      R.assets.groups.forEach(([name, n, ok], k) => {
+        const y = Y + k * RH, g = svg(s, 'g', { class: 'row hit', style: `--d:${(.9 + k * .07).toFixed(2)}s` }); svg(g, 'rect', { x: 822, y: y - 8, width: 690, height: RH, fill: 'transparent' });
+        svg(g, 'text', { x: 822, y: y + 25 }, name); for (let i = 0; i < n; i++) { const a = { x: (X + i * P).toFixed(1), y, width: wide[(i * 5 + k * 3) % 8], height: B, rx: 1 }; svg(g, 'rect', { ...a, class: 'off' }); if (i < ok) svg(g, 'rect', { ...a, class: 'lit', style: `--t:${(1.7 + i * P / run * 1.68).toFixed(2)}s` }); }
+        const t = svg(g, 'text', { class: 'n', x: 1512, y: y + 26, 'text-anchor': 'end' }, String(ok)); svg(t, 'tspan', { dx: 6 }, `จาก ${n}`); tipOf(g, name, `${n} รายการ จด S/N แล้ว ${ok}`);
+      });
+      const l = svg(s, 'g', { class: 'laser', style: `--run:${run}px` });['g', 'c'].forEach(c => svg(l, 'line', { class: c, x1: X, x2: X, y1: Y - 14, y2: Y + 9 * RH - 8 }));
+    },
+    // ขั้นตอนบนเส้นเดียว
+    steps(s) { const x = s.dataset.x.split(',').map(Number), y = 760; svg(s, 'path', { d: `M${x[0]} ${y}L${x[x.length - 1]} ${y}`, pathLength: 1 }); x.forEach((v, i) => { const last = i === x.length - 1, d = `--d:${(1.1 + i * .6).toFixed(1)}s`; svg(s, 'circle', { class: last ? 'set' : '', cx: v, cy: y, r: 10, style: d }); }); },
     ribbon(f) { const p = f.dataset.v.split(',').map(Number), t = p.reduce((a, b) => a + b); HEX.forEach((c, i) => el(f, 'i', '', '', `flex:${p[i] / t};background:${c};--c:${c};--d:${1 + i * .14}s`)); },
     arc(s) { const d = path(Array.from({ length: 81 }, (_, i) => arcAt(i / 80))); ['halo', 'core'].forEach(c => svg(s, 'path', { class: c, d, pathLength: 1 })); s.dataset.u.split(',').forEach((u, i) => { const [x, y] = arcAt(+u); svg(s, 'circle', { cx: x, cy: y, r: 10, style: `--d:${(.6 + i * .35).toFixed(2)}s` }); }); },
   };

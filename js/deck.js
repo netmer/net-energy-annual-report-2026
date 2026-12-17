@@ -1,6 +1,6 @@
 // ============================================================
 // ควบคุมสไลด์: กล้องบินก่อน แล้วตัวหนังสือ หมุด ตัวเลข ทยอยเข้าทีละชิ้น
-// ปุ่ม: ← → เลื่อน  M สารบัญ  F เต็มจอ  Esc ปิดแผง   ลิงก์ตรง index.html#5   ภาพนิ่ง ?static=1
+// ปุ่ม: ← → เลื่อน  M สารบัญ  F เต็มจอ  Esc ปิดแผงหรือภาพขยาย  กดที่ภาพหน้าจอเพื่อขยาย   ลิงก์ตรง index.html#5   ภาพนิ่ง ?static=1
 // ============================================================
 (function () {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -54,12 +54,12 @@
   function go(i, instant) {
     i = Math.max(0, Math.min(slides.length - 1, i)); if (i === cur) return; const old = slides[cur], s = slides[i], quick = still || instant; cur = i;
     slides.forEach(x => { if (x !== old) x.classList.remove('off'); }); if (old) { old.classList.remove('on', 'go'); if (!quick) { old.classList.add('off'); setTimeout(() => old.classList.remove('off'), 560); } }
-    const dur = City.fly(specOf(s), quick), tone = s.dataset.tone || 'dusk', turned = html.dataset.tone !== tone; html.dataset.tone = tone; if (turned && tone === 'dusk' && !quick) { $$('#day,#sky').forEach(e => e.classList.add('out')); setTimeout(() => $$('#day,#sky').forEach(e => e.classList.remove('out')), 2200); } s.style.setProperty('--hold', turned && !quick ? '1.25s' : '0s'); stage.dataset.veil = s.dataset.veil || ''; City.lamp(tone === 'dawn' ? 0 : 1);
+    const dur = City.fly(specOf(s), quick), tone = s.dataset.tone || 'dusk', turned = html.dataset.tone !== tone; html.dataset.tone = tone; if (turned && tone === 'dusk' && !quick) { $$('#day,#sky').forEach(e => e.classList.add('out')); setTimeout(() => $$('#day,#sky').forEach(e => e.classList.remove('out')), 2200); } s.style.setProperty('--hold', turned && !quick ? '1.25s' : '0s'); stage.dataset.veil = s.dataset.veil || ''; City.lamp(tone === 'dawn' ? 0 : 1); City.hush('hush' in s.dataset ? 1 : 0);
     s.style.setProperty('--land', quick ? '0s' : `${Math.max(.5, dur / 1000 * .78).toFixed(2)}s`);
     clearTimeout(timer); s.classList.add('on'); const show = () => { if (slides[cur] === s) s.classList.add('go'); };
     if (quick) { City.setForm(Forms.get(s.dataset.form), true); City.setFlow(Flows.get(s.dataset.flow), 0); show(); City.paint(); } else { void s.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(show)); City.setFlow(Flows.get(s.dataset.flow), 2600); const f = Forms.get(s.dataset.form); timer = setTimeout(() => City.setForm(f, false), f ? 260 : 0); }
     const ch = +s.dataset.ch || 0; chapters.forEach((b, k) => b.classList.toggle('on', k === ch && i > 0)); road.style.transform = `scaleX(${i / (slides.length - 1)})`; num.textContent = `${i + 1} / ${slides.length}`; document.title = `${s.dataset.title} | รายงานฝ่าย IT พ.ย. ถึง ธ.ค. 2569`;
-    $$('#menu button.go').forEach((b, k) => b.classList.toggle('on', k === i)); hideTip(); closeSheet(); if (i) $('#hint').classList.remove('show'); if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', location.pathname + location.search + '#' + (i + 1));
+    $$('#menu button.go').forEach((b, k) => b.classList.toggle('on', k === i)); hideTip(); closeSheet(); closeZoom(); if (i) $('#hint').classList.remove('show'); if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', location.pathname + location.search + '#' + (i + 1));
   }
   const next = () => go(cur + 1), prev = () => go(cur - 1);
 
@@ -68,6 +68,15 @@
   slides.forEach((s, i) => { const c = +s.dataset.ch || 0; if (c !== last) { const h = document.createElement('h5'); h.textContent = chapters[c].textContent; menu.append(h); last = c; } const b = document.createElement('button'); b.className = 'go'; b.innerHTML = `<span>${i + 1}</span>`; b.append(s.dataset.title); b.onclick = () => { menu.classList.remove('show'); go(i); }; menu.append(b); });
   const closeSheet = () => sheet.classList.remove('show'), hideTip = () => tip.classList.remove('show');
   $$('[data-sheet]').forEach(b => b.onclick = () => { const [t, h] = Sheets[b.dataset.sheet](); $('#sheet h4').textContent = t; $('#sheet .body').innerHTML = h; sheet.scrollTop = 0; sheet.classList.add('show'); });
+  // ภาพหน้าจอ: ขยายจากตำแหน่งเดิมออกมากลางเวที กดอีกครั้งเพื่อปิด
+  const zoom = $('#zoom'), zi = $('img', zoom); let zfrom = null;
+  const closeZoom = () => { if (!zoom.classList.contains('show')) return; zoom.classList.remove('show'); if (zfrom) zi.style.transform = zfrom; };
+  function openZoom(b) {
+    const im = $('img', b), r = im.getBoundingClientRect(), st = stage.getBoundingClientRect(), k = Math.min(1440 / im.naturalWidth, 740 / im.naturalHeight, 1.6), w = im.naturalWidth * k, h = im.naturalHeight * k, x = 800 - w / 2, y = 430 - h / 2;
+    zi.src = im.src; zi.alt = im.alt; zi.style.left = `${x}px`; zi.style.top = `${y}px`; zi.style.width = `${w}px`; zfrom = `translate(${((r.left - st.left) / scale - x).toFixed(1)}px,${((r.top - st.top) / scale - y).toFixed(1)}px) scale(${(r.width / scale / w).toFixed(4)},${(r.height / scale / h).toFixed(4)})`;
+    zi.style.transition = 'none'; zi.style.transform = zfrom; void zi.offsetWidth; zi.style.transition = ''; $('p', zoom).textContent = b.dataset.cap; zoom.classList.add('show'); zi.style.transform = 'none'; b.blur(); hideTip();
+  }
+  $$('.scr').forEach(b => b.addEventListener('click', () => openZoom(b))); zoom.onclick = closeZoom;
   $$('.close').forEach(b => b.onclick = () => b.parentNode.classList.remove('show')); $('#btn-menu').onclick = () => menu.classList.toggle('show'); $('#btn-prev').onclick = prev; $('#btn-next').onclick = next;
   const full = () => document.fullscreenElement ? document.exitFullscreen() : html.requestFullscreen && html.requestFullscreen(); $('#btn-full').onclick = full;
   chapters.forEach(b => b.onclick = () => go(+b.dataset.go - 1)); $$('[data-jump]').forEach(b => b.addEventListener('click', () => go(+b.dataset.jump - 1)));
@@ -75,7 +84,7 @@
   addEventListener('keydown', e => {
     const k = e.key; if (e.ctrlKey || e.metaKey || e.altKey) return; if ((k === ' ' || k === 'Enter') && document.activeElement && document.activeElement.tagName === 'BUTTON') return;
     if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(k)) { e.preventDefault(); next(); } else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); prev(); }
-    else if (k === 'Home') go(0); else if (k === 'End') go(slides.length - 1); else if (/^[mMท]$/.test(k)) menu.classList.toggle('show'); else if (/^[fFด]$/.test(k)) full(); else if (k === 'Escape') { menu.classList.remove('show'); closeSheet(); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(slides.length - 1); else if (/^[mMท]$/.test(k)) menu.classList.toggle('show'); else if (/^[fFด]$/.test(k)) full(); else if (k === 'Escape') { menu.classList.remove('show'); closeSheet(); closeZoom(); }
   });
   let tx = null; stage.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true }); stage.addEventListener('touchend', e => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 50) d < 0 ? next() : prev(); }, { passive: true });
   addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1)); if (n) go(n - 1); });
