@@ -52,9 +52,10 @@
   // ---------- เปลี่ยนสไลด์
   const chapters = $$('#chapters button'), road = $('#road i'), num = $('#now');
   function go(i, instant) {
-    i = Math.max(0, Math.min(slides.length - 1, i)); if (i === cur) return; const old = slides[cur], s = slides[i], quick = still || instant; cur = i;
+    i = Math.max(0, Math.min(slides.length - 1, i)); if (i === cur) return; const old = slides[cur], s = slides[i], quick = still || instant, fresh = s.id === 'newyear' && !quick && i > cur; cur = i;   // หน้าข้ามปี: มาจากหน้าก่อนให้เล่น ย้อนกลับมาให้เห็นตอนจบเลย
     slides.forEach(x => { if (x !== old) x.classList.remove('off'); }); if (old) { old.classList.remove('on', 'go'); if (!quick) { old.classList.add('off'); setTimeout(() => old.classList.remove('off'), 560); } }
-    const dur = City.fly(specOf(s), quick), tone = s.dataset.tone || 'dusk', turned = html.dataset.tone !== tone; html.dataset.tone = tone; City.tone(tone === 'dawn', quick); s.style.setProperty('--hold', turned && !quick ? '1.25s' : '0s'); stage.dataset.veil = s.dataset.veil || ''; City.lamp(tone === 'dawn' ? 0 : 1); City.hush('hush' in s.dataset ? 1 : 0);
+    const dur = City.fly(specOf(s), quick), tone = s.id === 'newyear' ? (fresh ? 'dusk' : 'dawn') : s.dataset.tone || 'dusk', turned = html.dataset.tone !== tone; html.dataset.tone = tone; City.tone(tone === 'dawn', quick); s.style.setProperty('--hold', turned && !quick ? '1.25s' : '0s'); stage.dataset.veil = s.dataset.veil || ''; City.lamp(tone === 'dawn' ? 0 : 1); City.hush('hush' in s.dataset ? 1 : 0);
+    if (s.id === 'newyear') fresh ? Year.play() : Year.end(); else Year.stop();
     s.style.setProperty('--land', quick ? '0s' : `${Math.max(.5, dur / 1000 * .84).toFixed(2)}s`);
     clearTimeout(timer); s.classList.add('on'); const show = () => { if (slides[cur] === s) s.classList.add('go'); };
     if (quick) { City.setForm(Forms.get(s.dataset.form), true); City.setFlow(Flows.get(s.dataset.flow), 0); show(); City.paint(); } else { void s.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(show)); City.setFlow(Flows.get(s.dataset.flow), 2600); const f = Forms.get(s.dataset.form); timer = setTimeout(() => City.setForm(f, false), f ? 260 : 0); }
@@ -97,13 +98,17 @@
     for (const s of slides) {
       if (performance.now() > until) break; if (s.dataset.tone) html.dataset.tone = s.dataset.tone; stage.dataset.veil = s.dataset.veil || ''; s.classList.add('on'); await tick(); s.classList.add('go'); await tick(); html.classList.add('still'); await tick(); s.classList.remove('on', 'go'); html.classList.remove('still');
     }
-    await City.warm(tick); html.classList.add('still'); html.dataset.tone = 'dusk'; stage.dataset.veil = ''; await tick(); await tick(); html.classList.remove('still'); c.classList.add('gone'); setTimeout(() => c.remove(), 900);
+    Year.warm(); await tick(); await City.warm(tick); html.classList.add('still'); html.dataset.tone = 'dusk'; stage.dataset.veil = ''; await tick(); await tick(); html.classList.remove('still'); c.classList.add('gone'); setTimeout(() => c.remove(), 900);
   }
+
+  // ---------- หน้าข้ามปี: พื้นเปลี่ยนสีจากจุดที่เลข 7 ลงพื้น
+  const yearBox = $('#newyear'), yearReady = Year.init({ box: yearBox, still, land: (quick, x, y) => { html.dataset.tone = 'dawn'; City.tone(true, quick, x, y); City.lamp(0); } });
+  $('.again', yearBox).onclick = e => { e.currentTarget.blur(); html.dataset.tone = 'dusk'; City.tone(false); City.lamp(1); Year.play(); };
 
   // ---------- เริ่ม: รอฟอนต์กับภาพเมืองก่อน แล้วบินเข้าหน้าแรก
   City.init({ world: $('#world'), day: $('#day'), sky: $('#sky'), canvas: $('#lights'), neon: $('#neon'), plat: $('#plat'), scale: () => scale, still }); fit.ok = true;
   const here = slides[(parseInt(location.hash.slice(1)) || 1) - 1]; const fonts = document.fonts ? Promise.all(['300', '400', '500', '600', '700'].flatMap(w => [document.fonts.load(`${w} 40px 'Bai Jamjuree'`, 'กขฟ'), document.fonts.load(`${w} 40px 'Bai Jamjuree'`, '0123')])) : Promise.resolve();
-  Promise.race([Promise.all([fonts, still ? City.ready() : City.first().then(() => City.load(here && here.dataset.art || 'city'))]), new Promise(r => setTimeout(r, 6000))]).then(async () => {
+  Promise.race([Promise.all([fonts, yearReady, still ? City.ready() : City.first().then(() => City.load(here && here.dataset.art || 'city'))]), new Promise(r => setTimeout(r, 6000))]).then(async () => {
     prepare(); if (!still) await warm(); const n = parseInt(location.hash.slice(1)) || 1; if (!still && n === 1) City.fly({ art: 'city', x: 800, y: 520, w: 520, dim: .0 }, true);
     go(n - 1, n !== 1 && !still ? false : still); html.classList.add('ready'); window.__ready = true; if (!still) { const h = $('#hint'); setTimeout(() => cur === 0 && h.classList.add('show'), 3200); setTimeout(() => h.classList.remove('show'), 9000); }
   });

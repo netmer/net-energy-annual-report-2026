@@ -9,7 +9,7 @@ window.City = (function () {
     city: A('city', 768, 512, 1536), dawn: A('dawn', 768, 512, 1536),
     centre: A('centre', 751, 402, 584), cards: A('cards', 280, 450, 620), water: A('water', 450, 235, 500), studio: A('studio', 450, 250, 520),
     hub: A('tower', 1105, 280, 480), office: A('office', 1255, 450, 480), shops: A('shops', 1180, 690, 560),
-    search: A('light', 1900, 830, 820), fleet: A('fleet', 751, 402, 620), scan: A('scan', 751, 402, 620), plan: A('plan', 372, 690, 600), choice: A('choice', 780, 480, 620), split: A('split', 1255, 450, 560), teams: A('teams', 780, 480, 620), year: A('year', 372, 690, 600),
+    search: A('light', 1900, 830, 820), fleet: A('fleet', 751, 402, 620), scan: A('scan', 751, 402, 620), guard: A('guard', 751, 402, 620), plan: A('plan', 372, 690, 600), choice: A('choice', 780, 480, 620), split: A('split', 1255, 450, 560), teams: A('teams', 780, 480, 620), year: A('year', 372, 690, 600),
   };
   const DAY = { dawn: 1, plan: 1, choice: 1, split: 1, teams: 1 };
   const isCity = a => a === 'city' || a === 'dawn';
@@ -49,15 +49,15 @@ window.City = (function () {
     const c = document.createElement('canvas'); c.width = NW; c.height = NH; c.getContext('2d').drawImage(im, 0, 0, NW, NH); out[0] = c; pic[k] = out; born[k] = performance.now(); dirty = true;
   }
   // สีของปี 2027: แสงกวาดจากขอบขวาไปทั่วจอ  reach = รัศมีที่เปิดแล้ว (0 = กลางคืน, FULL = เช้าเต็มจอ)
-  const FULL = 2240; let reach = 0, sweep = null, skyArt = null, skyDirty = true;
+  const FULL = 2240; let reach = 0, sweep = null, skyArt = null, skyDirty = true, ox = 1640, oy = 260;   // ox oy = จุดที่แสงเริ่มกวาด
   function drawSky(ripple) {
     const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = W; c.height = H; g.fillStyle = '#85CED1'; g.fillRect(0, 0, W, H);
     const tint = (x, y, stops) => { const q = g.createLinearGradient(0, 0, x, y); stops.forEach(([o, a]) => q.addColorStop(o, `rgba(42,148,162,${a})`)); g.fillStyle = q; g.fillRect(0, 0, W, H); }; tint(0, H, [[0, .3], [.34, 0], [1, 0]]); tint(W, 0, [[0, .3], [.4, 0], [.6, 0], [1, .3]]);
     if (ripple) { const h = W * ripple.naturalHeight / ripple.naturalWidth; g.imageSmoothingQuality = 'high'; g.drawImage(ripple, 0, H - h, W, h); } skyArt = c; skyDirty = dirty = true;
   }
-  function open(g) { if (reach >= FULL) return; g.globalCompositeOperation = 'destination-in'; g.globalAlpha = 1; const q = g.createRadialGradient(1640, 260, Math.max(0, reach - 420), 1640, 260, Math.max(1, reach)); q.addColorStop(0, '#000'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, W, H); }
+  function open(g) { if (reach >= FULL) return; g.globalCompositeOperation = 'destination-in'; g.globalAlpha = 1; const q = g.createRadialGradient(ox, oy, Math.max(0, reach - 420), ox, oy, Math.max(1, reach)); q.addColorStop(0, '#000'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, W, H); }
   function paintSky() { const g = skyX, s = g.canvas.width / W; skyDirty = false; g.setTransform(s, 0, 0, s, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); if (!reach || !skyArt) return; g.drawImage(skyArt, 0, 0, W, H); open(g); }
-  function tone(day, instant) { const to = day ? FULL : 0; if (instant) { reach = to; sweep = null; skyDirty = dirty = true; return; } if ((sweep ? sweep.to : reach) === to) return; sweep = { from: reach, to, t0: performance.now(), dur: 2100 * Math.max(.35, Math.abs(to - reach) / FULL) }; }
+  function tone(day, instant, x = 1640, y = 260) { const to = day ? FULL : 0; if (day && !reach) { ox = x; oy = y; } if (instant) { reach = to; sweep = null; skyDirty = dirty = true; return; } if ((sweep ? sweep.to : reach) === to) return; sweep = { from: reach, to, t0: performance.now(), dur: 2100 * Math.max(.35, Math.abs(to - reach) / FULL) }; }
   function widen(ms) { const t = Math.min(1, Math.max(0, (ms - sweep.t0) / sweep.dur)), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; reach = sweep.from + (sweep.to - sweep.from) * e; skyDirty = dirty = true; if (t >= 1) sweep = null; }
 
   function paintArt(t) {
