@@ -115,10 +115,10 @@ h2 { font-size: 54px; }
 .state svg { font-size: 21px; }
 
 /* ---------- รูปม่อน */
-.portrait { left: 396px; top: 294px; width: 560px; height: 583px; -webkit-mask: linear-gradient(180deg, #000 76%, transparent 100%) intersect, linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask: linear-gradient(180deg, #000 76%, transparent 100%) intersect, linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
+.portrait { left: 456px; top: 372px; width: 420px; height: 437px; -webkit-mask: linear-gradient(180deg, #000 76%, transparent 100%) intersect, linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask: linear-gradient(180deg, #000 76%, transparent 100%) intersect, linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
 .halo { overflow: visible; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 84%); mask-image: linear-gradient(180deg, #000 70%, transparent 84%); -webkit-mask-clip: no-clip; mask-clip: no-clip; }
 .halo circle { fill: none; transform-origin: 50% 50%; }
-.halo .disc { fill: #123a78; fill-opacity: .55; } .halo .soft { stroke: #2bbd84; stroke-width: 22; opacity: .6; filter: blur(12px); } .halo .line { stroke: #7dffc6; stroke-width: 3; } .halo .dash { stroke: #85CED1; stroke-width: 2; stroke-dasharray: 150 46 12 46; opacity: .7; animation: turn 40s linear infinite; }
+.halo .disc { fill: #123a78; fill-opacity: .55; } .halo .soft { stroke: #2bbd84; stroke-width: 22; opacity: .42; filter: blur(12px); } .halo .line { stroke: #7dffc6; stroke-width: 3; } .halo .dash { stroke: #85CED1; stroke-width: 2; stroke-dasharray: 150 46 12 46; opacity: .7; animation: turn 40s linear infinite; }
 @keyframes turn { to { transform: rotate(360deg); } }
 .face { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; background: #123a78; box-shadow: 0 0 0 2.5px #7dffc6, 0 0 22px #2bbd84; }
 .face img { position: absolute; width: 118px; left: -23px; top: 2px; }
