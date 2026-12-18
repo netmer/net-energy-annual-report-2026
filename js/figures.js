@@ -45,6 +45,17 @@
       const d = R.seo.monthly, per = m => m.clicks / m.days, max = Math.max(...d.map(per)), H = f.clientHeight || 250;
       d.forEach((m, i) => { const h = per(m) / max * (H - 34), hit = el(f, 'div', 'hit'), peak = per(m) === max; el(hit, 'div', 'bar' + (peak ? ' peak' : ''), '', `height:${h}px;--d:${1.2 + i * .07}s`); const v = el(hit, 'em', '', Math.round(per(m)), `bottom:${h + 6}px;--d:${1.8 + i * .07}s`); v.dataset.in = 'rise'; el(hit, 'small', '', m.m); tipOf(hit, m.m, `เฉลี่ยวันละ ${Math.round(per(m))} คลิก รวม ${fmt(m.clicks)} คลิกใน ${m.days} วัน`); });
     },
+    // ค่าใช้จ่าย IT ทั้งปี: ลำแสงยาวตามยอดของแต่ละหมวด ตัวเลขปัดเป็นหลักพัน
+    costs(f) {
+      const C = R.costs, X = 470, K = 430 / C.groups[0][1], Y = 392, P = 58;
+      C.groups.forEach(([name, n, what], k) => {
+        const y = Y + k * P, w = Math.max(8, n * K), d = .9 + k * .12, hit = el(f, 'div', 'at hit', '', `left:82px;top:${y - 28}px;width:1436px;height:56px`); tipOf(hit, name, `${fmt(n)} บาท ${what}`);
+        el(f, 'p', 'at cap', name, `left:92px;top:${y - 17}px;--d:${d}s`).dataset.in = 'rise';
+        el(f, 'i', 'beam', '', `left:${X}px;top:${y - 8}px;width:${w.toFixed(1)}px;height:16px;--d:${d + .1}s`);
+        const v = el(f, 'div', 'at num', fmt(n), `left:${(X + w + 20).toFixed(1)}px;top:${y - 17}px;font-size:34px;--d:${d + .5}s`); v.dataset.roll = ''; v.dataset.in = 'rise';
+        el(f, 'p', 'at note', what, `left:1086px;top:${y - 14}px;width:424px;white-space:nowrap;--d:${d + .7}s`).dataset.in = 'left';
+      });
+    },
     // 5 สัปดาห์: ลำแสงยาวตามจำนวนงาน ส่วนสีเขียวคืองานของม่อน
     beams(f) {
       const W = R.round, K = 2.62, X = 356, lab = [['14 ถึง 20 พ.ย.', 'เอกสารภาษาอังกฤษ', 'เลข CP แยกตามศูนย์'], ['21 ถึง 27 พ.ย.', 'NET-ID Photo', 'แนบประวัติอบรมใน Flow'], ['28 พ.ย. ถึง 4 ธ.ค.', 'งานซ่อมของ ELMER', 'เว็บ elmer-int.com'], ['5 ถึง 11 ธ.ค.', 'รายงาน FTOC', 'ย้ายบัญชีพนักงาน'], ['12 ถึง 17 ธ.ค.', 'NET IT Hub', 'ลงทะเบียนหน้าห้อง']];
@@ -118,6 +129,7 @@
   // ตารางของแต่ละกราฟ
   const tr = (a, t = 'td') => '<tr>' + a.map(x => `<${t}>${x}</${t}>`).join('') + '</tr>', table = (h, r) => `<table><thead>${tr(h, 'th')}</thead><tbody>${r.map(x => tr(x)).join('')}</tbody></table>`;
   window.Sheets = {
+    costs: () => ['ค่าใช้จ่าย IT ปี 2569', table(['หมวด', 'บาท', 'มีอะไรบ้าง'], [...R.costs.groups.map(g => [g[0], fmt(g[1]), g[2]]), ['รวม', fmt(R.costs.total), `ประมาณการ ณ ${R.costs.asOf} ปัดเป็นหลักพัน รวม VAT`]]).replace('<table>', '<table class="words">')],
     clicks: () => ['คลิกจาก Google รายเดือน', table(['เดือน', 'คลิก', 'ครั้งที่แสดง', 'จำนวนวัน'], R.seo.monthly.map(m => [m.m, fmt(m.clicks), fmt(m.impr), m.days]))],
     ranks: () => ['อันดับของแต่ละหลักสูตร', table(['หลักสูตร', 'อันดับ', 'อันดับก่อนหน้า', 'คลิก', 'คลิกก่อนหน้า'], [...R.seo.courses].sort((a, b) => b.clicks - a.clicks).map(c => [nameOf(c), c.pos.toFixed(1), c.prevPos == null ? '' : c.prevPos.toFixed(1), fmt(c.clicks), fmt(c.prev)]))],
   };
